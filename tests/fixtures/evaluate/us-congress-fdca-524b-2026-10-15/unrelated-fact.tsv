@@ -1,0 +1,10 @@
+# set: us-congress/fdca-524b@2026-10-15
+# context: unrelated_product_fact=yes
+clause_id	force	outcome	expected_outputs	reason_codes
+524B(a)	mandatory	unresolved	security-risk-records,soup-list	missing_dimension
+524B(b)(1)	mandatory	unresolved	vulnerability-management-plan,vulnerability-assessment	missing_dimension
+524B(b)(2)	mandatory	unresolved	security-risk-records,vulnerability-management-plan	missing_dimension
+524B(b)(2)(A)	mandatory	unresolved	security-risk-records,vulnerability-management-plan	missing_dimension
+524B(b)(2)(B)	mandatory	unresolved	security-risk-records,vulnerability-management-plan	missing_dimension
+524B(b)(3)	mandatory	unresolved	sbom	missing_dimension
+524B(b)(4)	mandatory	unresolved	additional-cybersecurity-requirement-records	missing_dimension,missing_dimension

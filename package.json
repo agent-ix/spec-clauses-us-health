@@ -8,8 +8,7 @@
   "files": ["manifest.yaml", "clauses/", "README.md", "LICENSE"],
   "scripts": {
     "prepack": "node scripts/stage-npm.mjs",
-    "postpack": "node scripts/stage-npm.mjs --clean",
-    "test": "pytest"
+    "postpack": "node scripts/stage-npm.mjs --clean"
   },
   "publishConfig": {
     "access": "public"
@@ -17,9 +16,5 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/agent-ix/spec-clauses-us-health.git"
-  },
-  "devDependencies": {
-    "@agent-ix/quire-cli": "0.52.1",
-    "@agent-ix/quoin": "0.36.10"
   }
 }

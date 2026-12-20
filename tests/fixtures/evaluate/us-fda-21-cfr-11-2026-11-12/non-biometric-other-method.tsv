@@ -1,0 +1,30 @@
+# set: us-fda/21-cfr-11@2026-11-12
+# context: electronic_signatures=used
+# context: signature_basis=non_biometric
+# context: signature_method=other
+clause_id	force	outcome	expected_outputs	reason_codes
+11.10(a)	mandatory	unresolved	system-validation,verification-records	missing_dimension,missing_dimension,missing_dimension
+11.10(b)	mandatory	unresolved	verification-records	missing_dimension,missing_dimension,missing_dimension
+11.10(c)	mandatory	unresolved	audit-trail	missing_dimension,missing_dimension,missing_dimension
+11.10(d)	mandatory	unresolved	access-control	missing_dimension,missing_dimension,missing_dimension
+11.10(e)	mandatory	unresolved	audit-trail	missing_dimension,missing_dimension,missing_dimension
+11.10(f)	mandatory	unresolved	system-validation,written-procedure	missing_dimension,missing_dimension,missing_dimension
+11.10(g)	mandatory	unresolved	access-control	missing_dimension,missing_dimension,missing_dimension
+11.10(h)	mandatory	unresolved	system-validation	missing_dimension,missing_dimension,missing_dimension
+11.10(i)	mandatory	unresolved	training-record	missing_dimension,missing_dimension,missing_dimension
+11.10(j)	mandatory	unresolved	written-procedure	missing_dimension,missing_dimension,missing_dimension
+11.10(k)	mandatory	unresolved	access-control,audit-trail	missing_dimension,missing_dimension,missing_dimension
+11.30	mandatory	unresolved	signed-record,access-control	missing_dimension
+11.50(a)	mandatory	binding	signed-record,signer-registry,signature-meaning	
+11.50(b)	mandatory	binding	signed-record,audit-trail	
+11.70	mandatory	binding	signed-record	
+11.100(a)	mandatory	binding	signer-registry	
+11.100(b)	mandatory	binding	signer-registry,approval-trail	
+11.100(c)	mandatory	binding	fda-certification-record	
+11.200(a)	mandatory	binding	signer-registry,access-control,written-procedure	
+11.200(b)	mandatory	not_binding	access-control,system-validation	
+11.300(a)	mandatory	not_binding	signer-registry,access-control	
+11.300(b)	mandatory	not_binding	written-procedure	
+11.300(c)	mandatory	not_binding	written-procedure	
+11.300(d)	mandatory	not_binding	access-control,written-procedure	
+11.300(e)	mandatory	not_binding	system-validation	

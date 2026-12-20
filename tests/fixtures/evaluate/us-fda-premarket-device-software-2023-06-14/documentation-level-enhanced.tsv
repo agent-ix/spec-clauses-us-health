@@ -1,0 +1,15 @@
+# set: us-fda/premarket-device-software@2023-06-14
+# context: documentation_level=enhanced
+clause_id	force	outcome	expected_outputs	reason_codes
+VI.A	recommended	binding	documentation-level-decision	
+VI.B	recommended	binding	software-description	
+VI.C	recommended	binding	risk-management-records	
+VI.D	recommended	binding	software-requirements	
+VI.E	recommended	binding	software-architecture	
+VI.F.enhanced	recommended	binding	software-design	
+VI.G	recommended	binding	written-procedure	
+VI.G.enhanced	recommended	binding	configuration-management-plan	
+VI.H	recommended	binding	verification-records	
+VI.H.enhanced	recommended	binding	verification-records	
+VI.I	recommended	binding	release-record	
+VI.J	recommended	binding	anomaly-list	

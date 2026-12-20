@@ -1,0 +1,10 @@
+# set: us-congress/fdca-524b@2026-10-15
+# context: cyber_device=yes
+clause_id	force	outcome	expected_outputs	reason_codes
+524B(a)	mandatory	binding	security-risk-records,soup-list	
+524B(b)(1)	mandatory	binding	vulnerability-management-plan,vulnerability-assessment	
+524B(b)(2)	mandatory	binding	security-risk-records,vulnerability-management-plan	
+524B(b)(2)(A)	mandatory	binding	security-risk-records,vulnerability-management-plan	
+524B(b)(2)(B)	mandatory	binding	security-risk-records,vulnerability-management-plan	
+524B(b)(3)	mandatory	binding	sbom	
+524B(b)(4)	mandatory	unresolved	additional-cybersecurity-requirement-records	missing_dimension

@@ -1,20 +1,19 @@
 # spec-clauses-us-health
 
-This repository is spec-first. Keep implementation, CI, clause JSON, and the
-reference corpus in their separately scoped tickets.
-
-## Specification commands
+## Commands
 
 ```bash
-quire validate --scope . \
-  --module "$QUIRE_SPEC_ARTIFACTS_ISO_MODULE" \
-  --module "$QUIRE_SPEC_ARTIFACTS_PROCESS_MODULE" \
-  "spec/**/*.md"
+make modules        # npm ci in tools/: the pinned Quire CLI and modules
+make test           # cargo test: Quire evaluates the clause sets, refuses each
+                    # invalid case, runs publish-check, validates spec/ and tests/corpus/
+make publish-check  # quire publish-check on the module
+make lint           # cargo fmt --check, clippy
+make format         # cargo fmt
 ```
 
-Set `QUIRE_SPEC_ARTIFACTS_ISO_MODULE` and
-`QUIRE_SPEC_ARTIFACTS_PROCESS_MODULE` to the installed `spec-artifacts-iso`
-and `spec-artifacts-process` module directories before running the command.
+The clause sets are JSON under `spec_clauses_us_health/clauses/`, listed by
+`spec_clauses_us_health/manifest.yaml`. Tests are Rust (`tests/*.rs`) over
+`tests/fixtures/`. There is no Python in this repository.
 
 Use the installed Quire schema and templates when authoring additional spec
 artifacts. Clause descriptions must be original wording. Public law may be

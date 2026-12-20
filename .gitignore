@@ -1,14 +1,5 @@
-__pycache__/
-*.py[cod]
-.venv/
-.pytest_cache/
-.coverage
-report.json
-dist/
-build/
-*.egg-info/
 node_modules/
+target/
+*.log
 *.tgz
 .npm-stage-backup/
-target/
-*-target/

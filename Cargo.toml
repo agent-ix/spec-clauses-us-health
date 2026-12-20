@@ -1,0 +1,27 @@
+# Test-only package: `cargo test` evaluates the clause sets with Quire. It has
+# no library or binary, is never published, and is not in the npm package (see
+# package.json `files`).
+[package]
+name = "spec-clauses-us-health-tests"
+version = "0.0.0"
+edition = "2024"
+publish = false
+autolib = false
+autobins = false
+autoexamples = false
+autobenches = false
+
+[dev-dependencies]
+serde_json = "1"
+
+[[test]]
+name = "clauses"
+path = "tests/clauses.rs"
+
+[[test]]
+name = "publish"
+path = "tests/publish.rs"
+
+[[test]]
+name = "spec"
+path = "tests/spec.rs"

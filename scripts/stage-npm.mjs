@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Stage the Python package's module resources at the npm package root.
+// Stage the module resources at the npm package root.
 import {
   cpSync,
   chmodSync,

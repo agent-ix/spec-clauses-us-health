@@ -1,0 +1,14 @@
+# set: us-fda/premarket-device-software@2023-06-14
+clause_id	force	outcome	expected_outputs	reason_codes
+VI.A	recommended	unresolved	documentation-level-decision	missing_dimension
+VI.B	recommended	unresolved	software-description	missing_dimension
+VI.C	recommended	unresolved	risk-management-records	missing_dimension
+VI.D	recommended	unresolved	software-requirements	missing_dimension
+VI.E	recommended	unresolved	software-architecture	missing_dimension
+VI.F.enhanced	recommended	unresolved	software-design	missing_dimension
+VI.G	recommended	unresolved	written-procedure	missing_dimension
+VI.G.enhanced	recommended	unresolved	configuration-management-plan	missing_dimension
+VI.H	recommended	unresolved	verification-records	missing_dimension
+VI.H.enhanced	recommended	unresolved	verification-records	missing_dimension
+VI.I	recommended	unresolved	release-record	missing_dimension
+VI.J	recommended	unresolved	anomaly-list	missing_dimension
