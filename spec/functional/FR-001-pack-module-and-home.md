@@ -7,8 +7,8 @@ type: FR
 
 ## Description
 
-The pack shall be distributable as the `spec_clauses_us_health` Python package
-from the private-until-reviewed `agent-ix/spec-clauses-us-health` repository.
+The pack shall be distributable as the `@agent-ix/spec-clauses-us-health` npm
+package, whose module directory is `spec_clauses_us_health`, from the private-until-reviewed `agent-ix/spec-clauses-us-health` repository.
 Its quire manifest lists every US health-law set using module-relative paths.
 The module contains no object types, archetypes, or edges and installs with
 `pack: false`.

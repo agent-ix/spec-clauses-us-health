@@ -1,0 +1,20 @@
+# set: us-fda/21-cfr-820@2026-11-12
+# context: qmsr_traceability_applicability=applies
+# context: qmsr_advisory_notice_applicability=applies
+# context: qmsr_design_development_applicability=applies
+# context: qmsr_life_support_applicability=applies
+# context: qmsr_servicing_applicability=not_applicable
+clause_id	force	outcome	expected_outputs	reason_codes
+820.10(a)	mandatory	binding	software-requirements,release-record	
+820.10(b)(1)	mandatory	binding	device-identification-record	
+820.10(b)(2)	mandatory	binding	written-procedure,traceability-records	
+820.10(b)(3)	mandatory	binding	complaint-records,regulatory-report-records	
+820.10(b)(4)	mandatory	binding	written-procedure,advisory-notice-records	
+820.10(c)	mandatory	binding	software-requirements,software-architecture,verification-records,risk-management-records	
+820.10(d)	mandatory	binding	traceability-records	
+820.35(a)	mandatory	binding	complaint-records	
+820.35(b)	mandatory	not_binding	service-records	
+820.35(c)	mandatory	binding	device-identification-record	
+820.45(a)	mandatory	binding	written-procedure,labeling-inspection-records	
+820.45(b)	mandatory	binding	release-record	
+820.45(c)	mandatory	binding	written-procedure,labeling-inspection-records	

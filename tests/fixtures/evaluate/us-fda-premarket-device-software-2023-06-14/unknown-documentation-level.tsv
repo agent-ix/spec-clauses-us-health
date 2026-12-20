@@ -1,0 +1,15 @@
+# set: us-fda/premarket-device-software@2023-06-14
+# context: documentation_level=advanced
+clause_id	force	outcome	expected_outputs	reason_codes
+VI.A	recommended	unresolved	documentation-level-decision	unknown_value
+VI.B	recommended	unresolved	software-description	unknown_value
+VI.C	recommended	unresolved	risk-management-records	unknown_value
+VI.D	recommended	unresolved	software-requirements	unknown_value
+VI.E	recommended	unresolved	software-architecture	unknown_value
+VI.F.enhanced	recommended	unresolved	software-design	unknown_value
+VI.G	recommended	unresolved	written-procedure	unknown_value
+VI.G.enhanced	recommended	unresolved	configuration-management-plan	unknown_value
+VI.H	recommended	unresolved	verification-records	unknown_value
+VI.H.enhanced	recommended	unresolved	verification-records	unknown_value
+VI.I	recommended	unresolved	release-record	unknown_value
+VI.J	recommended	unresolved	anomaly-list	unknown_value

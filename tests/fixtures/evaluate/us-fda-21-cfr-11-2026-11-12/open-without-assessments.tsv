@@ -1,0 +1,30 @@
+# set: us-fda/21-cfr-11@2026-11-12
+# context: system_type=open
+# context: electronic_signatures=used
+# context: signature_basis=non_biometric
+clause_id	force	outcome	expected_outputs	reason_codes
+11.10(a)	mandatory	unresolved	system-validation,verification-records	missing_dimension
+11.10(b)	mandatory	unresolved	verification-records	missing_dimension
+11.10(c)	mandatory	unresolved	audit-trail	missing_dimension
+11.10(d)	mandatory	unresolved	access-control	missing_dimension
+11.10(e)	mandatory	unresolved	audit-trail	missing_dimension
+11.10(f)	mandatory	unresolved	system-validation,written-procedure	missing_dimension
+11.10(g)	mandatory	unresolved	access-control	missing_dimension
+11.10(h)	mandatory	unresolved	system-validation	missing_dimension
+11.10(i)	mandatory	unresolved	training-record	missing_dimension
+11.10(j)	mandatory	unresolved	written-procedure	missing_dimension
+11.10(k)	mandatory	unresolved	access-control,audit-trail	missing_dimension
+11.30	mandatory	binding	signed-record,access-control	
+11.50(a)	mandatory	binding	signed-record,signer-registry,signature-meaning	
+11.50(b)	mandatory	binding	signed-record,audit-trail	
+11.70	mandatory	binding	signed-record	
+11.100(a)	mandatory	binding	signer-registry	
+11.100(b)	mandatory	binding	signer-registry,approval-trail	
+11.100(c)	mandatory	binding	fda-certification-record	
+11.200(a)	mandatory	binding	signer-registry,access-control,written-procedure	
+11.200(b)	mandatory	not_binding	access-control,system-validation	
+11.300(a)	mandatory	unresolved	signer-registry,access-control	missing_dimension
+11.300(b)	mandatory	unresolved	written-procedure	missing_dimension
+11.300(c)	mandatory	unresolved	written-procedure	missing_dimension
+11.300(d)	mandatory	unresolved	access-control,written-procedure	missing_dimension
+11.300(e)	mandatory	unresolved	system-validation	missing_dimension

@@ -1,0 +1,11 @@
+# set: us-congress/fdca-524b@2026-10-15
+# context: cyber_device=no
+# context: additional_cybersecurity_regulation=issued
+clause_id	force	outcome	expected_outputs	reason_codes
+524B(a)	mandatory	not_binding	security-risk-records,soup-list	
+524B(b)(1)	mandatory	not_binding	vulnerability-management-plan,vulnerability-assessment	
+524B(b)(2)	mandatory	not_binding	security-risk-records,vulnerability-management-plan	
+524B(b)(2)(A)	mandatory	not_binding	security-risk-records,vulnerability-management-plan	
+524B(b)(2)(B)	mandatory	not_binding	security-risk-records,vulnerability-management-plan	
+524B(b)(3)	mandatory	not_binding	sbom	
+524B(b)(4)	mandatory	not_binding	additional-cybersecurity-requirement-records	

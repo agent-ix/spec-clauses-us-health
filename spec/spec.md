@@ -27,8 +27,9 @@ It does not determine whether a customer is legally compliant.
 
 ### In Scope
 
-- Repository `agent-ix/spec-clauses-us-health`, Python package
-  `spec_clauses_us_health`, and one quire module named by its package manifest.
+- Repository `agent-ix/spec-clauses-us-health`, npm package
+  `@agent-ix/spec-clauses-us-health`, and one quire module, the
+  `spec_clauses_us_health` directory named by its package manifest.
 - The Part 11, Part 820, and HIPAA Security Rule set identities, rights
   metadata, sources, clause identifiers, force, classification dimensions,
   applicability expressions, and expected outputs.
@@ -598,9 +599,8 @@ synthetic identifiers and evidence references authored for it use the reserved
 `example.invalid` domain. Tests generate a fixture SSH key and signed commits
 and tag at runtime; each test writes discharge facts to a temporary evidence
 store. The package includes a single-repository US catalog consistency test.
-The module package contains its manifest and clause JSON; CI installs the
-package/module and checks validation, publication rights, applicability,
-catalog consistency, and corpus discharge. The module remains clause-only and
+The module package contains its manifest and clause JSON; CI runs the Rust tests
+(`cargo test`) over the module with the pinned Quire CLI, as Verification states. The module remains clause-only and
 sets `pack: false` when installed.
 
 ## Requirements Architecture
@@ -622,6 +622,50 @@ discharge/RMM commands; no engine changes are in scope.
   `quire-rs/src/loader/manifest.rs`, `quire-cli/src/commands/clauses.rs`,
   `quire-cli/src/commands/publish_check.rs`, and
   `quoin/rust/crates/quoin-cli/src/discharge.rs`.
+
+## Verification
+
+Since 2026-12-20 the repository has no Python. The tests are Rust (`cargo test`,
+a test-only Cargo package that is never published) and observe the pack only
+through the Quire CLI pinned in `tools/package.json`:
+
+- `clauses`: each `tests/fixtures/evaluate/<set file>/<case>.tsv` names a set
+  and a context and holds the exact `quire clauses evaluate --format tsv`
+  output, so it pins every clause id, force, outcome, expected output and
+  reason code for that context. Each set has an empty-context case, a
+  baseline that declares every dimension, one case per other dimension value,
+  and the contexts the former tests used (unknown values and undeclared
+  dimensions included). Each `tests/fixtures/invalid/<case>/` overlays a
+  changed clause-set file on the module and must fail `quire clauses evaluate`
+  or `quire publish-check` with the named diagnostic: an undeclared output, an
+  undeclared applicability dimension or value, a crosswalk with an unknown
+  source clause or no relation, and restricted (`licensed`) text.
+- `publish`: `quire publish-check` accepts the module.
+- `spec`: `quire validate` accepts `spec/**/*.md` and the Markdown of
+  `tests/corpus/`.
+
+These criteria were verified by the removed pytest suite and have no automated
+test now, because no Quire command observes them; they are kept by inspection
+or by running the named tool by hand:
+
+- Comparisons of the clause JSON with this specification's tables: set
+  identity, source and rights metadata (FR-002-AC-1, FR-003-AC-1,
+  FR-008-AC-1, FR-009-AC-1, FR-012-AC-1, FR-014-AC-1, FR-015-AC-1,
+  NFR-001-AC-2, NFR-001-M-1), output catalogs and their consistency across
+  sets (FR-005, FR-010-AC-1 to AC-3, FR-018), the documentation-level order
+  (FR-015-AC-4) and the customer-owned inventory (FR-006-AC-1). The
+  evaluation cases pin clause ids, force and outputs as the engine reads them.
+- Crosswalks: Quire loads crosswalk rows but does not resolve their targets,
+  so target resolution against NIST SP 800-53 and the other US sets, the
+  crosswalk tables, relation values and rationales (FR-011, FR-013,
+  FR-017-AC-1, the target half of FR-017-AC-2, the rationale half of
+  FR-017-AC-3, FR-017-AC-4) are not checked. The CPRT row record
+  `tests/fixtures/cprt-hipaa-nist-relationships.csv` stays as provenance.
+- Quoin and engineering-assurance runs over the pack: `quoin module install`
+  (FR-001-AC-3), discharge and RMM rendering, and the signed-corpus
+  discharge tests (FR-006-AC-2, FR-006-AC-3, FR-007-AC-2 to AC-7,
+  FR-012-AC-4, FR-012-AC-5, the RMM half of FR-016-AC-3, FR-019, FR-020,
+  FR-021). `tests/corpus/` keeps its evidence for those runs.
 
 ## References
 

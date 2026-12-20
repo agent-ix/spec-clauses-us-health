@@ -1,0 +1,12 @@
+# set: us-fda/premarket-cybersecurity@2026-02-03
+clause_id	force	outcome	expected_outputs	reason_codes
+V.A.1	recommended	binding	threat-model	
+V.A.2	recommended	binding	security-risk-assessment	
+V.A.4	recommended	binding	sbom	
+V.A.5	recommended	binding	vulnerability-assessment	
+V.B.2	recommended	binding	security-architecture-views	
+V.C	recommended	binding	cybersecurity-test-results	
+VI.B	recommended	binding	vulnerability-management-plan	
+VII.C.1	recommended	unresolved	vulnerability-management-plan,vulnerability-assessment	missing_dimension
+VII.C.2	recommended	unresolved	security-risk-assessment,security-architecture-views,cybersecurity-test-results	missing_dimension
+VII.C.3	recommended	unresolved	sbom	missing_dimension
