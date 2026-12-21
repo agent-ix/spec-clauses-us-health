@@ -613,11 +613,13 @@ licensing boundary for every published file. The module uses existing
 `clause-set-v1`, `clause_sets`, clause evaluation, publication checking, and
 discharge/RMM commands; no engine changes are in scope.
 
-The module also ships one quoin submission profile,
-[FR-022](./functional/FR-022-fda-premarket-submission-profile.md): module data
-that lays out the FDA premarket software and cybersecurity documentation
-section by section over quoin's dossier documents (quoin FR-244 to FR-246). It
-names clause ids only and decides no applicability.
+The module also ships a quoin submission profile,
+[FR-022](./functional/FR-022-fda-premarket-submission-profile.md), for the FDA
+premarket software and cybersecurity documentation. It names clause ids only
+and decides no applicability. A separate FDA design-controls trace-matrix
+profile, [FR-023](./functional/FR-023-fda-design-controls-trace-profile.md),
+provides module-owned labels and selectors for Quoin FR-249's generic trace
+view. It uses existing records and evidence and makes no compliance claim.
 
 ### Upstream Contracts
 
@@ -626,6 +628,7 @@ names clause ids only and decides no applicability.
 - `quoin` FR-133, FR-135, and FR-140: discharge evidence and RMM.
 - `quoin` FR-244 to FR-246: submission profiles, the package document and
   submission export.
+- `quoin` FR-249: generic module-installed trace-matrix profile contract.
 - Existing implementations: `quire-rs/src/clauses.rs`,
   `quire-rs/src/loader/manifest.rs`, `quire-cli/src/commands/clauses.rs`,
   `quire-cli/src/commands/publish_check.rs`, and

@@ -1,0 +1,48 @@
+schemaVersion: trace-matrix-profile-v1
+name: fda-design-controls
+roles:
+  userNeed:
+    label: User need
+    source: records
+    recordKinds: [StR]
+  designInput:
+    label: Design input
+    source: records
+    recordKinds: [FR, NFR]
+  designOutput:
+    label: Design output
+    source: matrix_design_elements
+    recordKinds: []
+  verification:
+    label: Verification
+    source: matrix_criteria
+    recordKinds: [FR, NFR]
+  validation:
+    label: Validation
+    source: matrix_criteria
+    recordKinds: [StR]
+  designReview:
+    label: Design review
+    source: records
+    recordKinds: [Review]
+  designTransfer:
+    label: Design transfer
+    source: release_snapshot
+    recordKinds: []
+relationships:
+  - from: designInput
+    to: userNeed
+    name: satisfies
+    direction: source_to_target
+  - from: designInput
+    to: userNeed
+    name: satisfied_by
+    direction: target_to_source
+  - from: designReview
+    to: designInput
+    name: reviews
+    direction: source_to_target
+  - from: designReview
+    to: designInput
+    name: reviewed_by
+    direction: target_to_source

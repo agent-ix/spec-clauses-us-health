@@ -10,6 +10,7 @@ use std::fs;
 use std::path::Path;
 
 const PROFILE: &str = "spec_clauses_us_health/submissions/us-fda-premarket-software.yaml";
+const TRACE_PROFILE: &str = "spec_clauses_us_health/trace-matrices/fda-design-controls.yaml";
 
 const SETS: [(&str, &str); 2] = [
     (
@@ -116,7 +117,36 @@ fn enhanced_clauses_have_sections_of_their_own() {
 }
 
 #[test]
-fn the_npm_package_ships_the_submissions_directory() {
+/// Implements: FR-023-AC-1, FR-023-AC-2.
+fn the_fda_trace_profile_uses_existing_design_control_sources() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let text = fs::read_to_string(root.join(TRACE_PROFILE)).expect("trace-matrix profile");
+    for expected in [
+        "schemaVersion: trace-matrix-profile-v1",
+        "name: fda-design-controls",
+        "userNeed:\n    label: User need\n    source: records\n    recordKinds: [StR]",
+        "designInput:\n    label: Design input\n    source: records\n    recordKinds: [FR, NFR]",
+        "designOutput:\n    label: Design output\n    source: matrix_design_elements\n    recordKinds: []",
+        "verification:\n    label: Verification\n    source: matrix_criteria\n    recordKinds: [FR, NFR]",
+        "validation:\n    label: Validation\n    source: matrix_criteria\n    recordKinds: [StR]",
+        "designReview:\n    label: Design review\n    source: records\n    recordKinds: [Review]",
+        "designTransfer:\n    label: Design transfer\n    source: release_snapshot\n    recordKinds: []",
+        "name: satisfies\n    direction: source_to_target",
+        "name: satisfied_by\n    direction: target_to_source",
+        "name: reviews\n    direction: source_to_target",
+        "name: reviewed_by\n    direction: target_to_source",
+    ] {
+        assert!(text.contains(expected), "trace profile is missing {expected:?}");
+    }
+    assert!(
+        !text.contains("to: designTransfer"),
+        "a release snapshot must not be bound to a design output"
+    );
+}
+
+#[test]
+/// Implements: FR-022-AC-3, FR-023-AC-3.
+fn the_npm_package_ships_its_module_profiles() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
     let package = fs::read_to_string(root.join("package.json")).expect("package.json");
     let package: serde_json::Value = serde_json::from_str(&package).expect("json");
@@ -127,6 +157,16 @@ fn the_npm_package_ships_the_submissions_directory() {
             .iter()
             .any(|entry| entry == "submissions/")
     );
+    assert!(
+        package["files"]
+            .as_array()
+            .expect("files")
+            .iter()
+            .any(|entry| entry == "trace-matrices/"),
+        "package.json must include trace-matrices/"
+    );
     let stage = fs::read_to_string(root.join("scripts/stage-npm.mjs")).expect("stage-npm");
-    assert!(stage.contains(r#"const payload = ["manifest.yaml", "clauses", "submissions"];"#));
+    assert!(stage.contains(
+        r#"const payload = ["manifest.yaml", "clauses", "submissions", "trace-matrices"];"#
+    ));
 }
