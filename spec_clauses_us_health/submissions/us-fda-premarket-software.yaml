@@ -1,0 +1,150 @@
+# The software and cybersecurity documentation of an FDA premarket submission,
+# laid out section by section over the dossier documents Quoin generates.
+#
+# Read by `quoin dossier generate|check|export --submission
+# us-fda-premarket-software` (quoin FR-244 to FR-246). Clause ids only: the
+# clause wording lives in the clause sets beside this file. Which sections
+# apply comes from the repository's source-profile context
+# (`documentation_level`, `cyber_device`), never from this file.
+schemaVersion: submission-profile-v1
+name: us-fda-premarket-software
+title: FDA premarket software documentation
+bundleId: FDA-SW
+description: >-
+  The software documentation FDA's June 2023 device-software guidance asks a
+  premarket submission to include, at the basic or enhanced documentation
+  level, followed by the cybersecurity documentation of FDA's premarket
+  cybersecurity guidance. Each section lists the dossier documents that answer
+  it and anything the manufacturer supplies outside Quoin.
+sections:
+  - id: VI.A
+    title: Documentation level
+    clauses:
+      - set: {authority: us-fda, id: premarket-device-software, version: "2023-06-14"}
+        ids: [VI.A]
+    documents: [documentation-level-decision]
+  - id: VI.B
+    title: Software description
+    clauses:
+      - set: {authority: us-fda, id: premarket-device-software, version: "2023-06-14"}
+        ids: [VI.B]
+    documents: [software-description, device-description]
+  - id: VI.C
+    title: Risk management file
+    clauses:
+      - set: {authority: us-fda, id: premarket-device-software, version: "2023-06-14"}
+        ids: [VI.C]
+    documents: [risk-management-plan, risk-management]
+  - id: VI.D
+    title: Software requirements specification
+    clauses:
+      - set: {authority: us-fda, id: premarket-device-software, version: "2023-06-14"}
+        ids: [VI.D]
+    documents: [srs, trace-matrix]
+  - id: VI.E
+    title: System and software architecture
+    clauses:
+      - set: {authority: us-fda, id: premarket-device-software, version: "2023-06-14"}
+        ids: [VI.E]
+    documents: [architecture]
+  - id: VI.F
+    title: Software design specification (enhanced level)
+    clauses:
+      - set: {authority: us-fda, id: premarket-device-software, version: "2023-06-14"}
+        ids: [VI.F.enhanced]
+    documents: [software-design-specification]
+  - id: VI.G
+    title: Software development, configuration management and maintenance practices
+    clauses:
+      - set: {authority: us-fda, id: premarket-device-software, version: "2023-06-14"}
+        ids: [VI.G]
+    clientProvided:
+      - id: development-practices
+        description: >-
+          A summary of the manufacturer's software lifecycle, configuration
+          management and maintenance practices, or a declaration of conformity
+          to a recognized consensus standard.
+  - id: VI.G-enhanced
+    title: Configuration management and maintenance plans (enhanced level)
+    clauses:
+      - set: {authority: us-fda, id: premarket-device-software, version: "2023-06-14"}
+        ids: [VI.G.enhanced]
+    clientProvided:
+      - id: configuration-management-plan
+        description: >-
+          The complete configuration management and maintenance plans, or a
+          declaration of conformity to a recognized consensus standard.
+  - id: VI.H
+    title: Software testing as part of verification and validation
+    clauses:
+      - set: {authority: us-fda, id: premarket-device-software, version: "2023-06-14"}
+        ids: [VI.H]
+    documents: [verification-report, trace-matrix]
+  - id: VI.H-enhanced
+    title: Unit and integration testing (enhanced level)
+    clauses:
+      - set: {authority: us-fda, id: premarket-device-software, version: "2023-06-14"}
+        ids: [VI.H.enhanced]
+    documents: [verification-report]
+  - id: VI.I
+    title: Software version history
+    clauses:
+      - set: {authority: us-fda, id: premarket-device-software, version: "2023-06-14"}
+        ids: [VI.I]
+    documents: [release-record]
+  - id: VI.J
+    title: Unresolved software anomalies
+    clauses:
+      - set: {authority: us-fda, id: premarket-device-software, version: "2023-06-14"}
+        ids: [VI.J]
+    documents: [anomalies]
+  - id: CYB-1
+    title: Threat model
+    clauses:
+      - set: {authority: us-fda, id: premarket-cybersecurity, version: "2026-02-03"}
+        ids: [V.A.1]
+    documents: [threat-model]
+  - id: CYB-2
+    title: Cybersecurity risk assessment and processes
+    clauses:
+      - set: {authority: us-fda, id: premarket-cybersecurity, version: "2026-02-03"}
+        ids: [V.A.2, VII.C.2]
+    documents: [threat-model, risk-management]
+    clientProvided:
+      - id: security-risk-assessment
+        description: >-
+          The manufacturer's cybersecurity risk assessment, with the rationale
+          for each risk decision.
+  - id: CYB-3
+    title: Software bill of materials
+    clauses:
+      - set: {authority: us-fda, id: premarket-cybersecurity, version: "2026-02-03"}
+        ids: [V.A.4, VII.C.3]
+    documents: [soup]
+  - id: CYB-4
+    title: Unresolved anomalies and vulnerabilities
+    clauses:
+      - set: {authority: us-fda, id: premarket-cybersecurity, version: "2026-02-03"}
+        ids: [V.A.5]
+    documents: [anomalies]
+  - id: CYB-5
+    title: Security architecture views
+    clauses:
+      - set: {authority: us-fda, id: premarket-cybersecurity, version: "2026-02-03"}
+        ids: [V.B.2]
+    documents: [architecture, threat-model]
+  - id: CYB-6
+    title: Cybersecurity testing
+    clauses:
+      - set: {authority: us-fda, id: premarket-cybersecurity, version: "2026-02-03"}
+        ids: [V.C]
+    documents: [verification-report]
+  - id: CYB-7
+    title: Postmarket vulnerability management plan
+    clauses:
+      - set: {authority: us-fda, id: premarket-cybersecurity, version: "2026-02-03"}
+        ids: [VI.B, VII.C.1]
+    documents: [vulnerability-management-plan]
+  - id: RMM
+    title: Requirements mapping matrix
+    documents: [rmm]

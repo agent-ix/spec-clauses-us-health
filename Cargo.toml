@@ -25,3 +25,7 @@ path = "tests/publish.rs"
 [[test]]
 name = "spec"
 path = "tests/spec.rs"
+
+[[test]]
+name = "submissions"
+path = "tests/submissions.rs"

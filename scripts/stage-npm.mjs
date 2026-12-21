@@ -18,7 +18,7 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const inner = "spec_clauses_us_health";
-const payload = ["manifest.yaml", "clauses"];
+const payload = ["manifest.yaml", "clauses", "submissions"];
 const unownedBackupMessage =
   "stage-npm: .npm-stage-backup has no ownership marker and contains data; inspect and remove the unowned data before retrying";
 
