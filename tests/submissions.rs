@@ -260,6 +260,8 @@ fn installed_fda_profile_renders_through_dossier_generate() {
         assert!(report.contains(label), "Dossier output is missing {label}");
     }
     assert!(report.contains("### FR-1"));
+    assert!(report.contains("Trace: FR-1 --satisfies (SourceToTarget)--> StR-1"));
+    assert!(report.contains("no design-output-to-release relationship is recorded"));
     assert!(report.contains("Review-1"));
     fs::remove_dir_all(temporary).unwrap();
 }
@@ -383,6 +385,48 @@ fn npm_staging_refuses_cleanup_when_an_original_profile_backup_is_missing() {
         root.join("trace-matrices/fda-design-controls.yaml")
             .exists()
     );
+    fs::remove_dir_all(root).unwrap();
+}
+
+#[test]
+/// Implements: FR-023-AC-5.
+fn old_v1_npm_cleanup_preserves_unbacked_preexisting_trace_matrices() {
+    let root =
+        std::env::temp_dir().join(format!("spec-health-stage-old-v1-{}", std::process::id()));
+    if root.exists() {
+        fs::remove_dir_all(&root).unwrap();
+    }
+    let script = root.join("scripts/stage-npm.mjs");
+    fs::create_dir_all(root.join("scripts")).unwrap();
+    fs::create_dir_all(root.join(".npm-stage-backup")).unwrap();
+    fs::create_dir_all(root.join("trace-matrices")).unwrap();
+    fs::write(
+        root.join(".npm-stage-backup/owned.json"),
+        r#"{"version":1,"originals":[]}"#,
+    )
+    .unwrap();
+    fs::write(
+        root.join("trace-matrices/preexisting-local-profile.yaml"),
+        "keep me\n",
+    )
+    .unwrap();
+    fs::copy(
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("scripts/stage-npm.mjs"),
+        &script,
+    )
+    .unwrap();
+
+    let cleaned = Command::new("node")
+        .arg(&script)
+        .arg("--clean")
+        .status()
+        .unwrap();
+    assert!(cleaned.success(), "legacy cleanup failed: {cleaned}");
+    assert_eq!(
+        fs::read_to_string(root.join("trace-matrices/preexisting-local-profile.yaml")).unwrap(),
+        "keep me\n"
+    );
+    assert!(!root.join(".npm-stage-backup").exists());
     fs::remove_dir_all(root).unwrap();
 }
 

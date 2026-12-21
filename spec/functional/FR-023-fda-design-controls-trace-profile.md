@@ -46,8 +46,12 @@ infer missing relationships, or claim regulatory compliance.
   for `satisfies` / `satisfied_by` and `reviews` / `reviewed_by`. Design
   elements SHALL come from the existing matrix design-element associations,
   not from an inferred Quire relationship.
-- Verification SHALL select FR/NFR criteria, and validation SHALL select StR
-  criteria. A verification result SHALL NOT be presented as validation.
+- The `verification` role SHALL select FR/NFR matrix criteria and their
+  trace-tagged binders.
+- The `validation` role SHALL select StR criteria and their trace-tagged
+  binders.
+- The rendered validation role SHALL NOT present verification results as
+  validation results.
 - Design transfer SHALL show the release snapshot as standalone evidence. The
   profile SHALL NOT assert a design-output-to-release relationship that the
   source records do not declare.

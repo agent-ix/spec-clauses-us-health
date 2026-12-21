@@ -50,7 +50,11 @@ function restoreOriginals() {
   if (!pathExists(marker)) {
     return removeEmptyMarkerlessBackup(backupRoot);
   }
-  const { originals } = JSON.parse(readFileSync(marker, "utf8"));
+  const { version, originals } = JSON.parse(readFileSync(marker, "utf8"));
+  if (version !== 1 && version !== 2) {
+    console.error("stage-npm: unsupported owned staging marker version; refusing cleanup");
+    return false;
+  }
   if (
     !Array.isArray(originals) ||
     originals.some((item) => !payload.includes(item))
@@ -72,7 +76,7 @@ function restoreOriginals() {
     if (pathExists(backup)) {
       rmSync(target, { recursive: true, force: true });
       renameSync(backup, target);
-    } else if (!originals.includes(item)) {
+    } else if (!originals.includes(item) && !(version === 1 && item === "trace-matrices")) {
       rmSync(target, { recursive: true, force: true });
     }
   }
@@ -112,7 +116,7 @@ const originals = payload.filter((item) => pathExists(join(root, item)));
 try {
   writeFileSync(
     join(backupRoot, "owned.json"),
-    JSON.stringify({ version: 1, originals }),
+    JSON.stringify({ version: 2, originals }),
   );
 } catch (error) {
   chmodSync(backupRoot, 0o700);
