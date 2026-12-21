@@ -182,7 +182,7 @@ fn the_fda_profile_leaves_design_transfer_unbound() {
 
 #[test]
 /// Implements: FR-023-AC-6.
-#[ignore = "requires QUOIN_BIN from the Quoin FR-249 implementation worktree"]
+#[ignore = "requires QUOIN_BIN from the Quoin FR-253 implementation worktree"]
 fn installed_fda_profile_renders_through_dossier_generate() {
     let quoin = std::env::var_os("QUOIN_BIN").expect("set QUOIN_BIN to the tested Quoin binary");
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));

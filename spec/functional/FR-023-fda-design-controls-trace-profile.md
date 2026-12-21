@@ -5,7 +5,7 @@ type: FR
 relationships:
   - target: "ix://agent-ix/spec-clauses-us-health/FR-022"
     type: extends
-  - target: "ix://agent-ix/quoin/FR-249"
+  - target: "ix://agent-ix/quoin/FR-253"
     type: references
 ---
 # FR-023: The module ships an FDA design-controls trace-matrix profile
@@ -68,7 +68,7 @@ infer missing relationships, or claim regulatory compliance.
 
 - **Upstream**: [FR-022](./FR-022-fda-premarket-submission-profile.md),
   which establishes the module's FDA profile data and packaging conventions;
-  Quoin FR-249, which defines the generic trace-matrix profile contract and
+  Quoin FR-253, which defines the generic trace-matrix profile contract and
   installed-profile selector.
 - **Downstream**: PLAT-2398 may select this shared mapping from its QMSR report
   profile.
