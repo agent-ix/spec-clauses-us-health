@@ -613,11 +613,19 @@ licensing boundary for every published file. The module uses existing
 `clause-set-v1`, `clause_sets`, clause evaluation, publication checking, and
 discharge/RMM commands; no engine changes are in scope.
 
+The module also ships one quoin submission profile,
+[FR-022](./functional/FR-022-fda-premarket-submission-profile.md): module data
+that lays out the FDA premarket software and cybersecurity documentation
+section by section over quoin's dossier documents (quoin FR-244 to FR-246). It
+names clause ids only and decides no applicability.
+
 ### Upstream Contracts
 
 - `quire-rs` FR-073 and FR-083: clause-set model, validation, and publication
   checks.
 - `quoin` FR-133, FR-135, and FR-140: discharge evidence and RMM.
+- `quoin` FR-244 to FR-246: submission profiles, the package document and
+  submission export.
 - Existing implementations: `quire-rs/src/clauses.rs`,
   `quire-rs/src/loader/manifest.rs`, `quire-cli/src/commands/clauses.rs`,
   `quire-cli/src/commands/publish_check.rs`, and
@@ -641,6 +649,9 @@ through the Quire CLI pinned in `tools/package.json`:
   undeclared applicability dimension or value, a crosswalk with an unknown
   source clause or no relation, and restricted (`licensed`) text.
 - `publish`: `quire publish-check` accepts the module.
+- `submissions`: the FDA submission profile names every clause of the two FDA
+  guidance sets exactly once and nothing else, gives each enhanced-level clause
+  a section of its own, and is in the npm package (FR-022).
 - `spec`: `quire validate` accepts `spec/**/*.md` and the Markdown of
   `tests/corpus/`.
 

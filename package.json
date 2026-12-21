@@ -5,7 +5,7 @@
   "license": "AGPL-3.0-or-later",
   "author": "Agent IX <agents@agent-ix.dev>",
   "keywords": ["agent-ix", "quire", "quoin", "clause-sets", "us-health-law"],
-  "files": ["manifest.yaml", "clauses/", "README.md", "LICENSE"],
+  "files": ["manifest.yaml", "clauses/", "submissions/", "README.md", "LICENSE"],
   "scripts": {
     "prepack": "node scripts/stage-npm.mjs",
     "postpack": "node scripts/stage-npm.mjs --clean"
