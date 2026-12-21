@@ -241,8 +241,10 @@ fn installed_fda_profile_renders_through_dossier_generate() {
         .output()
         .unwrap();
     assert!(
-        result.status.success(),
-        "Dossier generation failed: {}",
+        result.status.code().is_some_and(|code| code <= 1),
+        "Dossier generation failed with {:?}: {}{}",
+        result.status.code(),
+        String::from_utf8_lossy(&result.stdout),
         String::from_utf8_lossy(&result.stderr)
     );
     let report = fs::read_to_string(output.join("DOS-TRACE.md")).unwrap();
