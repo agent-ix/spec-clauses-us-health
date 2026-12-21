@@ -1,0 +1,31 @@
+manifest_version: 1.0.0
+name: fda-trace-dossier-fixture
+version: 0.1.0
+artifact_types:
+  - name: FR
+    grammar_ref: iso-spec-core
+  - name: NFR
+    grammar_ref: iso-spec-core
+  - name: StR
+    grammar_ref: iso-spec-core
+  - name: Review
+    grammar_ref: iso-spec-core
+traceability:
+  trace_targets:
+    - name: acceptance-criterion
+      archetype: FR
+      section: Acceptance Criteria
+      id_column: ID
+    - name: validation-criterion
+      archetype: StR
+      section: Validation Criteria
+      id_column: ID
+  obligations:
+    - name: acceptance-criterion
+      target: acceptance-criterion
+      statement_column: Criteria
+      method_column: Verification
+    - name: validation-criterion
+      target: validation-criterion
+      statement_column: Criteria
+      method_column: Verification

@@ -8,6 +8,7 @@
 use std::collections::BTreeMap;
 use std::fs;
 use std::path::Path;
+use std::process::Command;
 
 const PROFILE: &str = "spec_clauses_us_health/submissions/us-fda-premarket-software.yaml";
 const TRACE_PROFILE: &str = "spec_clauses_us_health/trace-matrices/fda-design-controls.yaml";
@@ -117,7 +118,7 @@ fn enhanced_clauses_have_sections_of_their_own() {
 }
 
 #[test]
-/// Implements: FR-023-AC-1, FR-023-AC-2.
+/// Implements: FR-023-AC-1.
 fn the_fda_trace_profile_uses_existing_design_control_sources() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
     let text = fs::read_to_string(root.join(TRACE_PROFILE)).expect("trace-matrix profile");
@@ -126,18 +127,22 @@ fn the_fda_trace_profile_uses_existing_design_control_sources() {
         "name: fda-design-controls",
         "userNeed:\n    label: User need\n    source: records\n    recordKinds: [StR]",
         "designInput:\n    label: Design input\n    source: records\n    recordKinds: [FR, NFR]",
-        "designOutput:\n    label: Design output\n    source: matrix_design_elements\n    recordKinds: []",
+        "designOutput:\n    label: Design output\n    source: matrix_design_elements",
         "verification:\n    label: Verification\n    source: matrix_criteria\n    recordKinds: [FR, NFR]",
         "validation:\n    label: Validation\n    source: matrix_criteria\n    recordKinds: [StR]",
         "designReview:\n    label: Design review\n    source: records\n    recordKinds: [Review]",
-        "designTransfer:\n    label: Design transfer\n    source: release_snapshot\n    recordKinds: []",
+        "designTransfer:\n    label: Design transfer\n    source: release_snapshot",
         "name: satisfies\n    direction: source_to_target",
         "name: satisfied_by\n    direction: target_to_source",
         "name: reviews\n    direction: source_to_target",
         "name: reviewed_by\n    direction: target_to_source",
     ] {
-        assert!(text.contains(expected), "trace profile is missing {expected:?}");
+        assert!(
+            text.contains(expected),
+            "trace profile is missing {expected:?}"
+        );
     }
+    assert!(!text.contains("recordKinds: []"));
     assert!(
         !text.contains("to: designTransfer"),
         "a release snapshot must not be bound to a design output"
@@ -145,7 +150,242 @@ fn the_fda_trace_profile_uses_existing_design_control_sources() {
 }
 
 #[test]
-/// Implements: FR-022-AC-3, FR-023-AC-3.
+/// Implements: FR-023-AC-2.
+fn the_fda_profile_selects_verification_from_fr_and_nfr_criteria() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let text = fs::read_to_string(root.join(TRACE_PROFILE)).expect("trace-matrix profile");
+    assert!(text.contains(
+        "verification:\n    label: Verification\n    source: matrix_criteria\n    recordKinds: [FR, NFR]"
+    ));
+}
+
+#[test]
+/// Implements: FR-023-AC-3.
+fn the_fda_profile_selects_validation_from_stakeholder_criteria() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let text = fs::read_to_string(root.join(TRACE_PROFILE)).expect("trace-matrix profile");
+    assert!(text.contains(
+        "validation:\n    label: Validation\n    source: matrix_criteria\n    recordKinds: [StR]"
+    ));
+}
+
+#[test]
+/// Implements: FR-023-AC-4.
+fn the_fda_profile_leaves_design_transfer_unbound() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let text = fs::read_to_string(root.join(TRACE_PROFILE)).expect("trace-matrix profile");
+    assert!(
+        text.contains("designTransfer:\n    label: Design transfer\n    source: release_snapshot")
+    );
+    assert!(!text.contains("to: designTransfer"));
+}
+
+#[test]
+/// Implements: FR-023-AC-6.
+#[ignore = "requires QUOIN_BIN from the Quoin FR-249 implementation worktree"]
+fn installed_fda_profile_renders_through_dossier_generate() {
+    let quoin = std::env::var_os("QUOIN_BIN").expect("set QUOIN_BIN to the tested Quoin binary");
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let fixture = root.join("tests/fixtures/fda-trace-dossier");
+    let temporary =
+        std::env::temp_dir().join(format!("fda-profile-dossier-{}", std::process::id()));
+    if temporary.exists() {
+        fs::remove_dir_all(&temporary).unwrap();
+    }
+    fs::create_dir_all(&temporary).unwrap();
+    let installed_module = if let Some(module_root) = std::env::var_os("FDA_MODULE_ROOT") {
+        Path::new(&module_root).to_owned()
+    } else {
+        let module_root = temporary.join("installed-module");
+        fs::create_dir_all(module_root.join("trace-matrices")).unwrap();
+        fs::copy(
+            root.join("spec_clauses_us_health/manifest.yaml"),
+            module_root.join("manifest.yaml"),
+        )
+        .unwrap();
+        fs::copy(
+            root.join(TRACE_PROFILE),
+            module_root.join("trace-matrices/fda-design-controls.yaml"),
+        )
+        .unwrap();
+        module_root
+    };
+    let output = temporary.join("output");
+    let quoin_path = Path::new(&quoin);
+    let old_path = std::env::var_os("PATH").unwrap_or_default();
+    let path = format!(
+        "{}:{}",
+        quoin_path.parent().unwrap().display(),
+        old_path.to_string_lossy()
+    );
+    let result = Command::new(&quoin)
+        .args([
+            "dossier",
+            "generate",
+            "--scope",
+            fixture.join("scope").to_str().unwrap(),
+            "--module",
+            installed_module.to_str().unwrap(),
+            "--module",
+            fixture.join("requirements-module").to_str().unwrap(),
+            "--doc",
+            "trace-matrix",
+            "--trace-matrix-profile",
+            "fda-design-controls",
+            "--version",
+            "1",
+            "--out",
+            output.to_str().unwrap(),
+        ])
+        .env("PATH", path)
+        .output()
+        .unwrap();
+    assert!(
+        result.status.success(),
+        "Dossier generation failed: {}",
+        String::from_utf8_lossy(&result.stderr)
+    );
+    let report = fs::read_to_string(output.join("DOS-TRACE.md")).unwrap();
+    for label in [
+        "## User need",
+        "## Design input",
+        "#### Design output",
+        "#### Verification",
+        "#### Design review",
+        "## Validation",
+        "## Design transfer",
+    ] {
+        assert!(report.contains(label), "Dossier output is missing {label}");
+    }
+    assert!(report.contains("### FR-1"));
+    assert!(report.contains("Review-1"));
+    fs::remove_dir_all(temporary).unwrap();
+}
+
+#[test]
+/// Implements: FR-023-AC-5.
+fn interrupted_npm_staging_restores_a_preexisting_trace_matrices_directory() {
+    let root =
+        std::env::temp_dir().join(format!("spec-health-stage-recovery-{}", std::process::id()));
+    if root.exists() {
+        fs::remove_dir_all(&root).unwrap();
+    }
+    let inner = root.join("spec_clauses_us_health");
+    let script = root.join("scripts/stage-npm.mjs");
+    fs::create_dir_all(inner.join("trace-matrices")).unwrap();
+    fs::create_dir_all(inner.join("clauses")).unwrap();
+    fs::create_dir_all(inner.join("submissions")).unwrap();
+    fs::create_dir_all(script.parent().unwrap()).unwrap();
+    fs::create_dir_all(root.join("trace-matrices")).unwrap();
+    fs::write(inner.join("manifest.yaml"), "name: fixture\n").unwrap();
+    fs::write(
+        inner.join("trace-matrices/fda-design-controls.yaml"),
+        "name: staged profile\n",
+    )
+    .unwrap();
+    fs::write(
+        root.join("trace-matrices/preexisting-profile.yaml"),
+        "keep me\n",
+    )
+    .unwrap();
+    fs::copy(
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("scripts/stage-npm.mjs"),
+        &script,
+    )
+    .unwrap();
+
+    let staged = Command::new("node").arg(&script).status().unwrap();
+    assert!(staged.success(), "staging failed: {staged}");
+    assert!(
+        root.join("trace-matrices/fda-design-controls.yaml")
+            .exists()
+    );
+    assert!(
+        !root
+            .join("trace-matrices/preexisting-profile.yaml")
+            .exists()
+    );
+
+    let restored = Command::new("node")
+        .arg(&script)
+        .arg("--clean")
+        .status()
+        .unwrap();
+    assert!(restored.success(), "cleanup failed: {restored}");
+    assert_eq!(
+        fs::read_to_string(root.join("trace-matrices/preexisting-profile.yaml")).unwrap(),
+        "keep me\n"
+    );
+    assert!(
+        !root
+            .join("trace-matrices/fda-design-controls.yaml")
+            .exists()
+    );
+    assert!(!root.join(".npm-stage-backup").exists());
+    fs::remove_dir_all(root).unwrap();
+}
+
+#[test]
+/// Implements: FR-023-AC-5.
+fn npm_staging_refuses_cleanup_when_an_original_profile_backup_is_missing() {
+    let root = std::env::temp_dir().join(format!(
+        "spec-health-stage-incomplete-{}",
+        std::process::id()
+    ));
+    if root.exists() {
+        fs::remove_dir_all(&root).unwrap();
+    }
+    let inner = root.join("spec_clauses_us_health");
+    let script = root.join("scripts/stage-npm.mjs");
+    fs::create_dir_all(inner.join("trace-matrices")).unwrap();
+    fs::create_dir_all(inner.join("clauses")).unwrap();
+    fs::create_dir_all(inner.join("submissions")).unwrap();
+    fs::create_dir_all(root.join("scripts")).unwrap();
+    fs::create_dir_all(root.join("trace-matrices")).unwrap();
+    fs::write(inner.join("manifest.yaml"), "name: fixture\n").unwrap();
+    fs::write(
+        inner.join("trace-matrices/fda-design-controls.yaml"),
+        "profile\n",
+    )
+    .unwrap();
+    fs::write(
+        root.join("trace-matrices/preexisting-profile.yaml"),
+        "keep me\n",
+    )
+    .unwrap();
+    fs::copy(
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("scripts/stage-npm.mjs"),
+        &script,
+    )
+    .unwrap();
+
+    assert!(
+        Command::new("node")
+            .arg(&script)
+            .status()
+            .unwrap()
+            .success()
+    );
+    fs::remove_dir_all(root.join(".npm-stage-backup/trace-matrices")).unwrap();
+    let refused = Command::new("node")
+        .arg(&script)
+        .arg("--clean")
+        .status()
+        .unwrap();
+    assert!(
+        !refused.success(),
+        "cleanup must refuse to discard the marker"
+    );
+    assert!(root.join(".npm-stage-backup/owned.json").exists());
+    assert!(
+        root.join("trace-matrices/fda-design-controls.yaml")
+            .exists()
+    );
+    fs::remove_dir_all(root).unwrap();
+}
+
+#[test]
+/// Implements: FR-022-AC-3, FR-023-AC-5.
 fn the_npm_package_ships_its_module_profiles() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
     let package = fs::read_to_string(root.join("package.json")).expect("package.json");

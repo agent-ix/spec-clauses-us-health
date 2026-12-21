@@ -12,7 +12,6 @@ roles:
   designOutput:
     label: Design output
     source: matrix_design_elements
-    recordKinds: []
   verification:
     label: Verification
     source: matrix_criteria
@@ -28,7 +27,6 @@ roles:
   designTransfer:
     label: Design transfer
     source: release_snapshot
-    recordKinds: []
 relationships:
   - from: designInput
     to: userNeed

@@ -26,6 +26,18 @@ infer missing relationships, or claim regulatory compliance.
 - It SHALL define exactly the seven roles `userNeed`, `designInput`,
   `designOutput`, `verification`, `validation`, `designReview`, and
   `designTransfer`.
+- The role labels SHALL use these exact FDA design-controls terms:
+
+  | Role | Exact label |
+  |---|---|
+  | `userNeed` | `User need` |
+  | `designInput` | `Design input` |
+  | `designOutput` | `Design output` |
+  | `verification` | `Verification` |
+  | `validation` | `Validation` |
+  | `designReview` | `Design review` |
+  | `designTransfer` | `Design transfer` |
+
 - The role sources SHALL select stakeholder requirements (`StR`), functional
   and non-functional requirements (`FR`, `NFR`), matrix design elements,
   matrix criteria, review records, and the release snapshot supplied to the
@@ -46,13 +58,17 @@ infer missing relationships, or claim regulatory compliance.
 | ID | Criteria | Verification |
 |----|----------|--------------|
 | FR-023-AC-1 | The FDA profile names all seven roles with the module's exact FDA labels and existing source selectors. | Test |
-| FR-023-AC-2 | Verification selects FR/NFR criteria and validation selects StR criteria; transfer is an unbound release snapshot. | Test |
-| FR-023-AC-3 | `package.json` `files` and the npm staging payload include `trace-matrices/`. | Test |
+| FR-023-AC-2 | Verification selects exactly FR/NFR matrix criteria and their existing trace-tagged binders. | Test |
+| FR-023-AC-3 | Validation selects exactly StR criteria and their own binders; verification evidence is not presented as validation. | Test |
+| FR-023-AC-4 | Design transfer shows the supplied release snapshot as standalone evidence and explicitly leaves the design-output-to-release relationship unbound. | Test |
+| FR-023-AC-5 | `package.json` `files` and the npm staging payload include `trace-matrices/`, and cleanup restores a pre-existing `trace-matrices/` after an interrupted package stage without discarding it when its backup is missing. | Test |
+| FR-023-AC-6 | After installation, `fda-design-controls` is discoverable by Quoin's trace-matrix profile selector and renders through `quoin dossier generate` using the exact labels above. | Test |
 
 ## Dependencies
 
 - **Upstream**: [FR-022](./FR-022-fda-premarket-submission-profile.md),
   which establishes the module's FDA profile data and packaging conventions;
-  Quoin FR-249, which defines the generic trace-matrix profile contract.
+  Quoin FR-249, which defines the generic trace-matrix profile contract and
+  installed-profile selector.
 - **Downstream**: PLAT-2398 may select this shared mapping from its QMSR report
   profile.

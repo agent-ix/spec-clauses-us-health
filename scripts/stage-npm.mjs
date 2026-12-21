@@ -4,6 +4,7 @@ import {
   cpSync,
   chmodSync,
   existsSync,
+  lstatSync,
   mkdirSync,
   readFileSync,
   renameSync,
@@ -20,7 +21,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const inner = "spec_clauses_us_health";
 const payload = ["manifest.yaml", "clauses", "submissions", "trace-matrices"];
 const unownedBackupMessage =
-  "stage-npm: .npm-stage-backup has no ownership marker and contains data; inspect and remove the unowned data before retrying";
+  "stage-npm: .npm-stage-backup is unowned or incomplete; inspect and recover it before retrying";
 
 function removeEmptyMarkerlessBackup(backupRoot) {
   if (!existsSync(backupRoot)) return true;
@@ -33,18 +34,42 @@ function removeEmptyMarkerlessBackup(backupRoot) {
   }
 }
 
+function pathExists(path) {
+  try {
+    lstatSync(path);
+    return true;
+  } catch (error) {
+    if (error.code === "ENOENT") return false;
+    throw error;
+  }
+}
+
 function restoreOriginals() {
   const backupRoot = join(root, ".npm-stage-backup");
   const marker = join(backupRoot, "owned.json");
-  if (!existsSync(marker)) {
+  if (!pathExists(marker)) {
     return removeEmptyMarkerlessBackup(backupRoot);
   }
   const { originals } = JSON.parse(readFileSync(marker, "utf8"));
+  if (
+    !Array.isArray(originals) ||
+    originals.some((item) => !payload.includes(item))
+  ) {
+    console.error("stage-npm: invalid owned staging marker; refusing cleanup");
+    return false;
+  }
+  const missing = originals.filter((item) => !pathExists(join(backupRoot, item)));
+  if (missing.length > 0) {
+    console.error(
+      `stage-npm: original staged payload is missing from backup: ${missing.join(", ")}`,
+    );
+    return false;
+  }
 
   for (const item of payload) {
     const backup = join(backupRoot, item);
     const target = join(root, item);
-    if (existsSync(backup)) {
+    if (pathExists(backup)) {
       rmSync(target, { recursive: true, force: true });
       renameSync(backup, target);
     } else if (!originals.includes(item)) {
@@ -65,7 +90,7 @@ if (process.argv.includes("--clean")) {
 
 const backupRoot = join(root, ".npm-stage-backup");
 if (existsSync(backupRoot)) {
-  if (!existsSync(join(backupRoot, "owned.json"))) {
+  if (!pathExists(join(backupRoot, "owned.json"))) {
     if (!removeEmptyMarkerlessBackup(backupRoot)) {
       console.error(unownedBackupMessage);
       process.exit(1);
@@ -83,7 +108,7 @@ if (!existsSync(join(root, inner)) || !statSync(join(root, inner)).isDirectory()
 }
 
 mkdirSync(backupRoot);
-const originals = payload.filter((item) => existsSync(join(root, item)));
+const originals = payload.filter((item) => pathExists(join(root, item)));
 try {
   writeFileSync(
     join(backupRoot, "owned.json"),
@@ -105,7 +130,7 @@ try {
 try {
   for (const item of payload) {
     const target = join(root, item);
-    if (existsSync(target)) renameSync(target, join(backupRoot, item));
+    if (pathExists(target)) renameSync(target, join(backupRoot, item));
     const source = join(root, inner, item);
     if (existsSync(source)) cpSync(source, target, { recursive: true });
   }
