@@ -46,10 +46,9 @@ status for each shipped clause set and profile.
 
 Each clause carries an identifier, a force (mandatory or recommended), an
 applicability rule over context you declare, and the named outputs that would
-back it. Crosswalks are informative links to related clauses: 524B to the
-FDA cybersecurity guidance and to NIST SP 800-53, the FDA cybersecurity
-guidance to NIST SP 800-53, the device-software guidance to Part 820, and the
-HIPAA Security Rule to NIST SP 800-53.
+back it. The HIPAA Security Rule set also records the relationships to NIST SP
+800-53 that NIST publishes with SP 800-66 Rev. 2. The pack maps no other clause
+to another law or framework.
 
 ## Install
 
