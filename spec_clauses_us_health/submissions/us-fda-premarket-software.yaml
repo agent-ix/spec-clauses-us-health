@@ -162,30 +162,55 @@ sections:
       - set: {authority: us-congress, id: fdca-524b, version: "2026-10-15"}
         ids: [524B(b)(1)]
     documents: [vulnerability-management-plan, anomalies]
+    clientProvided:
+      - id: vulnerability-assessment
+        description: >-
+          The manufacturer's assessment of identified vulnerabilities and
+          security findings, including disposition and supporting evidence.
   - id: 524B(b)(2)
     title: Cybersecurity processes and procedures
     clauses:
       - set: {authority: us-congress, id: fdca-524b, version: "2026-10-15"}
         ids: [524B(b)(2)]
     documents: [vulnerability-management-plan, risk-management]
+    clientProvided:
+      - id: security-risk-records
+        description: >-
+          Security risk records for cybersecurity processes and procedures
+          that are not represented in the generated risk-management document.
   - id: 524B(b)(2)(A)
     title: Regular-cycle cybersecurity updates
     clauses:
       - set: {authority: us-congress, id: fdca-524b, version: "2026-10-15"}
         ids: [524B(b)(2)(A)]
-    documents: [vulnerability-management-plan]
+    documents: [vulnerability-management-plan, risk-management]
+    clientProvided:
+      - id: security-risk-records
+        description: >-
+          Security risk records supporting the manufacturer's regular-cycle
+          cybersecurity updates.
   - id: 524B(b)(2)(B)
     title: Critical-vulnerability updates
     clauses:
       - set: {authority: us-congress, id: fdca-524b, version: "2026-10-15"}
         ids: [524B(b)(2)(B)]
-    documents: [vulnerability-management-plan, anomalies]
+    documents: [vulnerability-management-plan, risk-management, anomalies]
+    clientProvided:
+      - id: security-risk-records
+        description: >-
+          Security risk records supporting the manufacturer's critical-
+          vulnerability updates.
   - id: 524B(b)(3)
     title: Software bill of materials
     clauses:
       - set: {authority: us-congress, id: fdca-524b, version: "2026-10-15"}
         ids: [524B(b)(3)]
     documents: [soup]
+    clientProvided:
+      - id: sbom
+        description: >-
+          The manufacturer-generated CycloneDX or SPDX software bill of
+          materials, with component support status and end-of-support dates.
   - id: 524B(b)(4)
     title: Additional cybersecurity requirements
     clauses:
