@@ -250,6 +250,27 @@ recorded decision that it is not reasonable and appropriate.
 | 164.312 technical | Health-data flow projection (`quire relations --health-data-flows`) | Access-control records, security controls, audit-logging records, procedures | Needs a declared architecture model |
 | 164.314, 164.316 | Nothing | Written procedures and documentation | Procedures only |
 
+## The documentation level is checked against your decision
+
+The `us-fda-premarket-software` profile compares `documentation_level` in your
+source-profile context with `level` in your documentation level decision record
+(`documentation_level_decision`). The comparison is exact, so write the level as
+`basic` or `enhanced` in both places. When they differ, the package document
+`DOS-PKG` carries a `context_decision_mismatch` gap that names both values. A
+level missing on either side is a `context_decision_missing` gap. `generate` and
+`check` still finish when the levels differ. Both exit 1 for any gap, so read the
+gap list, not the exit status.
+
+The first versions that read this mapping are Quoin 0.46.0 and Dossier 0.1.0.
+
+- Quoin 0.45.1 refuses the whole profile: it exits 2 with
+  `DOSSIER_INVALID_SUBMISSION` and ``unknown field `contextDecisions` `` and
+  writes nothing.
+- Quoin 0.47.0 and later has no dossier commands.
+- With Quoin 0.46.0 and its default modules, `quoin dossier export` of this
+  profile stops on structural validation of `DOS-PKG`, whether or not the levels
+  agree. Use `generate` and `check` for the comparison.
+
 ## What the tool does not do
 
 - It never assigns risk scores, safety or security classes, documentation
