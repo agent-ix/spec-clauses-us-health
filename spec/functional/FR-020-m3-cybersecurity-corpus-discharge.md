@@ -13,8 +13,6 @@ relationships:
     type: extends
   - target: "ix://agent-ix/spec-clauses-us-health/FR-010"
     type: extends
-  - target: "ix://agent-ix/spec-clauses-us-health/FR-011"
-    type: extends
 ---
 # FR-020: M3 cybersecurity sets discharge from the reference corpus
 
@@ -60,6 +58,5 @@ applicability, and the producer mapping defined in the master specification.
 - Extends the shared evidence-reference and deterministic-rendering contracts
   in [FR-019](./FR-019-m2-corpus-discharge.md), [FR-007](./FR-007-reference-corpus.md),
   [FR-008](./FR-008-fdca-section-524b-clause-set.md),
-  [FR-009](./FR-009-fda-premarket-cybersecurity-guidance-clause-set.md),
-  [FR-010](./FR-010-cybersecurity-output-catalog.md), and
-  [FR-011](./FR-011-cybersecurity-clause-crosswalks.md).
+  [FR-009](./FR-009-fda-premarket-cybersecurity-guidance-clause-set.md), and
+  [FR-010](./FR-010-cybersecurity-output-catalog.md).

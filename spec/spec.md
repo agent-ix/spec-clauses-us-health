@@ -34,8 +34,8 @@ It does not determine whether a customer is legally compliant.
   metadata, sources, clause identifiers, force, classification dimensions,
   applicability expressions, and expected outputs.
 - The section 524B, FDA cybersecurity, and FDA device-software guidance set
-  identities, rights metadata, clause tables, applicability, expected outputs,
-  and crosswalk conventions.
+  identities, rights metadata, clause tables, applicability and expected
+  outputs.
 - A stable output catalog for all US Health-Law sets in this repository; the
   EU pack may adopt the names in its own specification.
 - Customer-owned obligations, the synthetic discharge corpus, and module
@@ -182,76 +182,6 @@ the user supplies the same `cyber_device` value; the pack does not infer it.
 | `VII.C.1` | `eq cyber_device yes` | `vulnerability-management-plan`, `vulnerability-assessment` |
 | `VII.C.2` | `eq cyber_device yes` | `security-risk-assessment`, `security-architecture-views`, `cybersecurity-test-results` |
 | `VII.C.3` | `eq cyber_device yes` | `sbom` |
-
-### Cybersecurity Crosswalk Plan
-
-The 524B set crosswalks its clauses to the guidance recommendations that
-describe evidence relevant to each statutory obligation. The implementation
-crosswalk also maps 524B and guidance clauses to `nist/sp800-53@5.2.0` when the
-published `spec-objects-security` module is installed as a test dependency. The
-NIST target identifiers are declared by that module; copied target catalogs are
-out of scope. Each 524B clause has at least one guidance target. Each crosswalk
-target in the NIST set must resolve. A missing NIST target fails validation and
-identifies the unknown identifier. Crosswalks are informative mappings; they do
-not claim that a device is compliant, that one clause is equivalent to another,
-or that a control satisfies a legal obligation. Each relation value uses the
-`ClauseSet` enum: `equivalent`, `partial`, or `informative`. Every mapping in
-this plan is `informative`: it points readers to related guidance or controls
-and makes no equivalence or partial-coverage claim.
-
-For `524B(b)(4)`, the statute authorizes FDA to require other cybersecurity
-requirements through regulation. The current guidance's footnote 14 explains
-that FDA is not required to issue a regulation elaborating the requirements
-already specified in section 524B; it does not identify a specific additional
-regulation under this paragraph. The `VII.C.2` pointer is included only as
-context because that section discusses cybersecurity processes and procedures
-for reasonable assurance under `524B(b)(2)`. The `SA-8` pointer is included
-only because NIST describes it as a general security-engineering-principles
-control. Neither pointer asserts coverage of `524B(b)(4)`, identifies an
-additional FDA regulation, or establishes equivalence or legal compliance.
-
-| Source clause | Target set key | Target ID | Relation |
-|---|---|---|---|
-| `524B(a)` | `us-fda/premarket-cybersecurity@2026-02-03` | `VII.C.1` | `informative` |
-| `524B(a)` | `us-fda/premarket-cybersecurity@2026-02-03` | `VII.C.2` | `informative` |
-| `524B(a)` | `us-fda/premarket-cybersecurity@2026-02-03` | `VII.C.3` | `informative` |
-| `524B(b)(1)` | `us-fda/premarket-cybersecurity@2026-02-03` | `VII.C.1` | `informative` |
-| `524B(b)(1)` | `us-fda/premarket-cybersecurity@2026-02-03` | `VI.B` | `informative` |
-| `524B(b)(2)` | `us-fda/premarket-cybersecurity@2026-02-03` | `VII.C.2` | `informative` |
-| `524B(b)(2)(A)` | `us-fda/premarket-cybersecurity@2026-02-03` | `VII.C.2` | `informative` |
-| `524B(b)(2)(B)` | `us-fda/premarket-cybersecurity@2026-02-03` | `VII.C.2` | `informative` |
-| `524B(b)(3)` | `us-fda/premarket-cybersecurity@2026-02-03` | `VII.C.3` | `informative` |
-| `524B(b)(4)` | `us-fda/premarket-cybersecurity@2026-02-03` | `VII.C.2` | `informative` |
-| `524B(a)` | `nist/sp800-53@5.2.0` | `RA-3` | `informative` |
-| `524B(b)(1)` | `nist/sp800-53@5.2.0` | `RA-5` | `informative` |
-| `524B(b)(1)` | `nist/sp800-53@5.2.0` | `SI-5` | `informative` |
-| `524B(b)(2)` | `nist/sp800-53@5.2.0` | `SA-3` | `informative` |
-| `524B(b)(2)` | `nist/sp800-53@5.2.0` | `SA-8` | `informative` |
-| `524B(b)(2)(A)` | `nist/sp800-53@5.2.0` | `SA-3` | `informative` |
-| `524B(b)(2)(A)` | `nist/sp800-53@5.2.0` | `SA-8` | `informative` |
-| `524B(b)(2)(B)` | `nist/sp800-53@5.2.0` | `SI-2` | `informative` |
-| `524B(b)(3)` | `nist/sp800-53@5.2.0` | `CM-8` | `informative` |
-| `524B(b)(3)` | `nist/sp800-53@5.2.0` | `SR-4` | `informative` |
-| `524B(b)(4)` | `nist/sp800-53@5.2.0` | `SA-8` | `informative` |
-| `V.A.1` | `nist/sp800-53@5.2.0` | `RA-3` | `informative` |
-| `V.A.2` | `nist/sp800-53@5.2.0` | `RA-3` | `informative` |
-| `V.A.2` | `nist/sp800-53@5.2.0` | `RA-5` | `informative` |
-| `V.A.4` | `nist/sp800-53@5.2.0` | `CM-8` | `informative` |
-| `V.A.4` | `nist/sp800-53@5.2.0` | `SR-4` | `informative` |
-| `V.A.5` | `nist/sp800-53@5.2.0` | `RA-5` | `informative` |
-| `V.A.5` | `nist/sp800-53@5.2.0` | `SI-2` | `informative` |
-| `V.B.2` | `nist/sp800-53@5.2.0` | `SA-8` | `informative` |
-| `V.B.2` | `nist/sp800-53@5.2.0` | `SA-11` | `informative` |
-| `V.C` | `nist/sp800-53@5.2.0` | `CA-8` | `informative` |
-| `V.C` | `nist/sp800-53@5.2.0` | `SA-11` | `informative` |
-| `VI.B` | `nist/sp800-53@5.2.0` | `RA-5` | `informative` |
-| `VI.B` | `nist/sp800-53@5.2.0` | `SI-5` | `informative` |
-| `VII.C.1` | `nist/sp800-53@5.2.0` | `RA-5` | `informative` |
-| `VII.C.1` | `nist/sp800-53@5.2.0` | `SI-5` | `informative` |
-| `VII.C.2` | `nist/sp800-53@5.2.0` | `SA-3` | `informative` |
-| `VII.C.2` | `nist/sp800-53@5.2.0` | `SA-8` | `informative` |
-| `VII.C.3` | `nist/sp800-53@5.2.0` | `CM-8` | `informative` |
-| `VII.C.3` | `nist/sp800-53@5.2.0` | `SR-4` | `informative` |
 
 ### HIPAA Security Rule Clause Table
 
@@ -429,36 +359,26 @@ level. `at_least documentation_level enhanced` binds only at the enhanced
 level. A missing value leaves every row unresolved. No set logic selects or
 infers a documentation level.
 
-| Clause ID | Documentation level | Applicability | Expected outputs | Part 820 crosswalk target IDs |
-|---|---|---|---|---|
-| `VI.A` | basic and enhanced | `at_least documentation_level basic` | `documentation-level-decision` | `820.10(a)`, `820.10(c)` |
-| `VI.B` | basic and enhanced | `at_least documentation_level basic` | `software-description` | `820.10(a)`, `820.10(c)` |
-| `VI.C` | basic and enhanced | `at_least documentation_level basic` | `risk-management-records` | `820.10(a)`, `820.10(c)` |
-| `VI.D` | basic and enhanced | `at_least documentation_level basic` | `software-requirements` | `820.10(a)`, `820.10(c)` |
-| `VI.E` | basic and enhanced | `at_least documentation_level basic` | `software-architecture` | `820.10(c)` |
-| `VI.F.enhanced` | enhanced | `at_least documentation_level enhanced` | `software-design` | `820.10(c)` |
-| `VI.G` | basic and enhanced | `at_least documentation_level basic` | `written-procedure` | `820.10(a)`, `820.10(c)` |
-| `VI.G.enhanced` | enhanced | `at_least documentation_level enhanced` | `configuration-management-plan` | `820.10(a)`, `820.10(c)` |
-| `VI.H` | basic and enhanced | `at_least documentation_level basic` | `verification-records` | `820.10(a)`, `820.10(c)` |
-| `VI.H.enhanced` | enhanced | `at_least documentation_level enhanced` | `verification-records` | `820.10(a)`, `820.10(c)` |
-| `VI.I` | basic and enhanced | `at_least documentation_level basic` | `release-record` | `820.10(a)` |
-| `VI.J` | basic and enhanced | `at_least documentation_level basic` | `anomaly-list` | `820.10(a)` |
+| Clause ID | Documentation level | Applicability | Expected outputs |
+|---|---|---|---|
+| `VI.A` | basic and enhanced | `at_least documentation_level basic` | `documentation-level-decision` |
+| `VI.B` | basic and enhanced | `at_least documentation_level basic` | `software-description` |
+| `VI.C` | basic and enhanced | `at_least documentation_level basic` | `risk-management-records` |
+| `VI.D` | basic and enhanced | `at_least documentation_level basic` | `software-requirements` |
+| `VI.E` | basic and enhanced | `at_least documentation_level basic` | `software-architecture` |
+| `VI.F.enhanced` | enhanced | `at_least documentation_level enhanced` | `software-design` |
+| `VI.G` | basic and enhanced | `at_least documentation_level basic` | `written-procedure` |
+| `VI.G.enhanced` | enhanced | `at_least documentation_level enhanced` | `configuration-management-plan` |
+| `VI.H` | basic and enhanced | `at_least documentation_level basic` | `verification-records` |
+| `VI.H.enhanced` | enhanced | `at_least documentation_level enhanced` | `verification-records` |
+| `VI.I` | basic and enhanced | `at_least documentation_level basic` | `release-record` |
+| `VI.J` | basic and enhanced | `at_least documentation_level basic` | `anomaly-list` |
 
-These are the complete Section VI clause identifiers and exact Part 820 target
-IDs. The §
+These are the complete Section VI clause identifiers. The §
 VI.F software-design specification is an enhanced-only submission clause; the
 basic-level treatment is not a premarket-submission recommendation. Enhanced
 § VI.G and VI.H rows state only the added documentation beyond their baseline
 rows. The table is the normative source for ids, force, level, and output names.
-
-### M2 Guidance-to-Part-820 Crosswalk Rule
-
-Each guidance clause in the M2
-premarket table SHALL crosswalk to at least one Part 820 clause in the M2
-Part 820 table. Each row records a relation and an original rationale. A
-crosswalk is an informative mapping and SHALL NOT claim legal equivalence.
-Targets not present in the Part 820 table are invalid. No mapping is inferred
-from similar wording.
 
 ### M2 Output Producer Mapping
 
@@ -607,7 +527,8 @@ sets `pack: false` when installed.
 
 The functional requirements define the module boundary, truthful rights,
 Part 11, Part 820, FDA guidance, section 524B, and HIPAA Security Rule
-identifiers and outputs, applicability, the shared output catalog and crosswalks,
+identifiers and outputs, applicability, the shared output catalog, the
+published NIST HIPAA relationship records,
 customer-owned discharge, and the reference corpus. NFR-001 constrains the
 licensing boundary for every published file. The module uses existing
 `clause-set-v1`, `clause_sets`, clause evaluation, publication checking, and
@@ -669,12 +590,10 @@ or by running the named tool by hand:
   sets (FR-005, FR-010-AC-1 to AC-3, FR-018), the documentation-level order
   (FR-015-AC-4) and the customer-owned inventory (FR-006-AC-1). The
   evaluation cases pin clause ids, force and outputs as the engine reads them.
-- Crosswalks: Quire loads crosswalk rows but does not resolve their targets,
-  so target resolution against NIST SP 800-53 and the other US sets, the
-  crosswalk tables, relation values and rationales (FR-011, FR-013,
-  FR-017-AC-1, the target half of FR-017-AC-2, the rationale half of
-  FR-017-AC-3, FR-017-AC-4) are not checked. The CPRT row record
-  `tests/fixtures/cprt-hipaa-nist-relationships.csv` stays as provenance.
+- The published NIST relationship records in the HIPAA set (FR-013): target
+  resolution, relation values and rationales are not checked. The CPRT row
+  record `tests/fixtures/cprt-hipaa-nist-relationships.csv` stays as
+  provenance.
 - Quoin and engineering-assurance runs over the pack: `quoin module install`
   (FR-001-AC-3), discharge and RMM rendering, and the signed-corpus
   discharge tests (FR-006-AC-2, FR-006-AC-3, FR-007-AC-2 to AC-7,
