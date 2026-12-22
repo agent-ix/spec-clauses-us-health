@@ -20,7 +20,8 @@ documentation of an FDA premarket submission section by section over the
 dossier documents quoin generates. It covers every clause of the FDA
 device-software guidance set (`us-fda/premarket-device-software@2023-06-14`)
 and the FDA premarket cybersecurity guidance set
-(`us-fda/premarket-cybersecurity@2026-02-03`).
+(`us-fda/premarket-cybersecurity@2026-02-03`). The same submission profile
+also includes the section 524B cyber-device clauses and their mapped outputs.
 
 The profile carries clause ids only. Which sections apply is decided by the
 repository's source-profile context (`documentation_level`, `cyber_device`)
@@ -28,8 +29,9 @@ through quoin's evaluation, never by the profile.
 
 ## Behavior
 
-- The profile SHALL name every clause of the two sets in exactly one section.
-- The profile SHALL NOT name a clause the two sets do not declare.
+- The profile SHALL name every clause of the two FDA guidance sets and the
+  `us-congress/fdca-524b@2026-10-15` set in exactly one section per set.
+- The profile SHALL NOT name a clause a referenced set does not declare.
 - A clause whose applicability requires `documentation_level` `enhanced` SHALL be the only clause of its section, so that a `basic` submission reports no gap for it.
 - Where no quoin document answers a clause, the section SHALL name the item the manufacturer supplies as `clientProvided`, in this module's own words.
 - The profile SHALL NOT state a documentation level, a cyber-device status, or that any section is satisfied.
@@ -43,6 +45,7 @@ through quoin's evaluation, never by the profile.
 | FR-022-AC-2 | `VI.F.enhanced`, `VI.G.enhanced` and `VI.H.enhanced` are each the only clause of their section. | Test |
 | FR-022-AC-3 | `package.json` `files` and the npm staging payload list `submissions`. | Test |
 | FR-022-AC-4 | `quoin dossier generate --submission us-fda-premarket-software` on a repository whose context sets `documentation_level: basic` shows the three enhanced sections as `does not apply`. | Inspection |
+| FR-022-AC-5 | Every clause in the three referenced sets appears exactly once under its own set identity, with output evidence mapped to a dossier document or client-provided item. | Test |
 
 ## Dependencies
 

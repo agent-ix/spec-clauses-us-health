@@ -24,8 +24,8 @@ const SETS: [(&str, &str); 2] = [
     ),
 ];
 
-/// (section id, set id, clause ids) for every clause list in the profile.
-fn clause_lists() -> Vec<(String, String, Vec<String>)> {
+/// (section id, authority, set id, version, clause ids) for every list.
+fn clause_lists() -> Vec<(String, String, String, String, Vec<String>)> {
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
     let text = fs::read_to_string(root.join(PROFILE)).expect("profile");
     let mut lists = Vec::new();
@@ -39,9 +39,21 @@ fn clause_lists() -> Vec<(String, String, Vec<String>)> {
         {
             section = Some(id.to_owned());
             set = None;
-        } else if let Some(rest) = trimmed.strip_prefix("- set: {authority: us-fda, id: ") {
-            let id = rest.split(',').next().expect("set id");
-            set = Some(id.to_owned());
+        } else if let Some(rest) = trimmed.strip_prefix("- set: {authority: ") {
+            let mut fields = rest.split(", id: ");
+            let authority = fields.next().expect("authority").to_owned();
+            let mut id_and_version = fields
+                .next()
+                .expect("set id and version")
+                .split(", version: ");
+            let id = id_and_version.next().expect("set id").to_owned();
+            let version = id_and_version
+                .next()
+                .expect("set version")
+                .trim_end_matches('}')
+                .trim_matches('"')
+                .to_owned();
+            set = Some((authority, id, version));
         } else if let Some(rest) = trimmed.strip_prefix("ids: [") {
             let ids = rest
                 .strip_suffix(']')
@@ -49,11 +61,15 @@ fn clause_lists() -> Vec<(String, String, Vec<String>)> {
                 .split(',')
                 .map(|id| id.trim().to_owned())
                 .collect();
-            lists.push((
-                section.clone().expect("ids inside a section"),
-                set.take().expect("ids directly under its set"),
-                ids,
-            ));
+            if let Some((authority, id, version)) = set.take() {
+                lists.push((
+                    section.clone().expect("ids inside a section"),
+                    authority,
+                    id,
+                    version,
+                    ids,
+                ));
+            }
         }
     }
     lists
@@ -76,7 +92,7 @@ fn every_clause_of_both_sets_is_in_exactly_one_section() {
     let lists = clause_lists();
     for (set, file) in SETS {
         let mut named: BTreeMap<String, usize> = BTreeMap::new();
-        for (_, list_set, ids) in &lists {
+        for (_, _, list_set, _, ids) in &lists {
             if list_set == set {
                 for id in ids {
                     *named.entry(id.clone()).or_default() += 1;
@@ -101,15 +117,15 @@ fn every_clause_of_both_sets_is_in_exactly_one_section() {
 fn enhanced_clauses_have_sections_of_their_own() {
     let lists = clause_lists();
     for clause in ["VI.F.enhanced", "VI.G.enhanced", "VI.H.enhanced"] {
-        let (section, _, ids) = lists
+        let (section, _, _, _, ids) = lists
             .iter()
-            .find(|(_, _, ids)| ids.iter().any(|id| id == clause))
+            .find(|(_, _, _, _, ids)| ids.iter().any(|id| id == clause))
             .unwrap_or_else(|| panic!("{clause} is in no section"));
         assert_eq!(ids, &[clause.to_owned()], "section {section}");
         assert_eq!(
             lists
                 .iter()
-                .filter(|(other, _, _)| other == section)
+                .filter(|(other, _, _, _, _)| other == section)
                 .count(),
             1,
             "section {section} holds one clause list"
