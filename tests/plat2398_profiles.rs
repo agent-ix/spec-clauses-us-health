@@ -26,15 +26,13 @@ fn section_clause_ids(path: &str, authority: &str, set_id: &str, version: &str) 
                 .trim_matches('"');
             matches_set =
                 found_authority == authority && found_id == set_id && found_version == version;
-        } else if matches_set {
-            if let Some(rest) = trimmed.strip_prefix("ids: [") {
-                result.extend(
-                    rest.strip_suffix(']')
-                        .expect("one-line id list")
-                        .split(',')
-                        .map(|id| id.trim().to_owned()),
-                );
-            }
+        } else if matches_set && let Some(rest) = trimmed.strip_prefix("ids: [") {
+            result.extend(
+                rest.strip_suffix(']')
+                    .expect("one-line id list")
+                    .split(',')
+                    .map(|id| id.trim().to_owned()),
+            );
         }
     }
     result
