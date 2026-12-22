@@ -27,6 +27,23 @@ All six sources are US federal law or US Government guidance.
 | `us-fda/premarket-device-software` | FDA guidance: content of premarket submissions for device software functions |
 | `us-hhs/45-cfr-164-subpart-c` | HIPAA Security Rule (45 CFR Part 164 Subpart C) |
 
+## Verification status
+
+The entries below identify the source edition and date and the verification
+status for each shipped clause set and profile.
+
+| Clause set or profile | Source edition and date | Checked by | Date |
+| --- | --- | --- | --- |
+| Clause set `us-fda/21-cfr-11` | 21 CFR Part 11, eCFR snapshot dated 2026-11-12 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| Clause set `us-fda/21-cfr-820` | 21 CFR Part 820 (QMSR), eCFR snapshot dated 2026-11-12 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| Clause set `us-congress/fdca-524b` | FD&C Act § 524B, 21 U.S.C. § 360n-2, source snapshot dated 2026-10-15 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| Clause set `us-fda/premarket-cybersecurity` | FDA, *Cybersecurity in Medical Devices: Quality Management System Considerations and Content of Premarket Submissions*, issued 2026-02-03 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| Clause set `us-fda/premarket-device-software` | FDA, *Content of Premarket Submissions for Device Software Functions*, issued 2023-06-14 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| Clause set `us-hhs/45-cfr-164-subpart-c` | 45 CFR Part 164 Subpart C, eCFR snapshot dated 2026-11-12 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| Profile `fda-design-controls` | 21 CFR Part 820 (QMSR), eCFR snapshot dated 2026-11-12 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| Profile `us-fda-premarket-software` | FDA device-software guidance issued 2023-06-14; FDA medical-device cybersecurity guidance issued 2026-02-03 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| Profile `us-fda-qmsr-design-release` | 21 CFR Part 820 (QMSR), eCFR snapshot dated 2026-11-12 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+
 Each clause carries an identifier, a force (mandatory or recommended), an
 applicability rule over context you declare, and the named outputs that would
 back it. Crosswalks are informative links to related clauses: 524B to the
@@ -266,8 +283,9 @@ recorded decision that it is not reasonable and appropriate.
 - **Evidence checks are shallow.** `quoin discharge` shows a clause as
   compliant when a direct fact with evidence references and an attestation is
   recorded. In a test run on the current release, a reference to a file that does not exist was
-  accepted the same way. Check that your evidence is real and sufficient;
-  the matrix does not do it for you.
+  accepted the same way. Check that each evidence reference points to the
+  intended file and that the file exists; the matrix does not check the
+  referenced file.
 - **Customer-supplied records stay undischarged.** Quoin has no
   customer-artifact record kind yet, so clauses whose outputs are documents,
   procedures or records you supply remain undischarged in the matrix unless
