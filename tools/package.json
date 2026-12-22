@@ -4,6 +4,7 @@
   "description": "Test-only tools: the Quire CLI and the published modules the specification and the synthetic corpus validate against. Never packed.",
   "devDependencies": {
     "@agent-ix/quire-cli": "0.57.0",
+    "@agent-ix/quoin": "0.46.0",
     "@agent-ix/spec-artifacts-iso": "0.30.0",
     "@agent-ix/spec-artifacts-process": "0.41.0",
     "@agent-ix/spec-objects-architecture": "0.15.0",

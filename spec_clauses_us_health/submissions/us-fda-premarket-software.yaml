@@ -2,10 +2,13 @@
 # laid out section by section over the dossier documents Quoin generates.
 #
 # Read by `quoin dossier generate|check|export --submission
-# us-fda-premarket-software` (quoin FR-244 to FR-246). Clause ids only: the
-# clause wording lives in the clause sets beside this file. Which sections
-# apply comes from the repository's source-profile context
+# us-fda-premarket-software` in Quoin 0.46.0 and by Dossier 0.1.0 or later
+# (FR-244 to FR-246). Quoin 0.47.0 and later has no dossier commands. Clause
+# ids only: the clause wording lives in the clause sets beside this file. Which
+# sections apply comes from the repository's source-profile context
 # (`documentation_level`, `cyber_device`), never from this file.
+# `contextDecisions` compares the context's `documentation_level` with the
+# `level` of the documentation level decision record.
 schemaVersion: submission-profile-v1
 name: us-fda-premarket-software
 title: FDA premarket software documentation
@@ -16,6 +19,11 @@ description: >-
   level, followed by the cybersecurity documentation of FDA's premarket
   cybersecurity guidance. Each section lists the dossier documents that answer
   it and anything the manufacturer supplies outside Quoin.
+contextDecisions:
+  - dimension: documentation_level
+    document: documentation-level-decision
+    recordType: documentation_level_decision
+    field: level
 sections:
   - id: VI.A
     title: Documentation level

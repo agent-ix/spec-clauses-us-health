@@ -29,3 +29,7 @@ path = "tests/spec.rs"
 [[test]]
 name = "submissions"
 path = "tests/submissions.rs"
+
+[[test]]
+name = "documentation_level"
+path = "tests/documentation_level.rs"

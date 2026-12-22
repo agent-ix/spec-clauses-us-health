@@ -36,6 +36,8 @@ through quoin's evaluation, never by the profile.
 - Where no quoin document answers a clause, the section SHALL name the item the manufacturer supplies as `clientProvided`, in this module's own words.
 - The profile SHALL NOT state a documentation level, a cyber-device status, or that any section is satisfied.
 - The npm package SHALL include the `submissions/` directory.
+- The profile SHALL map the context dimension `documentation_level` to the `level` field of the `documentation_level_decision` record that the `documentation-level-decision` document renders, as a `contextDecisions` entry (quoin FR-244). The two values are compared exactly.
+- The README SHALL name the first tool versions that read the mapping and what an older Quoin does with a profile that carries it.
 
 ## Acceptance Criteria
 
@@ -46,6 +48,10 @@ through quoin's evaluation, never by the profile.
 | FR-022-AC-3 | `package.json` `files` and the npm staging payload list `submissions`. | Test |
 | FR-022-AC-4 | `quoin dossier generate --submission us-fda-premarket-software` on a repository whose context sets `documentation_level: basic` shows the three enhanced sections as `does not apply`. | Inspection |
 | FR-022-AC-5 | Every clause in the three referenced sets appears exactly once under its own set identity, with output evidence mapped to a dossier document or client-provided item. | Test |
+| FR-022-AC-6 | The profile carries one `contextDecisions` entry: dimension `documentation_level`, document `documentation-level-decision`, record type `documentation_level_decision`, field `level`. | Test |
+| FR-022-AC-7 | When Quoin 0.46.0 runs the shipped profile and the decision record's `level` differs from the context's `documentation_level`, `dossier generate`, `check` and the `export` report carry a `context_decision_mismatch` gap on `DOS-PKG` naming both values. | Test |
+| FR-022-AC-8 | When the two values are equal, the same run reports no context-decision gap. | Test |
+| FR-022-AC-9 | The README names the first Quoin and Dossier versions that read the mapping and states what Quoin 0.45.1 does with the profile. | Inspection |
 
 ## Dependencies
 
