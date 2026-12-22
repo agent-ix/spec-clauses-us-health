@@ -41,7 +41,7 @@ status for each shipped clause set and profile.
 | Clause set `us-fda/premarket-device-software` | FDA, *Content of Premarket Submissions for Device Software Functions*, issued 2023-06-14 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | Clause set `us-hhs/45-cfr-164-subpart-c` | 45 CFR Part 164 Subpart C, eCFR snapshot dated 2026-11-12 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | Profile `fda-design-controls` | 21 CFR Part 820 (QMSR), eCFR snapshot dated 2026-11-12 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
-| Profile `us-fda-premarket-software` | FDA device-software guidance issued 2023-06-14; FDA medical-device cybersecurity guidance issued 2026-02-03 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| Profile `us-fda-premarket-software` | FDA device-software guidance issued 2023-06-14; FDA medical-device cybersecurity guidance issued 2026-02-03; FD&C Act § 524B (21 U.S.C. § 360n-2), source snapshot dated 2026-10-15 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | Profile `us-fda-qmsr-design-release` | 21 CFR Part 820 (QMSR), eCFR snapshot dated 2026-11-12 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 
 Each clause carries an identifier, a force (mandatory or recommended), an
