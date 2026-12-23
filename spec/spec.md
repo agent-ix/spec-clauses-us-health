@@ -595,6 +595,10 @@ through the Quire CLI pinned in `tools/package.json`:
   or `quire publish-check` with the named diagnostic: an undeclared output, an
   undeclared applicability dimension or value, a crosswalk with an unknown
   source clause or no relation, and restricted (`licensed`) text.
+- `accepted_evidence`: every output of the sets and of the catalog above names a
+  known evidence kind or a reason, the sets match the producer table, and only
+  the reviewed customer documents list `customer-artifact` (FR-005-AC-5 to
+  AC-8).
 - `publish`: `quire publish-check` accepts the module.
 - `submissions`: the FDA submission profile names every clause of the two FDA
   guidance sets exactly once and nothing else, gives each enhanced-level clause
@@ -610,8 +614,8 @@ or by running the named tool by hand:
   identity, source and rights metadata (FR-002-AC-1, FR-003-AC-1,
   FR-008-AC-1, FR-009-AC-1, FR-012-AC-1, FR-014-AC-1, FR-015-AC-1,
   NFR-001-AC-2, NFR-001-M-1), output catalogs and their consistency across
-  sets (FR-005, FR-010-AC-1 to AC-3, FR-018), the documentation-level order
-  (FR-015-AC-4) and the customer-owned inventory (FR-006-AC-1). The
+  sets (FR-005-AC-1 to AC-4, FR-010-AC-1 to AC-3, FR-018), the
+  documentation-level order (FR-015-AC-4) and the customer-owned inventory (FR-006-AC-1). The
   evaluation cases pin clause ids, force and outputs as the engine reads them.
 - The published NIST relationship records in the HIPAA set (FR-013): target
   resolution, relation values and rationales are not checked. The CPRT row
