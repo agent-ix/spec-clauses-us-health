@@ -7,11 +7,11 @@
 
 mod support;
 
-use std::collections::BTreeSet;
+use std::{collections::BTreeSet, fs};
 
 use ix_trace_rs::trace;
 use serde_json::{Value, json};
-use support::{clause_set, comparison};
+use support::{clause_set, comparison, root};
 
 const SET: &str = "us-hhs/45-cfr-164-subpart-c";
 const COMPARISON: &str = "us-hhs-45-cfr-164-subpart-c-2026-12-21.tsv";
@@ -24,6 +24,7 @@ struct Recorded {
     bound: String,
     asks_for_procedures: bool,
     duty_words: Vec<String>,
+    is_unchanged: bool,
 }
 
 impl Recorded {
@@ -50,13 +51,18 @@ fn recorded() -> Vec<Recorded> {
         .rows
         .into_iter()
         .map(|row| {
-            let [id, subject, style, bound, procedures, duty_words, _, _]: [String; 8] = row
+            let [id, subject, style, bound, procedures, duty_words, result, _]: [String; 8] = row
                 .try_into()
                 .unwrap_or_else(|row| panic!("not eight cells: {row:?}"));
             let asks_for_procedures = match procedures.as_str() {
                 "yes" => true,
                 "no" => false,
                 other => panic!("{id}: procedures: {other}"),
+            };
+            let is_unchanged = match result.as_str() {
+                "unchanged" => true,
+                "corrected" | "open" => false,
+                other => panic!("{id}: result: {other}"),
             };
             Recorded {
                 id,
@@ -65,6 +71,7 @@ fn recorded() -> Vec<Recorded> {
                 bound,
                 asks_for_procedures,
                 duty_words: duty_words.split("; ").map(str::to_owned).collect(),
+                is_unchanged,
             }
         })
         .collect();
@@ -246,4 +253,25 @@ fn each_clause_expects_the_evidence_its_paragraph_asks_for() {
         listing("audit-logging"),
         ["164.308(a)(1)(ii)(D)", "164.308(a)(5)(ii)(C)", "164.312(b)"]
     );
+}
+
+#[test]
+#[trace("FR-012-AC-12")]
+fn the_update_notes_name_every_corrected_clause() {
+    let readme = fs::read_to_string(root().join("README.md")).expect("README.md");
+    let (key, _) = clause_set(SET);
+    let (_, notes) = readme
+        .split_once(&format!("\n### `{key}`\n"))
+        .unwrap_or_else(|| panic!("README.md has no update notes for {key}"));
+    let notes = notes.split("\n#").next().unwrap_or(notes);
+    let named: BTreeSet<&str> = notes
+        .split(|c: char| c.is_whitespace() || ",;:|`".contains(c))
+        .map(|word| word.trim_end_matches('.'))
+        .collect();
+    let missing: Vec<String> = recorded()
+        .into_iter()
+        .filter(|row| !row.is_unchanged && !named.contains(row.id.as_str()))
+        .map(|row| row.id)
+        .collect();
+    assert!(missing.is_empty(), "not named: {}", missing.join(", "));
 }

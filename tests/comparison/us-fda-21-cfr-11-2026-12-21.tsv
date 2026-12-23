@@ -21,7 +21,7 @@ clause_id	force	binds_for	result	note
 11.100(a)	mandatory	electronic signature	unchanged	Subpart C does not cover handwritten signatures recorded electronically (page 13435, comment 15).
 11.100(b)	mandatory	electronic signature	unchanged	As 11.100(a).
 11.100(c)	mandatory	electronic signature	unchanged	The certification itself is signed by hand, but only users of electronic signatures owe it.
-11.200(a)	mandatory	electronic signature without biometrics	unchanged	-
+11.200(a)	mandatory	electronic signature without biometrics or with code and password	corrected	Was not binding for a code and password combined with biometrics. The preamble applies the requirements for each element of a combination (page 13459).
 11.200(b)	mandatory	electronic signature with biometrics	unchanged	-
 11.300(a)	mandatory	identification code with password	corrected	Was not binding with a biometric basis. The source names only the use of identification codes with passwords.
 11.300(b)	mandatory	identification code with password	corrected	As 11.300(a).

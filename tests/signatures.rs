@@ -18,7 +18,7 @@ const COMPARISON: &str = "us-fda-21-cfr-11-2026-12-21.tsv";
 const CONDITIONS: [&str; 5] = [
     "any signature",
     "electronic signature",
-    "electronic signature without biometrics",
+    "electronic signature without biometrics or with code and password",
     "electronic signature with biometrics",
     "identification code with password",
 ];
@@ -95,7 +95,7 @@ const KINDS: [Case; 9] = [
 ];
 
 /// How electronic signatures are made: basis and method.
-const METHODS: [Case; 7] = [
+const METHODS: [Case; 8] = [
     Case {
         name: "code and password",
         answers: &[ELECTRONIC, NON_BIOMETRIC, CODE_AND_PASSWORD],
@@ -104,17 +104,17 @@ const METHODS: [Case; 7] = [
     Case {
         name: "code and password, basis not stated",
         answers: &[ELECTRONIC, CODE_AND_PASSWORD],
-        outcomes: [YES, YES, OPEN, OPEN, YES],
+        outcomes: [YES, YES, YES, OPEN, YES],
     },
     Case {
-        name: "code and password beside biometrics",
+        name: "code and password combined with biometrics",
         answers: &[ELECTRONIC, BIOMETRIC, CODE_AND_PASSWORD],
-        outcomes: [YES, YES, NO, YES, YES],
+        outcomes: [YES, YES, YES, YES, YES],
     },
     Case {
         name: "biometrics, method not stated",
         answers: &[ELECTRONIC, BIOMETRIC],
-        outcomes: [YES, YES, NO, YES, OPEN],
+        outcomes: [YES, YES, OPEN, YES, OPEN],
     },
     Case {
         name: "no biometrics, method not stated",
@@ -130,6 +130,11 @@ const METHODS: [Case; 7] = [
         name: "no biometrics, other method",
         answers: &[ELECTRONIC, NON_BIOMETRIC, OTHER_METHOD],
         outcomes: [YES, YES, YES, NO, NO],
+    },
+    Case {
+        name: "other method, basis not stated",
+        answers: &[ELECTRONIC, OTHER_METHOD],
+        outcomes: [YES, YES, OPEN, OPEN, NO],
     },
 ];
 
@@ -189,8 +194,8 @@ fn each_kind_of_signature_binds_the_clauses_that_name_it() {
 }
 
 #[test]
-#[trace("FR-004-AC-4")]
-fn code_and_password_controls_follow_the_method_alone() {
+#[trace("FR-004-AC-4", "FR-004-AC-9")]
+fn each_element_of_a_signature_binds_the_clauses_that_name_it() {
     let errors = wrong_outcomes(&METHODS);
     assert!(errors.is_empty(), "{}", errors.join("\n"));
 }
