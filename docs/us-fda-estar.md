@@ -18,30 +18,49 @@ been tried in a real submission.
 
 ## Steps
 
-Run the commands in your project repository, with Dossier 0.2.0 or later, this
-module installed and the Quire CLI release that your Dossier release names.
+Run the commands in your project repository with:
 
-1. Generate the package and read the gap list in `DOS-PKG.md`.
+- Dossier 0.2.0 or later, and this module installed.
+- Quire CLI 0.58.0, Pandoc and Typst for export.
+- `mmdr`, which renders the diagram in the `architecture` document.
 
-   ```sh
-   dossier generate --submission us-fda-estar-software
-   ```
-
-2. Commit the generated documents. Export reads committed files.
-3. Export each document to its own file. Repeat for each `--doc` value in the
-   tables.
+1. Evaluate which clauses apply, from your source profile.
 
    ```sh
-   dossier generate --doc srs
-   dossier export --doc srs --to pdf --output estar/DOS-SRS.pdf
+   mkdir -p build estar
+   dossier profile evaluate > build/applicability.json
    ```
 
-4. Attach each file to its slot, and add the items you supply.
+2. Generate the package and read the gap list in `dossier/DOS-PKG.md`.
 
+   ```sh
+   dossier generate --submission us-fda-estar-software \
+     --applicability build/applicability.json
+   ```
+
+3. Commit the generated documents. Export reads committed files.
+4. Export each document to its own file, with the options you generated with.
+   Repeat for each `--doc` value in the tables.
+
+   ```sh
+   dossier export --doc srs --applicability build/applicability.json \
+     --to pdf --output estar/DOS-SRS.pdf
+   ```
+
+5. Attach each file to its slot, and add the items you supply.
+
+A command exits 1 when a document has gaps, and still writes the file.
 `dossier export --submission` writes one file that holds every document. Use it
 to read the package, and attach the single-document files to eSTAR.
 
+## Result
+
+You have one file for each exported document in `estar/`, attached to its slot.
+`DOS-PKG` lists each slot, its documents and what is still missing.
+
 ## Software slots
+
+The software slots appear here in the order of the form.
 
 | Slot | Export with `--doc` | You add |
 | --- | --- | --- |
@@ -57,10 +76,11 @@ to read the package, and attach the single-document files to eSTAR.
 | Version / Revision Level History | `release-record` | Table of all tested versions |
 | Unresolved Software Anomalies | `anomalies` | Nothing |
 
-Releases of Dossier after 0.2.0 add a lifecycle practices document. This map
-still lists the life cycle slot as yours to supply.
+Dossier 0.2.0 has no document for the life cycle slot, so you supply it.
 
 ## Cybersecurity and interoperability slots
+
+The remaining slots follow in the order of the form.
 
 | Slot | Export with `--doc` | You add |
 | --- | --- | --- |
@@ -80,8 +100,7 @@ still lists the life cycle slot as yours to supply.
 | Cybersecurity Management Plan | `vulnerability-management-plan` | Nothing |
 | Interoperability, one per electronic interface | None | Risk assessment and test evidence |
 
-Releases of Dossier after 0.2.0 add a cybersecurity risk assessment document.
-This map still lists that slot as yours to supply.
+Dossier 0.2.0 has no document for the risk assessment slot, so you supply it.
 
 The form shows the two Uncontrolled Risk slots only for a change to an
 authorized device that leaves its cybersecurity unaffected. For such a change it
@@ -118,10 +137,14 @@ refers to it, together with your part.
 
 ## Clauses without a slot
 
+Two clauses of `us-fda-premarket-software` have no slot.
+
 | Clause | Set | Reason |
 | --- | --- | --- |
 | 524B(a) | `us-congress/fdca-524b` | The cybersecurity slots together answer it. |
 | 524B(b)(4) | `us-congress/fdca-524b` | No slot; it depends on future FDA regulation. |
+
+`DOS-PKG` reports 524B(a) as a clause that is not in the package when it applies.
 
 The requirements mapping matrix (`rmm`) in `us-fda-premarket-software` has no
 slot in this part of the form either.

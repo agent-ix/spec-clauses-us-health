@@ -580,7 +580,9 @@ through the Quire CLI pinned in `tools/package.json`:
 - `publish`: `quire publish-check` accepts the module.
 - `submissions`: the FDA submission profile names every clause of the two FDA
   guidance sets exactly once and nothing else, gives each enhanced-level clause
-  a section of its own, and is in the npm package (FR-022).
+  a section of its own, and is in the npm package (FR-022). The eSTAR profile
+  holds the slot list in form order, names only declared clauses and released
+  Dossier documents, and loses no clause without a stated reason (FR-025).
 - `spec`: `quire validate` accepts `spec/**/*.md` and the Markdown of
   `tests/corpus/`.
 
