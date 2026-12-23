@@ -26,7 +26,9 @@ that a clause is satisfied.
   tables.
 - Every produced `record` output in either M2 set SHALL name the installed
   commands or module artifact types that produce it.
-- Each command a mapping row names SHALL exist in the installed CLI, and each
+- Each command a mapping row names SHALL exist in the installed CLI, except a
+  `dossier generate` command, which SHALL come from the first Dossier release
+  after 0.2.0; the installed CLI does not hold it. Each
   `quoin dossier generate` document kind it names SHALL be a kind the installed
   `quoin` registers.
 - The mapping table SHALL identify an output with no producer as

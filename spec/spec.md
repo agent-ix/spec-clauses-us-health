@@ -62,8 +62,8 @@ It does not determine whether a customer is legally compliant.
 The repository ships a clause-only quire module. Its manifest lists every pack
 set using module-relative paths in `clause_sets`; it declares no object types,
 archetypes, or edges. It contains the sets defined in this specification. The
-M1 set is `us-fda/21-cfr-11@2026-11-12`; the M4 set is
-`us-hhs/45-cfr-164-subpart-c@2026-11-12`. Each version is the eCFR “up to date
+M1 set is `us-fda/21-cfr-11@2026-12-21`; the M4 set is
+`us-hhs/45-cfr-164-subpart-c@2026-12-21`. Each version is the eCFR “up to date
 as of” date read for that snapshot. A later eCFR snapshot is a new set version,
 compared with `quire clauses diff`.
 
@@ -81,8 +81,11 @@ standard, including material incorporated by reference, is included or
 paraphrased.
 
 The Part 11 set uses `system_type` (`closed`, `open`),
-`electronic_signatures` (`used`, `not_used`), `signature_basis`
-(`non_biometric`, `biometric`), `signature_method`
+`electronic_signatures` (`used`, `not_used`),
+`handwritten_signatures_on_electronic_records` (`used`, `not_used`),
+`signature_basis`
+(`non_biometric`, `biometric`),
+`non_biometric_signature_elements` (`used`, `not_used`), `signature_method`
 (`identification_code_password`, `other`). For each § 11.10 paragraph, the pack
 also declares an unordered
 `open_system_11_10_<letter>_applicability` dimension with values `appropriate`
@@ -90,9 +93,12 @@ and `not_appropriate`. The signature method and each open-system applicability
 value are supplied by the user; the pack does not infer them. Section 11.10
 controls bind for closed systems. For open systems, each control remains
 unresolved until the user classifies that control as appropriate or not
-appropriate under § 11.30. Section 11.300 binds only for non-biometric
-signatures that the user classifies as using an identification-code/password
-method. Applicability uses the existing
+appropriate under § 11.30. Sections 11.50 and 11.70 bind when electronic
+signatures or handwritten signatures executed to electronic records are used;
+§§ 11.100–11.300 concern electronic signatures only. Section 11.300 binds only
+for signatures that the user classifies as using an identification-code/password
+method. Section 11.200(a) also binds when biometrics are combined with any
+element that is not based on biometrics. Applicability uses the existing
 `clause-set-v1` expression model. The Part 11 clause table below is normative
 for identifiers, applicability, and output names. The clause content ticket
 authors original concise summaries from the listed citations.
@@ -117,19 +123,19 @@ catalog below. `all[...]` denotes the engine's `all` expression and each
 | `11.10(j)` | `any[eq system_type closed, all[eq system_type open, eq open_system_11_10_j_applicability appropriate]]` | `written-procedure` |
 | `11.10(k)` | `any[eq system_type closed, all[eq system_type open, eq open_system_11_10_k_applicability appropriate]]` | `access-control`, `audit-trail` |
 | `11.30` | `eq system_type open` | `signed-record`, `access-control` |
-| `11.50(a)` | `eq electronic_signatures used` | `signed-record`, `signer-registry`, `signature-meaning` |
-| `11.50(b)` | `eq electronic_signatures used` | `signed-record`, `audit-trail` |
-| `11.70` | `eq electronic_signatures used` | `signed-record` |
+| `11.50(a)` | `any[eq electronic_signatures used, eq handwritten_signatures_on_electronic_records used]` | `signed-record`, `signer-registry`, `signature-meaning` |
+| `11.50(b)` | `any[eq electronic_signatures used, eq handwritten_signatures_on_electronic_records used]` | `signed-record`, `audit-trail` |
+| `11.70` | `any[eq electronic_signatures used, eq handwritten_signatures_on_electronic_records used]` | `signed-record` |
 | `11.100(a)` | `eq electronic_signatures used` | `signer-registry` |
 | `11.100(b)` | `eq electronic_signatures used` | `signer-registry`, `approval-trail` |
 | `11.100(c)` | `eq electronic_signatures used` | `fda-certification-record` |
-| `11.200(a)` | `all[eq electronic_signatures used, eq signature_basis non_biometric]` | `signer-registry`, `access-control`, `written-procedure` |
+| `11.200(a)` | `all[eq electronic_signatures used, any[eq signature_basis non_biometric, eq signature_method identification_code_password, eq non_biometric_signature_elements used]]` | `signer-registry`, `access-control`, `written-procedure` |
 | `11.200(b)` | `all[eq electronic_signatures used, eq signature_basis biometric]` | `access-control`, `system-validation` |
-| `11.300(a)` | `all[eq electronic_signatures used, eq signature_basis non_biometric, eq signature_method identification_code_password]` | `signer-registry`, `access-control` |
-| `11.300(b)` | `all[eq electronic_signatures used, eq signature_basis non_biometric, eq signature_method identification_code_password]` | `written-procedure` |
-| `11.300(c)` | `all[eq electronic_signatures used, eq signature_basis non_biometric, eq signature_method identification_code_password]` | `written-procedure` |
-| `11.300(d)` | `all[eq electronic_signatures used, eq signature_basis non_biometric, eq signature_method identification_code_password]` | `access-control`, `written-procedure` |
-| `11.300(e)` | `all[eq electronic_signatures used, eq signature_basis non_biometric, eq signature_method identification_code_password]` | `system-validation` |
+| `11.300(a)` | `all[eq electronic_signatures used, eq signature_method identification_code_password]` | `signer-registry`, `access-control` |
+| `11.300(b)` | `all[eq electronic_signatures used, eq signature_method identification_code_password]` | `written-procedure` |
+| `11.300(c)` | `all[eq electronic_signatures used, eq signature_method identification_code_password]` | `written-procedure` |
+| `11.300(d)` | `all[eq electronic_signatures used, eq signature_method identification_code_password]` | `access-control`, `written-procedure` |
+| `11.300(e)` | `all[eq electronic_signatures used, eq signature_method identification_code_password]` | `system-validation` |
 
 Sections 11.1–11.3 establish scope, implementation, and definitions and are not
 clauses in this set. Paragraph IDs retain the CFR designator, including
@@ -185,7 +191,7 @@ the user supplies the same `cyber_device` value; the pack does not infer it.
 
 ### HIPAA Security Rule Clause Table
 
-The M4 set identity is `us-hhs/45-cfr-164-subpart-c@2026-11-12`; its source is
+The M4 set identity is `us-hhs/45-cfr-164-subpart-c@2026-12-21`; its source is
 45 CFR Part 164 Subpart C, Security Standards for the Protection of Electronic
 Protected Health Information. The source is the official eCFR snapshot linked in
 References. Each standard and each implementation specification listed below
@@ -212,53 +218,53 @@ covered by either value.
 | `164.308(a)(1)(ii)(A)` | Implementation specification | required | both roles | `security-risk-records` |
 | `164.308(a)(1)(ii)(B)` | Implementation specification | required | both roles | `security-controls`, `security-risk-records` |
 | `164.308(a)(1)(ii)(C)` | Implementation specification | required | both roles | `written-procedure` |
-| `164.308(a)(1)(ii)(D)` | Implementation specification | required | both roles | `audit-logging` |
+| `164.308(a)(1)(ii)(D)` | Implementation specification | required | both roles | `audit-logging`, `written-procedure` |
 | `164.308(a)(2)` | Standard | required | both roles | `security-controls` |
 | `164.308(a)(3)(i)` | Standard | required | both roles | `security-controls`, `written-procedure` |
 | `164.308(a)(3)(ii)(A)` | Implementation specification | addressable | both roles | `security-controls`, `written-procedure` |
 | `164.308(a)(3)(ii)(B)` | Implementation specification | addressable | both roles | `security-controls`, `written-procedure` |
 | `164.308(a)(3)(ii)(C)` | Implementation specification | addressable | both roles | `ephi-access-control`, `security-controls`, `written-procedure` |
-| `164.308(a)(4)(i)` | Standard | required | both roles | `ephi-access-control`, `security-controls` |
-| `164.308(a)(4)(ii)(A)` | Implementation specification | required | both roles | `ephi-access-control` |
+| `164.308(a)(4)(i)` | Standard | required | both roles | `ephi-access-control`, `security-controls`, `written-procedure` |
+| `164.308(a)(4)(ii)(A)` | Implementation specification | required | both roles | `ephi-access-control`, `written-procedure` |
 | `164.308(a)(4)(ii)(B)` | Implementation specification | addressable | both roles | `ephi-access-control`, `written-procedure` |
 | `164.308(a)(4)(ii)(C)` | Implementation specification | addressable | both roles | `ephi-access-control`, `written-procedure` |
 | `164.308(a)(5)(i)` | Standard | required | both roles | `security-controls`, `written-procedure` |
 | `164.308(a)(5)(ii)(A)` | Implementation specification | addressable | both roles | `written-procedure` |
-| `164.308(a)(5)(ii)(B)` | Implementation specification | addressable | both roles | `security-controls` |
-| `164.308(a)(5)(ii)(C)` | Implementation specification | addressable | both roles | `audit-logging`, `security-controls` |
+| `164.308(a)(5)(ii)(B)` | Implementation specification | addressable | both roles | `security-controls`, `written-procedure` |
+| `164.308(a)(5)(ii)(C)` | Implementation specification | addressable | both roles | `audit-logging`, `security-controls`, `written-procedure` |
 | `164.308(a)(5)(ii)(D)` | Implementation specification | addressable | both roles | `ephi-access-control`, `security-controls`, `written-procedure` |
 | `164.308(a)(6)(i)` | Standard | required | both roles | `security-controls`, `written-procedure` |
-| `164.308(a)(6)(ii)` | Implementation specification | required | both roles | `audit-logging`, `written-procedure` |
+| `164.308(a)(6)(ii)` | Implementation specification | required | both roles | `security-incident-records` |
 | `164.308(a)(7)(i)` | Standard | required | both roles | `security-controls`, `written-procedure` |
-| `164.308(a)(7)(ii)(A)` | Implementation specification | required | both roles | `security-controls` |
-| `164.308(a)(7)(ii)(B)` | Implementation specification | required | both roles | `security-controls` |
-| `164.308(a)(7)(ii)(C)` | Implementation specification | required | both roles | `security-controls` |
+| `164.308(a)(7)(ii)(A)` | Implementation specification | required | both roles | `security-controls`, `written-procedure` |
+| `164.308(a)(7)(ii)(B)` | Implementation specification | required | both roles | `security-controls`, `written-procedure` |
+| `164.308(a)(7)(ii)(C)` | Implementation specification | required | both roles | `security-controls`, `written-procedure` |
 | `164.308(a)(7)(ii)(D)` | Implementation specification | addressable | both roles | `security-controls`, `written-procedure` |
 | `164.308(a)(7)(ii)(E)` | Implementation specification | addressable | both roles | `security-risk-records` |
 | `164.308(a)(8)` | Standard | required | both roles | `security-controls`, `security-risk-records` |
 | `164.308(b)` | Standard | required | both roles | `written-procedure` |
 | `164.308(b)(3)` | Implementation specification | required | both roles | `written-procedure` |
-| `164.310(a)(1)` | Standard | required | both roles | `security-controls` |
+| `164.310(a)(1)` | Standard | required | both roles | `security-controls`, `written-procedure` |
 | `164.310(a)(2)(i)` | Implementation specification | addressable | both roles | `security-controls`, `written-procedure` |
 | `164.310(a)(2)(ii)` | Implementation specification | addressable | both roles | `security-controls`, `written-procedure` |
 | `164.310(a)(2)(iii)` | Implementation specification | addressable | both roles | `security-controls`, `written-procedure` |
 | `164.310(a)(2)(iv)` | Implementation specification | addressable | both roles | `security-controls`, `written-procedure` |
 | `164.310(b)` | Standard | required | both roles | `security-controls`, `written-procedure` |
 | `164.310(c)` | Standard | required | both roles | `security-controls` |
-| `164.310(d)(1)` | Standard | required | both roles | `security-controls` |
+| `164.310(d)(1)` | Standard | required | both roles | `security-controls`, `written-procedure` |
 | `164.310(d)(2)(i)` | Implementation specification | required | both roles | `security-controls`, `written-procedure` |
 | `164.310(d)(2)(ii)` | Implementation specification | required | both roles | `security-controls`, `written-procedure` |
 | `164.310(d)(2)(iii)` | Implementation specification | addressable | both roles | `security-controls`, `written-procedure` |
 | `164.310(d)(2)(iv)` | Implementation specification | addressable | both roles | `security-controls` |
-| `164.312(a)(1)` | Standard | required | both roles | `ephi-access-control`, `security-controls` |
+| `164.312(a)(1)` | Standard | required | both roles | `ephi-access-control`, `security-controls`, `written-procedure` |
 | `164.312(a)(2)(i)` | Implementation specification | required | both roles | `ephi-access-control` |
 | `164.312(a)(2)(ii)` | Implementation specification | required | both roles | `ephi-access-control`, `written-procedure` |
 | `164.312(a)(2)(iii)` | Implementation specification | addressable | both roles | `ephi-access-control`, `security-controls` |
 | `164.312(a)(2)(iv)` | Implementation specification | addressable | both roles | `security-controls` |
 | `164.312(b)` | Standard | required | both roles | `audit-logging` |
-| `164.312(c)(1)` | Standard | required | both roles | `security-controls` |
+| `164.312(c)(1)` | Standard | required | both roles | `security-controls`, `written-procedure` |
 | `164.312(c)(2)` | Implementation specification | addressable | both roles | `security-controls` |
-| `164.312(d)` | Standard | required | both roles | `ephi-access-control`, `security-controls` |
+| `164.312(d)` | Standard | required | both roles | `ephi-access-control`, `security-controls`, `written-procedure` |
 | `164.312(e)(1)` | Standard | required | both roles | `health-data-flows`, `security-controls` |
 | `164.312(e)(2)(i)` | Implementation specification | addressable | both roles | `health-data-flows`, `security-controls` |
 | `164.312(e)(2)(ii)` | Implementation specification | addressable | both roles | `health-data-flows`, `security-controls` |
@@ -385,7 +391,9 @@ rows. The table is the normative source for ids, force, level, and output names.
 The M2 output map is normative for the premarket device-software and Part 820
 sets. It connects each clause output to the capability or command that can
 produce its artifact. A listed producer is a command or module artifact type
-in the installed toolchain; naming a capability does not assert that an instance exists in
+in the installed toolchain, except a `dossier generate` command, which comes from the
+first Dossier release after 0.2.0 and not from the installed toolchain. Naming a
+capability does not assert that an instance exists in
 a customer's repository. An output with no producer is customer-provided or
 customer-owned. Its clause stays open until a customer supplies evidence.
 
@@ -435,7 +443,7 @@ does not claim cross-repository enforcement.
 | `signature-meaning` | `record` | The `Signed-off-meaning:` trailer verified by the `approval-verify` capability. No accepted evidence: only a check of the signatures or approvals proves this, and this set names no evidence record kind for it yet. |
 | `fda-certification-record` | `record` | Evidence that the electronic-signature certification was submitted to FDA. |
 | `approval-trail` | `record` | Signed approval history for a record produced by the `approval-trail` capability. No accepted evidence: only a check of the signatures or approvals proves this, and this set names no evidence record kind for it yet. |
-| `access-control` | `record` | Repository permission and branch-rule settings. |
+| `access-control` | `record` | Repository permission and branch-rule settings, in a file that a person at the customer exported or wrote down. |
 | `system-validation` | `record` | Validation evidence for the toolchain's intended use. |
 | `written-procedure` | `procedure` | Customer-owned written procedure. |
 | `training-record` | `procedure` | Customer-owned training record. |
@@ -448,6 +456,7 @@ does not claim cross-repository enforcement.
 | `anomaly-list` | `record` | Unresolved anomalies reported by `quoin anomaly report`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet. |
 | `release-record` | `record` | Release evidence snapshot produced by `quoin release snapshot`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet. |
 | `audit-logging` | `record` | `security.audit_event` records and associated retention evidence. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet. |
+| `security-incident-records` | `record` | Customer-provided records of security incidents: what happened, the response, the harm reduced, and the outcome; no toolchain producer. |
 | `security-controls` | `record` | `security.control` records; the clause set does not define a producer. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet. |
 | `health-data-flows` | `record` | Health-data flow projection produced by `quire relations --health-data-flows` from the declared architecture model. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet. |
 | `ephi-access-control` | `record` | Access-control records for the ePHI system: `spec-objects-security` `security.role`, `security.permission`, `security.auth_flow`, `security.mfa_method`, `security.password_policy` and `security.session_config` records the customer authors, or customer-supplied evidence; the clause set defines no producer. |
@@ -497,7 +506,8 @@ analysis-report, scenario, experiment or operational record. An output without
 | `written-procedure` | `customer-artifact` | Procedure or record that the customer owns and supplies; no command makes it. |
 | `training-record` | `customer-artifact` | Procedure or record that the customer owns and supplies; no command makes it. |
 | `ephi-access-control` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
-| `security-risk-assessment` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
+| `security-incident-records` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
+| `security-risk-assessment` | `customer-artifact` | `customer-artifact` stands for the document the customer supplies; `dossier generate --doc cybersecurity-risk-assessment` also renders it from the customer's records. |
 | `vulnerability-management-plan` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
 | `additional-cybersecurity-requirement-records` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
 | `device-identification-record` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
@@ -510,7 +520,7 @@ analysis-report, scenario, experiment or operational record. An output without
 | `documentation-level-decision` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
 | `software-description` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
 | `software-design` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
-| `configuration-management-plan` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
+| `configuration-management-plan` | `customer-artifact` | `customer-artifact` stands for the document the customer supplies; `dossier generate --doc configuration-management-plan` also renders the configuration management plan from the customer's record. The customer always supplies the maintenance plan. |
 
 ### Customer-Owned Obligations
 
@@ -599,6 +609,12 @@ through the Quire CLI pinned in `tools/package.json`:
   known evidence kind or a reason, the sets match the producer table, and only
   the reviewed customer documents list `customer-artifact` (FR-005-AC-5 to
   AC-8).
+- `signatures`: a table of signature answers and the outcome that each
+  condition in the recorded Part 11 comparison must have (FR-003-AC-6, FR-004-AC-4,
+  FR-004-AC-7 to AC-9).
+- `source_comparison`: every clause of the HIPAA set has the subject, the duty
+  words, the style, the bound party, and the outputs that the recorded
+  comparison asks for; exchanged summaries are refused (FR-012-AC-8 to AC-12).
 - `publish`: `quire publish-check` accepts the module.
 - `submissions`: the FDA submission profile names every clause of the two FDA
   guidance sets exactly once and nothing else, gives each enhanced-level clause
@@ -631,7 +647,10 @@ or by running the named tool by hand:
 ## References
 
 - Electronic Code of Federal Regulations, 21 CFR Part 11, Title 21 up to date
-  as of 2026-11-12: <https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-11>.
+  as of 2026-12-21: <https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-11>.
+- FDA, *Electronic Records; Electronic Signatures*, final rule, 62 FR 13430,
+  March 20, 1997: <https://www.govinfo.gov/content/pkg/FR-1997-03-20/html/97-6833.htm>.
+  Its preamble states which signatures §§ 11.50 and 11.100–11.300 cover.
 - FDA, *Part 11, Electronic Records; Electronic Signatures — Scope and
   Application* (2003). This public guidance may be cited for context, but is
   not an M1 set and no guidance text is incorporated here.
@@ -647,8 +666,8 @@ or by running the named tool by hand:
 - FDA, *Content of Premarket Submissions for Device Software Functions*,
   issued June 14, 2023: <https://www.fda.gov/regulatory-information/search-fda-guidance-documents/content-premarket-submissions-device-software-functions>.
 - Electronic Code of Federal Regulations, 45 CFR Part 164 Subpart C, Title 45
-  up to date as of 2026-11-12:
-  <https://www.ecfr.gov/on/2026-11-12/title-45/subtitle-A/subchapter-C/part-164/subpart-C>.
+  up to date as of 2026-12-21:
+  <https://www.ecfr.gov/on/2026-12-21/title-45/subtitle-A/subchapter-C/part-164/subpart-C>.
 - NIST, *Implementing the Health Insurance Portability and Accountability Act
   (HIPAA) Security Rule: A Cybersecurity Resource Guide*, SP 800-66 Rev. 2
   (2024), CPRT dataset `SP800_66_2_0_0`:

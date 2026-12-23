@@ -23,7 +23,7 @@ FR-019.
 ## Behavior
 
 - The M4 discharge RMM SHALL list
-  `us-hhs/45-cfr-164-subpart-c@2026-11-12` alongside the earlier declared sets,
+  `us-hhs/45-cfr-164-subpart-c@2026-12-21` alongside the earlier declared sets,
   and its `rowCount` SHALL equal the set's clause matrix row count.
 - While the reference corpus records no fact for `health-data-flows`, the M4
   RMM SHALL keep each clause requiring that output as
@@ -35,7 +35,7 @@ FR-019.
 
 | ID | Criteria | Verification |
 |----|----------|--------------|
-| FR-021-AC-1 | The M4 RMM index includes `us-hhs/45-cfr-164-subpart-c@2026-11-12` alongside the earlier declared sets, and its `rowCount` equals the M4 clause matrix row count. | Test |
+| FR-021-AC-1 | The M4 RMM index includes `us-hhs/45-cfr-164-subpart-c@2026-12-21` alongside the earlier declared sets, and its `rowCount` equals the M4 clause matrix row count. | Test |
 | FR-021-AC-2 | While the reference corpus records no `health-data-flows` fact, each M4 clause requiring it is `Not compliant - undischarged`, and the RMM claims no toolchain-generated evidence for that output. | Test |
 
 ## Dependencies

@@ -17,7 +17,7 @@ relationships:
 The module SHALL ship `submissions/us-fda-premarket-software.yaml`, a quoin
 `submission-profile-v1` document (quoin FR-244) that lays out the software
 documentation of an FDA premarket submission section by section over the
-dossier documents quoin generates. It covers every clause of the FDA
+dossier documents Dossier generates. It covers every clause of the FDA
 device-software guidance set (`us-fda/premarket-device-software@2023-06-14`)
 and the FDA premarket cybersecurity guidance set
 (`us-fda/premarket-cybersecurity@2026-02-03`). The same submission profile
@@ -25,7 +25,7 @@ also includes the section 524B cyber-device clauses and their mapped outputs.
 
 The profile carries clause ids only. Which sections apply is decided by the
 repository's source-profile context (`documentation_level`, `cyber_device`)
-through quoin's evaluation, never by the profile.
+through Dossier's evaluation, never by the profile.
 
 ## Behavior
 
