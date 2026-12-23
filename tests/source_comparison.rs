@@ -150,6 +150,10 @@ fn applicability(bound: &str) -> Value {
             role("covered_entity"),
             eq("business_associate_arrangement", "other_arrangement"),
         ]}),
+        "business associate, or covered entity with a contract" => json!({"op": "any", "terms": [
+            role("business_associate"),
+            eq("business_associate_arrangement", "contract"),
+        ]}),
         "clearinghouse in a larger organization" => {
             eq("clearinghouse_in_larger_organization", "yes")
         }

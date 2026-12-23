@@ -306,9 +306,13 @@ Context: `hipaa_role` (`covered_entity` or `business_associate`),
 `business_associate_arrangement` (`contract` or `other_arrangement`).
 The first affects only 164.314(a)(2)(ii) and (iii). The second affects only
 164.308(a)(4)(ii)(A), which binds a health care clearinghouse that is part of a
-larger organization. The third affects only 164.314(a)(2)(ii): answer
-`other_arrangement` when a covered entity relies on an arrangement that meets
-164.504(e)(3) in place of a contract, and evaluate once for each kind you have.
+larger organization. The third affects only a covered entity, at
+164.314(a)(2)(i) and (ii): answer `other_arrangement` when it relies on an
+arrangement that meets 164.504(e)(3) in place of a contract, and evaluate once
+for each kind you have. Such an arrangement is a memorandum of understanding or
+other law between governmental entities, or, for an associate that acts under a
+legal mandate, a good-faith attempt to obtain the assurances and, if it fails,
+a record of the attempt and the reasons.
 Required and addressable implementation specifications are handled separately;
 an addressable one can be met directly, by an alternative measure, or by a
 recorded decision that it is not reasonable and appropriate.
@@ -317,7 +321,7 @@ recorded decision that it is not reasonable and appropriate.
 | --- | --- | --- | --- |
 | 164.306(e) maintenance | Nothing | Records of each review of the security measures, what was changed and the documentation updated | - |
 | 164.308 administrative | Nothing | Security controls, risk records, written procedures, audit-logging and access-control records, security incident records, the evaluation report, business associate contracts | Mostly procedures |
-| 164.310 physical | Nothing | Security controls, written procedures | Mostly procedures |
+| 164.310 physical | Nothing | Security controls, written procedures, records of hardware and media movements | Mostly procedures |
 | 164.312 technical | Health-data flow projection (`quire relations --health-data-flows`) | Access-control records, security controls, audit-logging records, procedures | Needs a declared architecture model |
 | 164.314 | Nothing | Business associate contracts or other arrangements | Documents only |
 | 164.316 | Nothing | Written procedures and documentation | Procedures only |
@@ -394,11 +398,18 @@ force or its style. Every clause was compared with the regulation.
   measures as needed and to update their documentation. The set had no clause
   for it. It expects `security-measure-review-records`, a document that you
   supply.
-- **Two clauses bind fewer users.** 164.308(a)(4)(ii)(A) binds only a health
+- **Three clauses bind fewer users.** 164.308(a)(4)(ii)(A) binds only a health
   care clearinghouse that is part of a larger organization; state
   `clearinghouse_in_larger_organization`. 164.314(a)(2)(ii) binds only a
   covered entity that relies on another arrangement; state
-  `business_associate_arrangement`. Without an answer the clause is unresolved.
+  `business_associate_arrangement`. 164.314(a)(2)(i), the contract terms, binds
+  a business associate, and a covered entity only with
+  `business_associate_arrangement=contract`. Without an answer the clause is
+  unresolved.
+- **Movement records.** 164.310(d)(2)(iii) now expects
+  `hardware-media-movement-records`, records that you supply, in place of
+  `security-controls` and `written-procedure`. File the record of movements
+  there; a procedure does not show it.
 - **Reports and contracts.** 164.308(a)(8) now expects
   `security-evaluation-report` in place of `security-controls` and
   `security-risk-records`. 164.308(b), 164.308(b)(3), 164.314(a)(1),
@@ -465,6 +476,7 @@ force or its style. Every clause was compared with the regulation.
   | 164.310(d)(1) | Left out hardware, and the difference between movement into, out of and within a facility. The expected outputs named no procedure. |
   | 164.310(d)(2)(i) | Left out hardware. The text named no policy or procedure. |
   | 164.310(d)(2)(ii) | The text named no procedure. |
+  | 164.310(d)(2)(iii) | The expected outputs asked for no record of movements. |
   | 164.310(d)(2)(iv) | Left out that the copy is exact and made when needed. |
   | 164.312(a)(1) | Left out the systems concerned, and that the access rights come from 164.308(a)(4). The expected outputs named no procedure. |
   | 164.312(a)(2)(ii) | Left out implementation as needed. |
@@ -475,7 +487,7 @@ force or its style. Every clause was compared with the regulation.
   | 164.312(d) | Left out the information concerned. The text and the expected outputs named no procedure. |
   | 164.312(e)(2)(i) | Left out detection and that the duty lasts until disposal. |
   | 164.314(a)(1) | Named safeguards; the regulation refers to the content rules of 164.314(a)(2). |
-  | 164.314(a)(2)(i) | Left out breaches of unsecured information. |
+  | 164.314(a)(2)(i) | Left out breaches of unsecured information. Bound a covered entity with another arrangement, which has no contract. |
   | 164.314(a)(2)(ii) | Bound every covered entity, although the regulation offers it in place of a contract. The older text did not name the requirements that the arrangement meets. |
   | 164.316(a) | Left out the factors to take into account and the documentation of changes. |
   | 164.316(b)(1) | Left out that policies and procedures may be kept in electronic form, and records of activities. |

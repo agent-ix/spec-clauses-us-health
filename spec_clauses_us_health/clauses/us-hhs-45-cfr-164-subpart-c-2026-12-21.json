@@ -77,6 +77,11 @@
       "description": "Customer-provided report of the periodic technical and nontechnical evaluation: how far the security policies and procedures meet the Security Rule.",
       "producers": ["customer-artifact"]
     },
+    "hardware-media-movement-records": {
+      "kind": "record",
+      "description": "Customer-provided records of the movements of hardware and electronic media, and of the person responsible for each.",
+      "producers": ["customer-artifact"]
+    },
     "business-associate-contract": {
       "kind": "document",
       "description": "Customer-provided business associate contract or other arrangement.",
@@ -835,8 +840,7 @@
         "implementation": "addressable"
       },
       "expectedOutputs": [
-        "security-controls",
-        "written-procedure"
+        "hardware-media-movement-records"
       ]
     },
     {
@@ -1102,7 +1106,22 @@
       },
       "expectedOutputs": [
         "business-associate-contract"
-      ]
+      ],
+      "applicability": {
+        "op": "any",
+        "terms": [
+          {
+            "op": "eq",
+            "dimension": "hipaa_role",
+            "value": "business_associate"
+          },
+          {
+            "op": "eq",
+            "dimension": "business_associate_arrangement",
+            "value": "contract"
+          }
+        ]
+      }
     },
     {
       "id": "164.314(a)(2)(ii)",

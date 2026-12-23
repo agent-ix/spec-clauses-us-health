@@ -18,6 +18,8 @@ const OPEN: &str = "unresolved";
 
 const ISOLATION: &str = "164.308(a)(4)(ii)(A)";
 const OTHER_ARRANGEMENT: &str = "164.314(a)(2)(ii)";
+const CONTRACT_TERMS: &str = "164.314(a)(2)(i)";
+const SUBCONTRACTS: &str = "164.314(a)(2)(iii)";
 
 /// The outcome of every clause of `set` for one user's answers.
 fn outcomes(set: &str, answers: &[&str]) -> BTreeMap<String, String> {
@@ -73,24 +75,33 @@ fn clearinghouse_isolation_binds_only_a_clearinghouse_in_a_larger_organization()
 }
 
 #[test]
-#[trace("FR-012-AC-13")]
+#[trace("FR-012-AC-3", "FR-012-AC-13")]
 fn another_arrangement_binds_only_a_covered_entity_that_has_one() {
+    let (_, set) = clause_set(HIPAA);
+    assert_eq!(
+        set["classificationDimensions"]["hipaa_role"]["values"],
+        serde_json::json!(["covered_entity", "business_associate"])
+    );
     let covered = "hipaa_role=covered_entity";
     let associate = "hipaa_role=business_associate";
     let other = "business_associate_arrangement=other_arrangement";
     let contract = "business_associate_arrangement=contract";
+    // Outcomes of (a)(2)(i), (ii) and (iii).
     for (answers, expected) in [
-        (vec![covered, other], YES),
-        (vec![covered, contract], NO),
-        (vec![covered], OPEN),
-        (vec![associate, other], NO),
-        (vec![associate], NO),
+        (vec![covered, other], [NO, YES, NO]),
+        (vec![covered, contract], [YES, NO, NO]),
+        (vec![covered], [OPEN, OPEN, NO]),
+        (vec![associate, other], [YES, NO, YES]),
+        (vec![associate, contract], [YES, NO, YES]),
+        (vec![associate], [YES, NO, YES]),
     ] {
+        let actual = outcomes(HIPAA, &answers);
         assert_eq!(
-            outcomes(HIPAA, &answers)[OTHER_ARRANGEMENT],
+            [CONTRACT_TERMS, OTHER_ARRANGEMENT, SUBCONTRACTS].map(|id| actual[id].as_str()),
             expected,
             "{answers:?}"
         );
+        assert_eq!(actual["164.314(a)(1)"], YES, "{answers:?}");
     }
 }
 
@@ -101,6 +112,10 @@ fn each_hipaa_duty_expects_the_document_that_shows_it() {
     assert_eq!(
         expected_outputs(&set, "164.306(e)"),
         ["security-measure-review-records"]
+    );
+    assert_eq!(
+        expected_outputs(&set, "164.310(d)(2)(iii)"),
+        ["hardware-media-movement-records"]
     );
     assert_eq!(
         expected_outputs(&set, "164.308(a)(8)"),

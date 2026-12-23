@@ -43,7 +43,7 @@ clause_id	force	outcome	expected_outputs	reason_codes
 164.310(d)(1)	mandatory	binding	security-controls,written-procedure	
 164.310(d)(2)(i)	mandatory	binding	security-controls,written-procedure	
 164.310(d)(2)(ii)	mandatory	binding	security-controls,written-procedure	
-164.310(d)(2)(iii)	mandatory	binding	security-controls,written-procedure	
+164.310(d)(2)(iii)	mandatory	binding	hardware-media-movement-records	
 164.310(d)(2)(iv)	mandatory	binding	security-controls	
 164.312(a)(1)	mandatory	binding	ephi-access-control,security-controls,written-procedure	
 164.312(a)(2)(i)	mandatory	binding	ephi-access-control	
@@ -58,7 +58,7 @@ clause_id	force	outcome	expected_outputs	reason_codes
 164.312(e)(2)(i)	mandatory	binding	health-data-flows,security-controls	
 164.312(e)(2)(ii)	mandatory	binding	health-data-flows,security-controls	
 164.314(a)(1)	mandatory	binding	business-associate-contract	
-164.314(a)(2)(i)	mandatory	binding	business-associate-contract	
+164.314(a)(2)(i)	mandatory	unresolved	business-associate-contract	missing_dimension
 164.314(a)(2)(ii)	mandatory	unresolved	business-associate-contract	missing_dimension
 164.314(a)(2)(iii)	mandatory	not_binding	business-associate-contract	
 164.316(a)	mandatory	binding	written-procedure	

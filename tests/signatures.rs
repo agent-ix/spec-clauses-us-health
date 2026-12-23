@@ -6,10 +6,10 @@
 
 mod support;
 
-use std::collections::BTreeMap;
+use std::{collections::BTreeMap, fs};
 
 use ix_trace_rs::trace;
-use support::{Query, clause_set, comparison, evaluate, package};
+use support::{Query, clause_set, comparison, evaluate, package, root};
 
 const SET: &str = "us-fda/21-cfr-11";
 const COMPARISON: &str = "us-fda-21-cfr-11-2026-12-21.tsv";
@@ -220,6 +220,33 @@ fn each_kind_of_signature_binds_the_clauses_that_name_it() {
 fn each_element_of_a_signature_binds_the_clauses_that_name_it() {
     let errors = wrong_outcomes(&METHODS);
     assert!(errors.is_empty(), "{}", errors.join("\n"));
+}
+
+#[test]
+#[trace("FR-003-AC-2")]
+fn the_part_11_set_has_the_clauses_of_the_normative_table() {
+    let spec = fs::read_to_string(root().join("spec/spec.md")).expect("spec.md");
+    let (_, table) = spec
+        .split_once("\n### Part 11 Clause Table\n")
+        .expect("Part 11 clause table");
+    let table = table.split("\n### ").next().unwrap_or(table);
+    let mut listed: Vec<&str> = table
+        .lines()
+        .filter_map(|line| line.strip_prefix("| `11.")?.split_once('`'))
+        .map(|(id, _)| id)
+        .collect();
+    let (_, set) = clause_set(SET);
+    let mut declared: Vec<&str> = set["clauses"]
+        .as_array()
+        .expect("clauses")
+        .iter()
+        .map(|clause| clause["id"].as_str().expect("id"))
+        .map(|id| id.strip_prefix("11.").unwrap_or_else(|| panic!("{id}")))
+        .collect();
+    listed.sort_unstable();
+    declared.sort_unstable();
+    assert_eq!(listed.len(), 28);
+    assert_eq!(declared, listed);
 }
 
 #[test]

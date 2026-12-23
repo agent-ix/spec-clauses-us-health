@@ -42,7 +42,7 @@ clause_id	force	outcome	expected_outputs	reason_codes
 164.310(d)(1)	mandatory	binding	security-controls,written-procedure	
 164.310(d)(2)(i)	mandatory	binding	security-controls,written-procedure	
 164.310(d)(2)(ii)	mandatory	binding	security-controls,written-procedure	
-164.310(d)(2)(iii)	mandatory	binding	security-controls,written-procedure	
+164.310(d)(2)(iii)	mandatory	binding	hardware-media-movement-records	
 164.310(d)(2)(iv)	mandatory	binding	security-controls	
 164.312(a)(1)	mandatory	binding	ephi-access-control,security-controls,written-procedure	
 164.312(a)(2)(i)	mandatory	binding	ephi-access-control	
