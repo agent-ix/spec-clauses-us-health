@@ -1,0 +1,26 @@
+clause_id	quote	summary_words
+11.10(a)	Validation of systems to ensure accuracy, reliability, consistent intended performance	validate systems; invalid or altered records
+11.10(b)	generate accurate and complete copies of records in both human readable and electronic form	copies; readable and electronic forms; inspection
+11.10(c)	accurate and ready retrieval throughout the records retention period	readily retrievable; retention period
+11.10(d)	Limiting system access to authorized individuals	system access; authorized individuals
+11.10(e)	secure, computer-generated, time-stamped audit trails to independently record the date and time	trail; independently record the date and time; agency review
+11.10(f)	operational system checks to enforce permitted sequencing of steps and events	operational checks; order of steps and events
+11.10(g)	authority checks to ensure that only authorized individuals can use the system	authority checks
+11.10(h)	device (e.g., terminal) checks to determine, as appropriate, the validity of the source of data input	terminals; source of data input
+11.10(i)	have the education, training, and experience to perform their assigned tasks	education, training, and experience
+11.10(j)	written policies that hold individuals accountable and responsible for actions initiated under their electronic signatures	written policies; actions initiated under their electronic signatures
+11.10(k)	appropriate controls over systems documentation	system documentation; distribution
+11.30	additional measures such as document encryption and use of appropriate digital signature standards	open systems; encryption; digital-signature
+11.50(a)	The printed name of the signer	printed name; date and time; meaning of the signature
+11.50(b)	included as part of any human readable form of the electronic record	human-readable; displays or printouts
+11.70	Electronic signatures and handwritten signatures executed to electronic records shall be linked to their respective electronic records	electronic or handwritten signature; detached, copied, or transferred
+11.100(a)	unique to one individual and shall not be reused by, or reassigned to, anyone else	unique to one individual; reuse or reassignment
+11.100(b)	the organization shall verify the identity of the individual	identity before; sign
+11.100(c)	certify to the agency that the electronic signatures in their system, used on or after August 20, 1997	certify to FDA; August 20, 1997; handwritten signatures
+11.200(a)	Employ at least two distinct identification components such as an identification code and password	two distinct identification components
+11.200(b)	Electronic signatures based upon biometrics shall be designed to ensure that they cannot be used by anyone other than their genuine owners	biometric; only their genuine owners
+11.300(a)	no two individuals have the same combination of identification code and password	password combination unique
+11.300(b)	identification code and password issuances are periodically checked, recalled, or revised	periodically check, recall, or revise
+11.300(c)	Following loss management procedures to electronically deauthorize lost, stolen, missing, or otherwise potentially compromised tokens	loss-management procedures; replacements
+11.300(d)	transaction safeguards to prevent unauthorized use of passwords and/or identification codes	transaction controls; report
+11.300(e)	Initial and periodic testing of devices, such as tokens or cards	initially and periodically test devices

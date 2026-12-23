@@ -2,12 +2,14 @@
 //! against the decision record (FR-022).
 //!
 //! The tests run the published Quoin pinned in `tools/package.json` over the
-//! shipped profile.
+//! shipped profile. `make test-package` runs them with the program that
+//! `PACKAGE_CONSUMER` names.
 
 mod support;
 
+use std::env;
 use std::fs;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::process::Command;
 
 use serde_json::{Value, json};
@@ -55,23 +57,33 @@ fn repository(work: &Path, context: &str, decided: &str) {
     fs::create_dir_all(work.join("spec")).expect("spec dir");
 }
 
-/// Run `quoin dossier <command>` with the shipped profile and return its report.
+/// The program that reads the profile: the one `PACKAGE_CONSUMER` names, or the
+/// pinned Quoin, where the commands stand under `dossier`.
+fn package_program() -> (PathBuf, &'static [&'static str]) {
+    match env::var_os("PACKAGE_CONSUMER") {
+        Some(program) => (program.into(), &[]),
+        None => (root().join("tools/node_modules/.bin/quoin"), &["dossier"]),
+    }
+}
+
+/// Run `<command>` with the shipped profile and return its report.
 fn dossier(work: &Path, command: &str, extra: &[&str]) -> Value {
-    let quoin = root().join("tools/node_modules/.bin/quoin");
-    let output = Command::new(&quoin)
+    let (program, prefix) = package_program();
+    let output = Command::new(&program)
         .env("IX_HOME", work.join("ix-home"))
         .current_dir(work)
-        .args(["dossier", command, "--scope", "."])
+        .args(prefix)
+        .args([command, "--scope", "."])
         .args(module_args())
         .args(["--submission", "us-fda-premarket-software"])
         .args(["--applicability", "evaluation.json", "--version", "1.0"])
         .args(extra)
         .arg("--json")
         .output()
-        .unwrap_or_else(|e| panic!("{}: {e}; run `make modules`", quoin.display()));
+        .unwrap_or_else(|e| panic!("{}: {e}; run `make modules`", program.display()));
     serde_json::from_slice(&output.stdout).unwrap_or_else(|e| {
         panic!(
-            "quoin dossier {command}: {e}: {}{}",
+            "{command}: {e}: {}{}",
             String::from_utf8_lossy(&output.stdout),
             String::from_utf8_lossy(&output.stderr)
         )
@@ -122,9 +134,12 @@ fn gaps_of_every_command(
 ) -> [Vec<(String, String, String)>; 3] {
     let work = scratch(name);
     repository(&work, context, decided);
+    // The package states what the repository records, so it needs a commit.
+    git(&work, &["init", "-q"]);
+    git(&work, &["add", "."]);
+    git(&work, &["commit", "-qm", "sources"]);
     let generated = dossier(&work, "generate", &[]);
     let checked = dossier(&work, "check", &[]);
-    git(&work, &["init", "-q"]);
     git(&work, &["add", "dossier"]);
     git(&work, &["commit", "-qm", "dossier"]);
     // Export compares the committed documents and reports their gaps before

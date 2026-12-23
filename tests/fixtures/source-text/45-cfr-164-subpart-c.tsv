@@ -1,0 +1,64 @@
+clause_id	quote	summary_words
+164.308(a)(1)(i)	Implement policies and procedures to prevent, detect, contain, and correct security violations.	security violations
+164.308(a)(1)(ii)(A)	Conduct an accurate and thorough assessment of the potential risks and vulnerabilities	assess; thorough; risks and vulnerabilities
+164.308(a)(1)(ii)(B)	Implement security measures sufficient to reduce risks and vulnerabilities to a reasonable and appropriate level	reduce; risks and vulnerabilities; reasonable and appropriate level
+164.308(a)(1)(ii)(C)	Apply appropriate sanctions against workforce members who fail to comply	sanctions; fail to comply
+164.308(a)(1)(ii)(D)	regularly review records of information system activity	regularly review records; activity
+164.308(a)(2)	Identify the security official who is responsible	security official
+164.308(a)(3)(i)	ensure that all members of its workforce have appropriate access to electronic protected health information	workforce member; appropriate access
+164.308(a)(3)(ii)(A)	authorization and/or supervision of workforce members who work with electronic protected health information	authorize; workforce members
+164.308(a)(3)(ii)(B)	determine that the access of a workforce member to electronic protected health information is appropriate	procedures; workforce; is appropriate
+164.308(a)(3)(ii)(C)	terminating access to electronic protected health information when the employment of, or other arrangement with, a workforce member ends	terminate access|end access; workforce member
+164.308(a)(4)(i)	Implement policies and procedures for authorizing access to electronic protected health information	policies and procedures for authorizing access
+164.308(a)(4)(ii)(A)	If a health care clearinghouse is part of a larger organization	clearinghouse; larger organization; unauthorized access
+164.308(a)(4)(ii)(B)	policies and procedures for granting access to electronic protected health information	policies and procedures for granting access
+164.308(a)(4)(ii)(C)	establish, document, review, and modify a user's right of access	establish, document, review, and modify; access rights
+164.308(a)(5)(i)	Implement a security awareness and training program for all members of its workforce	security awareness and training program; management
+164.308(a)(5)(ii)(A)	Periodic security updates.	periodic; security reminders
+164.308(a)(5)(ii)(B)	Procedures for guarding against, detecting, and reporting malicious software.	protect against, detect, and report malicious software
+164.308(a)(5)(ii)(C)	Procedures for monitoring log-in attempts and reporting discrepancies.	monitor log-in attempts; discrepancies
+164.308(a)(5)(ii)(D)	Procedures for creating, changing, and safeguarding passwords.	passwords; chang
+164.308(a)(6)(i)	Implement policies and procedures to address security incidents.	policies and procedures; security incidents
+164.308(a)(6)(ii)	Identify and respond to suspected or known security incidents; mitigate, to the extent practicable, harmful effects	identify; suspected or known security incidents; harmful effects; document
+164.308(a)(7)(i)	policies and procedures for responding to an emergency or other occurrence	policies and procedures for responding; emergenc; damage
+164.308(a)(7)(ii)(A)	create and maintain retrievable exact copies of electronic protected health information	retrievable exact copies
+164.308(a)(7)(ii)(B)	procedures to restore any loss of data	restore lost data
+164.308(a)(7)(ii)(C)	continuation of critical business processes for protection of the security of electronic protected health information while operating in emergency mode	critical business processes; emergency
+164.308(a)(7)(ii)(D)	Implement procedures for periodic testing and revision of contingency plans.	test; revise; periodically
+164.308(a)(7)(ii)(E)	Assess the relative criticality of specific applications and data	assess; critical; applications
+164.308(a)(8)	Perform a periodic technical and nontechnical evaluation	evaluate; periodically; nontechnical
+164.308(b)	only if the covered entity obtains satisfactory assurances	obtain; satisfactory assurances; business associates
+164.308(b)(3)	Document the satisfactory assurances required by paragraph (b)(1) or (b)(2) of this section through a written contract	document; satisfactory assurances; written contract
+164.310(a)(1)	limit physical access to its electronic information systems and the facility or facilities in which they are housed	limit physical access; facilities; authorized access
+164.310(a)(2)(i)	allow facility access in support of restoration of lost data	facility access; restoration; emergency
+164.310(a)(2)(ii)	safeguard the facility and the equipment therein from unauthorized physical access, tampering, and theft	unauthorized physical access, tampering, and theft
+164.310(a)(2)(iii)	control and validate a person's access to facilities based on their role or function	control and validate; access to facilities; role or function
+164.310(a)(2)(iv)	document repairs and modifications to the physical components of a facility which are related to security	document; repairs and modifications; doors
+164.310(b)	the physical attributes of the surroundings of a specific workstation or class of workstation	policies and procedures; workstation
+164.310(c)	Implement physical safeguards for all workstations that access electronic protected health information	physical safeguards; workstations
+164.310(d)(1)	govern the receipt and removal of hardware and electronic media	receipt; removal; movement; electronic media
+164.310(d)(2)(i)	address the final disposition of electronic protected health information	dispos; electronic protected health information; media on which it is stored
+164.310(d)(2)(ii)	removal of electronic protected health information from electronic media before the media are made available for re-use	remove electronic protected health information from electronic media before; reuse
+164.310(d)(2)(iii)	Maintain a record of the movements of hardware and electronic media and any person responsible therefore	maintain records; hardware and electronic media movements; responsible persons
+164.310(d)(2)(iv)	Create a retrievable, exact copy of electronic protected health information, when needed, before movement of equipment	retrievable; cop; before moving equipment
+164.312(a)(1)	allow access only to those persons or software programs that have been granted access rights	technical policies and procedures; allow access only; software programs
+164.312(a)(2)(i)	Assign a unique name and/or number for identifying and tracking user identity.	unique name or number; identify and track each user
+164.312(a)(2)(ii)	procedures for obtaining necessary electronic protected health information during an emergency	procedures for obtaining necessary electronic protected health information during an emergency
+164.312(a)(2)(iii)	terminate an electronic session after a predetermined time of inactivity	terminate an electronic session; inactivity
+164.312(a)(2)(iv)	Implement a mechanism to encrypt and decrypt electronic protected health information.	encrypt and decrypt
+164.312(b)	record and examine activity in information systems	record and examine activity
+164.312(c)(1)	protect electronic protected health information from improper alteration or destruction	policies and procedures; improper alteration or destruction
+164.312(c)(2)	corroborate that electronic protected health information has not been altered or destroyed in an unauthorized manner	electronic mechanisms to confirm; altered or destroyed
+164.312(d)	verify that a person or entity seeking access to electronic protected health information is the one claimed	verify that a person or entity seeking access
+164.312(e)(1)	guard against unauthorized access to electronic protected health information that is being transmitted	technical security measures; unauthorized access; transmitted
+164.312(e)(2)(i)	electronically transmitted electronic protected health information is not improperly modified without detection	improperly modified|improper changes; transmi
+164.312(e)(2)(ii)	Implement a mechanism to encrypt electronic protected health information whenever deemed appropriate.	mechanism to encrypt; appropriate; transmission
+164.314(a)(1)	The contract or other arrangement required by § 164.308(b)(3) must meet the requirements of paragraph (a)(2)(i), (a)(2)(ii), or (a)(2)(iii)	business associate contract; contracts and other arrangements|contract or other arrangement
+164.314(a)(2)(i)	The contract must provide that the business associate will	business associate; compl; subcontractors; report
+164.314(a)(2)(ii)	if it has another arrangement in place that meets the requirements of § 164.504(e)(3)	covered entity may use another arrangement
+164.314(a)(2)(iii)	apply to the contract or other arrangement between a business associate and a subcontractor	between a business associate and its subcontractors
+164.316(a)	Implement reasonable and appropriate policies and procedures to comply with the standards	reasonable and appropriate policies and procedures; comply
+164.316(b)(1)	Maintain the policies and procedures implemented to comply with this subpart in written (which may be electronic) form	maintain; policies and procedures; written; record; assessment
+164.316(b)(2)(i)	Retain the documentation required by paragraph (b)(1) of this section for 6 years	retain; six years; whichever is later
+164.316(b)(2)(ii)	Make documentation available to those persons responsible for implementing the procedures	make documentation available; responsible for implementing
+164.316(b)(2)(iii)	Review documentation periodically, and update as needed, in response to environmental or operational changes	review; update; documentation; environmental or operational

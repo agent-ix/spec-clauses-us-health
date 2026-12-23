@@ -476,10 +476,9 @@ regulation.
 
 - **Evidence checks are shallow.** `quoin discharge` shows a clause as
   compliant when a direct fact with evidence references and an attestation is
-  recorded. In a test run on the current release, a reference to a file that does not exist was
-  accepted the same way. Check that each evidence reference points to the
-  intended file and that the file exists; the matrix does not check the
-  referenced file.
+  recorded. A reference to a record that is not in the evidence store is
+  refused. Nothing reads the content of the evidence: check that each reference
+  points to the intended record.
 - **Your documents prove little by themselves.** An output that lists
   `customer-artifact` under `producers` accepts a document you supply, recorded
   with `quoin evidence record-customer-artifact`. The record shows who supplied
@@ -505,6 +504,7 @@ There is no Python.
 ```bash
 make modules        # npm ci in tools/: the pinned Quire CLI and modules
 make test           # cargo test
+make test-package   # the profiles and the matrix with the installed programs
 make publish-check  # quire publish-check on the module
 make lint           # cargo fmt --check, clippy
 make pack           # npm pack --dry-run
@@ -529,3 +529,14 @@ compare each clause with the source and record the result in
 `tests/comparison/`. CI (`.github/workflows/ci.yml`) runs
 the same targets and is dispatched manually; the release workflow runs
 `make publish-check` before publishing.
+
+`regulation_text`, `sources` and `crosswalk` compare the sets with the stored
+text of the regulations and with the NIST workbook rows.
+[`tests/fixtures/ecfr/README.md`](tests/fixtures/ecfr/README.md) says how to move
+a set to a later date. [`spec/spec.md`](spec/spec.md#verification) lists the
+other suites.
+
+`make test-package` installs the module and prints the requirements matrix and
+the trace matrix from recorded evidence. Set `PACKAGE_CONSUMER`, `QUOIN` and
+`QUIRE` to the three programs. The person who releases the module runs it before
+the tag; CI does not run it.
