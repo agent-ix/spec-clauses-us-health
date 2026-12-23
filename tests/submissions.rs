@@ -301,9 +301,9 @@ fn the_fda_profile_leaves_design_transfer_unbound() {
 
 #[test]
 /// Implements: FR-023-AC-6.
-#[ignore = "requires QUOIN_BIN from the Quoin FR-253 implementation worktree"]
+#[ignore = "requires DOSSIER_BIN, a Dossier build after 0.2.0"]
 fn installed_fda_profile_renders_through_dossier_generate() {
-    let quoin = std::env::var_os("QUOIN_BIN").expect("set QUOIN_BIN to the tested Quoin binary");
+    let dossier = std::env::var_os("DOSSIER_BIN").expect("set DOSSIER_BIN to a dossier program");
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
     let fixture = root.join("tests/fixtures/fda-trace-dossier");
     let temporary =
@@ -330,16 +330,8 @@ fn installed_fda_profile_renders_through_dossier_generate() {
         module_root
     };
     let output = temporary.join("output");
-    let quoin_path = Path::new(&quoin);
-    let old_path = std::env::var_os("PATH").unwrap_or_default();
-    let path = format!(
-        "{}:{}",
-        quoin_path.parent().unwrap().display(),
-        old_path.to_string_lossy()
-    );
-    let result = Command::new(&quoin)
+    let result = Command::new(&dossier)
         .args([
-            "dossier",
             "generate",
             "--scope",
             fixture.join("scope").to_str().unwrap(),
@@ -356,7 +348,6 @@ fn installed_fda_profile_renders_through_dossier_generate() {
             "--out",
             output.to_str().unwrap(),
         ])
-        .env("PATH", path)
         .output()
         .unwrap();
     assert!(
