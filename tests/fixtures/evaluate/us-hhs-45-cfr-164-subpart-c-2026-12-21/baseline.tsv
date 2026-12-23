@@ -1,6 +1,9 @@
 # set: us-hhs/45-cfr-164-subpart-c@2026-12-21
 # context: hipaa_role=covered_entity
+# context: clearinghouse_in_larger_organization=yes
+# context: business_associate_arrangement=other_arrangement
 clause_id	force	outcome	expected_outputs	reason_codes
+164.306(e)	mandatory	binding	security-measure-review-records	
 164.308(a)(1)(i)	mandatory	binding	security-controls,security-risk-records,written-procedure	
 164.308(a)(1)(ii)(A)	mandatory	binding	security-risk-records	
 164.308(a)(1)(ii)(B)	mandatory	binding	security-controls,security-risk-records	
@@ -28,9 +31,9 @@ clause_id	force	outcome	expected_outputs	reason_codes
 164.308(a)(7)(ii)(C)	mandatory	binding	security-controls,written-procedure	
 164.308(a)(7)(ii)(D)	mandatory	binding	security-controls,written-procedure	
 164.308(a)(7)(ii)(E)	mandatory	binding	security-risk-records	
-164.308(a)(8)	mandatory	binding	security-controls,security-risk-records	
-164.308(b)	mandatory	binding	written-procedure	
-164.308(b)(3)	mandatory	binding	written-procedure	
+164.308(a)(8)	mandatory	binding	security-evaluation-report	
+164.308(b)	mandatory	binding	business-associate-contract	
+164.308(b)(3)	mandatory	binding	business-associate-contract	
 164.310(a)(1)	mandatory	binding	security-controls,written-procedure	
 164.310(a)(2)(i)	mandatory	binding	security-controls,written-procedure	
 164.310(a)(2)(ii)	mandatory	binding	security-controls,written-procedure	
@@ -41,7 +44,7 @@ clause_id	force	outcome	expected_outputs	reason_codes
 164.310(d)(1)	mandatory	binding	security-controls,written-procedure	
 164.310(d)(2)(i)	mandatory	binding	security-controls,written-procedure	
 164.310(d)(2)(ii)	mandatory	binding	security-controls,written-procedure	
-164.310(d)(2)(iii)	mandatory	binding	security-controls,written-procedure	
+164.310(d)(2)(iii)	mandatory	binding	hardware-media-movement-records	
 164.310(d)(2)(iv)	mandatory	binding	security-controls	
 164.312(a)(1)	mandatory	binding	ephi-access-control,security-controls,written-procedure	
 164.312(a)(2)(i)	mandatory	binding	ephi-access-control	
@@ -55,10 +58,10 @@ clause_id	force	outcome	expected_outputs	reason_codes
 164.312(e)(1)	mandatory	binding	health-data-flows,security-controls	
 164.312(e)(2)(i)	mandatory	binding	health-data-flows,security-controls	
 164.312(e)(2)(ii)	mandatory	binding	health-data-flows,security-controls	
-164.314(a)(1)	mandatory	binding	written-procedure	
-164.314(a)(2)(i)	mandatory	binding	written-procedure	
-164.314(a)(2)(ii)	mandatory	binding	written-procedure	
-164.314(a)(2)(iii)	mandatory	not_binding	written-procedure	
+164.314(a)(1)	mandatory	binding	business-associate-contract	
+164.314(a)(2)(i)	mandatory	not_binding	business-associate-contract	
+164.314(a)(2)(ii)	mandatory	binding	business-associate-contract	
+164.314(a)(2)(iii)	mandatory	not_binding	business-associate-contract	
 164.316(a)	mandatory	binding	written-procedure	
 164.316(b)(1)	mandatory	binding	written-procedure	
 164.316(b)(2)(i)	mandatory	binding	written-procedure	

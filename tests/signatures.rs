@@ -6,17 +6,17 @@
 
 mod support;
 
-use std::collections::BTreeMap;
+use std::{collections::BTreeMap, fs};
 
 use ix_trace_rs::trace;
-use support::{Query, clause_set, comparison, evaluate, package};
+use support::{Query, clause_set, comparison, evaluate, package, root};
 
 const SET: &str = "us-fda/21-cfr-11";
 const COMPARISON: &str = "us-fda-21-cfr-11-2026-12-21.tsv";
 
 /// The conditions that depend on signatures, in the order of `Case::outcomes`.
 const CONDITIONS: [&str; 5] = [
-    "any signature",
+    "handwritten signature",
     "electronic signature",
     "electronic signature with an element other than biometrics",
     "electronic signature with biometrics",
@@ -57,7 +57,7 @@ const KINDS: [Case; 9] = [
     Case {
         name: "electronic only",
         answers: &[ELECTRONIC, NO_HANDWRITTEN],
-        outcomes: [YES, YES, OPEN, OPEN, OPEN],
+        outcomes: [NO, YES, OPEN, OPEN, OPEN],
     },
     Case {
         name: "both",
@@ -77,7 +77,7 @@ const KINDS: [Case; 9] = [
     Case {
         name: "electronic, handwritten not stated",
         answers: &[ELECTRONIC],
-        outcomes: [YES, YES, OPEN, OPEN, OPEN],
+        outcomes: [OPEN, YES, OPEN, OPEN, OPEN],
     },
     Case {
         name: "handwritten, electronic not stated",
@@ -87,7 +87,7 @@ const KINDS: [Case; 9] = [
     Case {
         name: "no handwritten, electronic not stated",
         answers: &[NO_HANDWRITTEN],
-        outcomes: [OPEN, OPEN, OPEN, OPEN, OPEN],
+        outcomes: [NO, OPEN, OPEN, OPEN, OPEN],
     },
     Case {
         name: "nothing stated",
@@ -101,62 +101,62 @@ const METHODS: [Case; 12] = [
     Case {
         name: "code and password",
         answers: &[ELECTRONIC, NON_BIOMETRIC, CODE_AND_PASSWORD],
-        outcomes: [YES, YES, YES, NO, YES],
+        outcomes: [OPEN, YES, YES, NO, YES],
     },
     Case {
         name: "code and password, basis not stated",
         answers: &[ELECTRONIC, CODE_AND_PASSWORD],
-        outcomes: [YES, YES, YES, OPEN, YES],
+        outcomes: [OPEN, YES, YES, OPEN, YES],
     },
     Case {
         name: "code and password combined with biometrics",
         answers: &[ELECTRONIC, BIOMETRIC, CODE_AND_PASSWORD],
-        outcomes: [YES, YES, YES, YES, YES],
+        outcomes: [OPEN, YES, YES, YES, YES],
     },
     Case {
         name: "biometrics, method not stated",
         answers: &[ELECTRONIC, BIOMETRIC],
-        outcomes: [YES, YES, OPEN, YES, OPEN],
+        outcomes: [OPEN, YES, OPEN, YES, OPEN],
     },
     Case {
         name: "no biometrics, method not stated",
         answers: &[ELECTRONIC, NON_BIOMETRIC],
-        outcomes: [YES, YES, YES, NO, OPEN],
+        outcomes: [OPEN, YES, YES, NO, OPEN],
     },
     Case {
         name: "biometrics, other method, other elements not stated",
         answers: &[ELECTRONIC, BIOMETRIC, OTHER_METHOD],
-        outcomes: [YES, YES, OPEN, YES, NO],
+        outcomes: [OPEN, YES, OPEN, YES, NO],
     },
     Case {
         name: "fingerprint combined with a badge",
         answers: &[ELECTRONIC, BIOMETRIC, OTHER_METHOD, OTHER_ELEMENTS],
-        outcomes: [YES, YES, YES, YES, NO],
+        outcomes: [OPEN, YES, YES, YES, NO],
     },
     Case {
         name: "biometrics combined, method not stated",
         answers: &[ELECTRONIC, BIOMETRIC, OTHER_ELEMENTS],
-        outcomes: [YES, YES, YES, YES, OPEN],
+        outcomes: [OPEN, YES, YES, YES, OPEN],
     },
     Case {
         name: "biometrics alone",
         answers: &[ELECTRONIC, BIOMETRIC, OTHER_METHOD, NO_OTHER_ELEMENTS],
-        outcomes: [YES, YES, NO, YES, NO],
+        outcomes: [OPEN, YES, NO, YES, NO],
     },
     Case {
         name: "biometrics alone, method not stated",
         answers: &[ELECTRONIC, BIOMETRIC, NO_OTHER_ELEMENTS],
-        outcomes: [YES, YES, OPEN, YES, OPEN],
+        outcomes: [OPEN, YES, OPEN, YES, OPEN],
     },
     Case {
         name: "no biometrics, other method",
         answers: &[ELECTRONIC, NON_BIOMETRIC, OTHER_METHOD],
-        outcomes: [YES, YES, YES, NO, NO],
+        outcomes: [OPEN, YES, YES, NO, NO],
     },
     Case {
         name: "other method, basis not stated",
         answers: &[ELECTRONIC, OTHER_METHOD],
-        outcomes: [YES, YES, OPEN, OPEN, NO],
+        outcomes: [OPEN, YES, OPEN, OPEN, NO],
     },
 ];
 
@@ -220,6 +220,33 @@ fn each_kind_of_signature_binds_the_clauses_that_name_it() {
 fn each_element_of_a_signature_binds_the_clauses_that_name_it() {
     let errors = wrong_outcomes(&METHODS);
     assert!(errors.is_empty(), "{}", errors.join("\n"));
+}
+
+#[test]
+#[trace("FR-003-AC-2")]
+fn the_part_11_set_has_the_clauses_of_the_normative_table() {
+    let spec = fs::read_to_string(root().join("spec/spec.md")).expect("spec.md");
+    let (_, table) = spec
+        .split_once("\n### Part 11 Clause Table\n")
+        .expect("Part 11 clause table");
+    let table = table.split("\n### ").next().unwrap_or(table);
+    let mut listed: Vec<&str> = table
+        .lines()
+        .filter_map(|line| line.strip_prefix("| `11.")?.split_once('`'))
+        .map(|(id, _)| id)
+        .collect();
+    let (_, set) = clause_set(SET);
+    let mut declared: Vec<&str> = set["clauses"]
+        .as_array()
+        .expect("clauses")
+        .iter()
+        .map(|clause| clause["id"].as_str().expect("id"))
+        .map(|id| id.strip_prefix("11.").unwrap_or_else(|| panic!("{id}")))
+        .collect();
+    listed.sort_unstable();
+    declared.sort_unstable();
+    assert_eq!(listed.len(), 28);
+    assert_eq!(declared, listed);
 }
 
 #[test]

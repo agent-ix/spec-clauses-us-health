@@ -181,6 +181,13 @@
       "producers": [
         "customer-artifact"
       ]
+    },
+    "handwritten-signature-records": {
+      "kind": "record",
+      "description": "Customer-provided evidence of how each handwritten signature executed to an electronic record shows its details and is linked to its record.",
+      "producers": [
+        "customer-artifact"
+      ]
     }
   },
   "clauses": [
@@ -667,19 +674,29 @@
         "signature-meaning"
       ],
       "applicability": {
-        "op": "any",
-        "terms": [
-          {
-            "op": "eq",
-            "dimension": "electronic_signatures",
-            "value": "used"
-          },
-          {
-            "op": "eq",
-            "dimension": "handwritten_signatures_on_electronic_records",
-            "value": "used"
-          }
-        ]
+        "op": "eq",
+        "dimension": "electronic_signatures",
+        "value": "used"
+      }
+    },
+    {
+      "id": "11.50(a)-handwritten",
+      "force": "mandatory",
+      "title": "Handwritten signature details",
+      "text": "For a handwritten signature on an electronic record, show the signer’s printed name, the signing date and time, and the meaning of the signature with the signed record.",
+      "subjects": [
+        "signatures"
+      ],
+      "obligatedActors": [],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "handwritten-signature-records"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "handwritten_signatures_on_electronic_records",
+        "value": "used"
       }
     },
     {
@@ -699,26 +716,37 @@
         "audit-trail"
       ],
       "applicability": {
-        "op": "any",
-        "terms": [
-          {
-            "op": "eq",
-            "dimension": "electronic_signatures",
-            "value": "used"
-          },
-          {
-            "op": "eq",
-            "dimension": "handwritten_signatures_on_electronic_records",
-            "value": "used"
-          }
-        ]
+        "op": "eq",
+        "dimension": "electronic_signatures",
+        "value": "used"
+      }
+    },
+    {
+      "id": "11.50(b)-handwritten",
+      "force": "mandatory",
+      "title": "Human-readable handwritten signature details",
+      "text": "Apply record controls to the details of a handwritten signature and include them in human-readable presentations such as displays or printouts.",
+      "subjects": [
+        "records",
+        "signatures"
+      ],
+      "obligatedActors": [],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "handwritten-signature-records"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "handwritten_signatures_on_electronic_records",
+        "value": "used"
       }
     },
     {
       "id": "11.70",
       "force": "mandatory",
       "title": "Signature-record connection",
-      "text": "Connect each electronic or handwritten signature to its electronic record so it cannot ordinarily be detached, copied, or transferred to falsify that record.",
+      "text": "Connect each electronic signature to its electronic record so it cannot ordinarily be detached, copied, or transferred to falsify that record.",
       "subjects": [
         "records",
         "signatures"
@@ -730,19 +758,30 @@
         "signed-record"
       ],
       "applicability": {
-        "op": "any",
-        "terms": [
-          {
-            "op": "eq",
-            "dimension": "electronic_signatures",
-            "value": "used"
-          },
-          {
-            "op": "eq",
-            "dimension": "handwritten_signatures_on_electronic_records",
-            "value": "used"
-          }
-        ]
+        "op": "eq",
+        "dimension": "electronic_signatures",
+        "value": "used"
+      }
+    },
+    {
+      "id": "11.70-handwritten",
+      "force": "mandatory",
+      "title": "Handwritten signature-record connection",
+      "text": "Connect each handwritten signature executed to an electronic record to that record so it cannot ordinarily be detached, copied, or transferred to falsify the record.",
+      "subjects": [
+        "records",
+        "signatures"
+      ],
+      "obligatedActors": [],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "handwritten-signature-records"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "handwritten_signatures_on_electronic_records",
+        "value": "used"
       }
     },
     {

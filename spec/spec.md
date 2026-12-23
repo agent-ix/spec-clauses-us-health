@@ -94,7 +94,8 @@ value are supplied by the user; the pack does not infer them. Section 11.10
 controls bind for closed systems. For open systems, each control remains
 unresolved until the user classifies that control as appropriate or not
 appropriate under § 11.30. Sections 11.50 and 11.70 bind when electronic
-signatures or handwritten signatures executed to electronic records are used;
+signatures or handwritten signatures executed to electronic records are used,
+each kind through its own clauses, because each has its own evidence;
 §§ 11.100–11.300 concern electronic signatures only. Section 11.300 binds only
 for signatures that the user classifies as using an identification-code/password
 method. Section 11.200(a) also binds when biometrics are combined with any
@@ -123,9 +124,12 @@ catalog below. `all[...]` denotes the engine's `all` expression and each
 | `11.10(j)` | `any[eq system_type closed, all[eq system_type open, eq open_system_11_10_j_applicability appropriate]]` | `written-procedure` |
 | `11.10(k)` | `any[eq system_type closed, all[eq system_type open, eq open_system_11_10_k_applicability appropriate]]` | `access-control`, `audit-trail` |
 | `11.30` | `eq system_type open` | `signed-record`, `access-control` |
-| `11.50(a)` | `any[eq electronic_signatures used, eq handwritten_signatures_on_electronic_records used]` | `signed-record`, `signer-registry`, `signature-meaning` |
-| `11.50(b)` | `any[eq electronic_signatures used, eq handwritten_signatures_on_electronic_records used]` | `signed-record`, `audit-trail` |
-| `11.70` | `any[eq electronic_signatures used, eq handwritten_signatures_on_electronic_records used]` | `signed-record` |
+| `11.50(a)` | `eq electronic_signatures used` | `signed-record`, `signer-registry`, `signature-meaning` |
+| `11.50(a)-handwritten` | `eq handwritten_signatures_on_electronic_records used` | `handwritten-signature-records` |
+| `11.50(b)` | `eq electronic_signatures used` | `signed-record`, `audit-trail` |
+| `11.50(b)-handwritten` | `eq handwritten_signatures_on_electronic_records used` | `handwritten-signature-records` |
+| `11.70` | `eq electronic_signatures used` | `signed-record` |
+| `11.70-handwritten` | `eq handwritten_signatures_on_electronic_records used` | `handwritten-signature-records` |
 | `11.100(a)` | `eq electronic_signatures used` | `signer-registry` |
 | `11.100(b)` | `eq electronic_signatures used` | `signer-registry`, `approval-trail` |
 | `11.100(c)` | `eq electronic_signatures used` | `fda-certification-record` |
@@ -139,7 +143,8 @@ catalog below. `all[...]` denotes the engine's `all` expression and each
 
 Sections 11.1–11.3 establish scope, implementation, and definitions and are not
 clauses in this set. Paragraph IDs retain the CFR designator, including
-subparagraph letters. The list above contains 25 clause IDs.
+subparagraph letters. The `-handwritten` suffix marks the duty of the same
+paragraph for handwritten signatures. The list above contains 28 clause IDs.
 
 ### Section 524B Clause Table
 
@@ -207,13 +212,16 @@ tailoring columns. The module SHALL NOT choose or generate a disposition.
 `hipaa_role` has unordered values `covered_entity` and
 `business_associate`. Clauses not marked role-specific apply to both roles.
 The role-specific clauses under § 164.314(a)(2) apply as shown; the dimension
-does not make any legal determination. § 164.314(b) is excluded because it
+does not make any legal determination. `clearinghouse_in_larger_organization`
+(`yes`, `no`) and `business_associate_arrangement` (`contract`,
+`other_arrangement`) are supplied by the user. § 164.314(b) is excluded because it
 addresses group health plans and their plan sponsors, a role outside this
 covered-entity/business-associate set. It must not be silently treated as
 covered by either value.
 
 | Clause ID | Type | Style | Applicability | Expected outputs |
 |---|---|---|---|---|
+| `164.306(e)` | Standard | required | both roles | `security-measure-review-records` |
 | `164.308(a)(1)(i)` | Standard | required | both roles | `security-controls`, `security-risk-records`, `written-procedure` |
 | `164.308(a)(1)(ii)(A)` | Implementation specification | required | both roles | `security-risk-records` |
 | `164.308(a)(1)(ii)(B)` | Implementation specification | required | both roles | `security-controls`, `security-risk-records` |
@@ -225,7 +233,7 @@ covered by either value.
 | `164.308(a)(3)(ii)(B)` | Implementation specification | addressable | both roles | `security-controls`, `written-procedure` |
 | `164.308(a)(3)(ii)(C)` | Implementation specification | addressable | both roles | `ephi-access-control`, `security-controls`, `written-procedure` |
 | `164.308(a)(4)(i)` | Standard | required | both roles | `ephi-access-control`, `security-controls`, `written-procedure` |
-| `164.308(a)(4)(ii)(A)` | Implementation specification | required | both roles | `ephi-access-control`, `written-procedure` |
+| `164.308(a)(4)(ii)(A)` | Implementation specification | required | `clearinghouse_in_larger_organization=yes` | `ephi-access-control`, `written-procedure` |
 | `164.308(a)(4)(ii)(B)` | Implementation specification | addressable | both roles | `ephi-access-control`, `written-procedure` |
 | `164.308(a)(4)(ii)(C)` | Implementation specification | addressable | both roles | `ephi-access-control`, `written-procedure` |
 | `164.308(a)(5)(i)` | Standard | required | both roles | `security-controls`, `written-procedure` |
@@ -241,9 +249,9 @@ covered by either value.
 | `164.308(a)(7)(ii)(C)` | Implementation specification | required | both roles | `security-controls`, `written-procedure` |
 | `164.308(a)(7)(ii)(D)` | Implementation specification | addressable | both roles | `security-controls`, `written-procedure` |
 | `164.308(a)(7)(ii)(E)` | Implementation specification | addressable | both roles | `security-risk-records` |
-| `164.308(a)(8)` | Standard | required | both roles | `security-controls`, `security-risk-records` |
-| `164.308(b)` | Standard | required | both roles | `written-procedure` |
-| `164.308(b)(3)` | Implementation specification | required | both roles | `written-procedure` |
+| `164.308(a)(8)` | Standard | required | both roles | `security-evaluation-report` |
+| `164.308(b)` | Standard | required | both roles | `business-associate-contract` |
+| `164.308(b)(3)` | Implementation specification | required | both roles | `business-associate-contract` |
 | `164.310(a)(1)` | Standard | required | both roles | `security-controls`, `written-procedure` |
 | `164.310(a)(2)(i)` | Implementation specification | addressable | both roles | `security-controls`, `written-procedure` |
 | `164.310(a)(2)(ii)` | Implementation specification | addressable | both roles | `security-controls`, `written-procedure` |
@@ -254,7 +262,7 @@ covered by either value.
 | `164.310(d)(1)` | Standard | required | both roles | `security-controls`, `written-procedure` |
 | `164.310(d)(2)(i)` | Implementation specification | required | both roles | `security-controls`, `written-procedure` |
 | `164.310(d)(2)(ii)` | Implementation specification | required | both roles | `security-controls`, `written-procedure` |
-| `164.310(d)(2)(iii)` | Implementation specification | addressable | both roles | `security-controls`, `written-procedure` |
+| `164.310(d)(2)(iii)` | Implementation specification | addressable | both roles | `hardware-media-movement-records` |
 | `164.310(d)(2)(iv)` | Implementation specification | addressable | both roles | `security-controls` |
 | `164.312(a)(1)` | Standard | required | both roles | `ephi-access-control`, `security-controls`, `written-procedure` |
 | `164.312(a)(2)(i)` | Implementation specification | required | both roles | `ephi-access-control` |
@@ -268,10 +276,10 @@ covered by either value.
 | `164.312(e)(1)` | Standard | required | both roles | `health-data-flows`, `security-controls` |
 | `164.312(e)(2)(i)` | Implementation specification | addressable | both roles | `health-data-flows`, `security-controls` |
 | `164.312(e)(2)(ii)` | Implementation specification | addressable | both roles | `health-data-flows`, `security-controls` |
-| `164.314(a)(1)` | Standard | required | both roles | `written-procedure` |
-| `164.314(a)(2)(i)` | Implementation specification | required | both roles | `written-procedure` |
-| `164.314(a)(2)(ii)` | Implementation specification | required | `hipaa_role=covered_entity` | `written-procedure` |
-| `164.314(a)(2)(iii)` | Implementation specification | required | `hipaa_role=business_associate` | `written-procedure` |
+| `164.314(a)(1)` | Standard | required | both roles | `business-associate-contract` |
+| `164.314(a)(2)(i)` | Implementation specification | required | `hipaa_role=business_associate`, or `business_associate_arrangement=contract` | `business-associate-contract` |
+| `164.314(a)(2)(ii)` | Implementation specification | required | `hipaa_role=covered_entity`, `business_associate_arrangement=other_arrangement` | `business-associate-contract` |
+| `164.314(a)(2)(iii)` | Implementation specification | required | `hipaa_role=business_associate` | `business-associate-contract` |
 | `164.316(a)` | Standard | required | both roles | `written-procedure` |
 | `164.316(b)(1)` | Standard | required | both roles | `written-procedure` |
 | `164.316(b)(2)(i)` | Implementation specification | required | both roles | `written-procedure` |
@@ -443,6 +451,11 @@ does not claim cross-repository enforcement.
 | `signature-meaning` | `record` | The `Signed-off-meaning:` trailer verified by the `approval-verify` capability. No accepted evidence: only a check of the signatures or approvals proves this, and this set names no evidence record kind for it yet. |
 | `fda-certification-record` | `record` | Evidence that the electronic-signature certification was submitted to FDA. |
 | `approval-trail` | `record` | Signed approval history for a record produced by the `approval-trail` capability. No accepted evidence: only a check of the signatures or approvals proves this, and this set names no evidence record kind for it yet. |
+| `handwritten-signature-records` | `record` | Customer-provided evidence of how each handwritten signature executed to an electronic record shows its details and is linked to its record. |
+| `security-measure-review-records` | `record` | Customer-provided records of each review of the security measures: what was reviewed, what was modified, and the documentation updated. |
+| `security-evaluation-report` | `document` | Customer-provided report of the periodic technical and nontechnical evaluation: how far the security policies and procedures meet the Security Rule. |
+| `hardware-media-movement-records` | `record` | Customer-provided records of the movements of hardware and electronic media, and of the person responsible for each. |
+| `business-associate-contract` | `document` | Customer-provided business associate contract or other arrangement. |
 | `access-control` | `record` | Repository permission and branch-rule settings, in a file that a person at the customer exported or wrote down. |
 | `system-validation` | `record` | Validation evidence for the toolchain's intended use. |
 | `written-procedure` | `procedure` | Customer-owned written procedure. |
@@ -501,6 +514,11 @@ analysis-report, scenario, experiment or operational record. An output without
 | `vulnerability-assessment` | `scan` | `quoin evidence record --adapter osv-scanner` scan record. |
 | `cybersecurity-test-results` | `run`, `scan` | `junit` run records and `sarif`, `osv-scanner` or `cargo-deny` scan records. |
 | `fda-certification-record` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
+| `handwritten-signature-records` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
+| `security-measure-review-records` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
+| `security-evaluation-report` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
+| `hardware-media-movement-records` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
+| `business-associate-contract` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
 | `access-control` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
 | `system-validation` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
 | `written-procedure` | `customer-artifact` | Procedure or record that the customer owns and supplies; no command makes it. |
@@ -574,6 +592,8 @@ and decides no applicability. A separate FDA design-controls trace-matrix
 profile, [FR-023](./functional/FR-023-fda-design-controls-trace-profile.md),
 provides module-owned labels and selectors for Quoin FR-253's generic trace
 view. It uses existing records and evidence and makes no compliance claim.
+[FR-025](./functional/FR-025-readme-example.md) keeps the README example
+runnable.
 
 ### Upstream Contracts
 
@@ -612,6 +632,10 @@ through the Quire CLI pinned in `tools/package.json`:
 - `signatures`: a table of signature answers and the outcome that each
   condition in the recorded Part 11 comparison must have (FR-003-AC-6, FR-004-AC-4,
   FR-004-AC-7 to AC-9).
+- `evidence_for_each_duty`: the clearinghouse and arrangement clauses bind only
+  the users the regulation names, and each duty expects a document a user can
+  give (FR-004-AC-10, FR-012-AC-13, FR-012-AC-14).
+- `readme_example`: the example in `README.md` runs as written (FR-025).
 - `source_comparison`: every clause of the HIPAA set has the subject, the duty
   words, the style, the bound party, and the outputs that the recorded
   comparison asks for; exchanged summaries are refused (FR-012-AC-8 to AC-12).

@@ -29,8 +29,11 @@ clause_id	force	outcome	expected_outputs	reason_codes
 11.10(k)	mandatory	not_binding	access-control,audit-trail	
 11.30	mandatory	binding	signed-record,access-control	
 11.50(a)	mandatory	binding	signed-record,signer-registry,signature-meaning	
+11.50(a)-handwritten	mandatory	binding	handwritten-signature-records	
 11.50(b)	mandatory	binding	signed-record,audit-trail	
+11.50(b)-handwritten	mandatory	binding	handwritten-signature-records	
 11.70	mandatory	binding	signed-record	
+11.70-handwritten	mandatory	binding	handwritten-signature-records	
 11.100(a)	mandatory	binding	signer-registry	
 11.100(b)	mandatory	binding	signer-registry,approval-trail	
 11.100(c)	mandatory	binding	fda-certification-record	

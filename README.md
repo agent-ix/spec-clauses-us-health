@@ -170,8 +170,11 @@ cargo install --git https://github.com/agent-ix/engineering-assurance \
 ### Example
 
 This is a real run in an empty git repository with a throwaway home
-directory. It records evidence for one Part 11 clause and leaves the rest
-open.
+directory. It records evidence for one Part 11 clause, files a temporary
+exception for another and leaves the rest open. A direct fact cites a record in
+the evidence store by its `evidence://` reference; a file path is refused. Here
+the record is the access-control settings that a person at your organization
+wrote down, the only output 11.10(d) expects.
 
 ```sh
 M=$HOME/.ix/filament/modules/spec_clauses_us_health   # installed module path
@@ -182,9 +185,24 @@ quire clauses evaluate --module $M --authority us-fda --set 21-cfr-11 \
   --context handwritten_signatures_on_electronic_records=not_used \
   > binding.json
 
+cat > access-settings.json <<'JSON'
+{"artifactId": "access-settings",
+ "title": "Repository permission and branch-rule settings",
+ "location": "quality share, access-settings.md",
+ "suppliedBy": "qa@example.com", "suppliedAt": "2026-11-14T00:00:00Z"}
+JSON
+
+quoin evidence record-customer-artifact --artifact access-settings.json
+
 cat > facts.json <<'JSON'
-[{"kind": "direct", "clauseId": "11.10(a)",
-  "evidenceRefs": ["evidence/matrix.json"],
+[{"kind": "direct", "clauseId": "11.10(d)",
+  "evidenceRefs": ["evidence://customer-artifacts/access-settings"],
+  "attestation": {"attestedBy": "qa@example.com", "authority": "quality-lead",
+                  "attestedAt": "2026-11-14T00:00:00Z",
+                  "expiresAt": "2027-11-14T00:00:00Z"}},
+ {"kind": "disposition", "clauseId": "11.10(c)", "decision": "temporary_exception",
+  "owner": "qa@example.com", "rationale": "Audit trail export is delivered next quarter.",
+  "approvalRef": "evidence/approval.json", "decisionExpiresAt": "2027-02-01T00:00:00Z",
   "attestation": {"attestedBy": "qa@example.com", "authority": "quality-lead",
                   "attestedAt": "2026-11-14T00:00:00Z",
                   "expiresAt": "2027-11-14T00:00:00Z"}}]
@@ -206,24 +224,14 @@ is verbatim, including the Markdown escaping):
 
 | Req# | Applicability | Compliance | Evidence | Tailoring Description | Tailoring Rationale |
 | --- | --- | --- | --- | --- | --- |
-| 11.10\(a\) | Applicable | Compliant | evidence/matrix.json | - | - |
-| 11.10\(b\) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - |
+| 11.10\(a\) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - |
+| 11.10\(c\) | Applicable | Tailored | - | temporary\_exception \(approval evidence/approval.json\) | Audit trail export is delivered next quarter. |
+| 11.10\(d\) | Applicable | Compliant | evidence://customer-artifacts/access-settings | - | - |
 | 11.30 | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
 ```
 
-A disposition goes in the same facts file. This one, for a temporary
-exception, was accepted by `record-discharge`:
-
-```json
-{"kind": "disposition", "clauseId": "11.10(c)", "decision": "temporary_exception",
- "owner": "qa@example.com", "rationale": "Audit trail export is delivered next quarter.",
- "approvalRef": "evidence/approval.json", "decisionExpiresAt": "2027-02-01T00:00:00Z",
- "attestation": {"attestedBy": "qa@example.com", "authority": "quality-lead",
-                 "attestedAt": "2026-11-14T00:00:00Z", "expiresAt": "2027-11-14T00:00:00Z"}}
-```
-
-It renders as `Tailored`, with the decision and approval reference in the
-Tailoring Description column and the rationale in the Tailoring Rationale
+The disposition renders as `Tailored`, with the decision and approval reference
+in the Tailoring Description column and the rationale in the Tailoring Rationale
 column.
 
 The same run lists the 524B clauses as `Unresolved` because the context did
@@ -245,7 +253,7 @@ the security records `control` (shown as `security.control`), `audit_event`,
 Requirements, architecture, threat, risk and hazard records have shipped types
 too. Documents, procedures and records with no shipped type (the 820.35
 complaint, service and device-identification records, the vulnerability
-management plan under VI.B, and the 164.314 and 164.316 procedures) are checked
+management plan under VI.B, the 164.314 contracts and the 164.316 procedures) are checked
 by nothing. "Nothing" under "Tool produces" means no command writes a report for
 that clause, not that nothing checks your records.
 
@@ -256,7 +264,9 @@ Context: `system_type`, `electronic_signatures`,
 `non_biometric_signature_elements`, `signature_method`, and for open systems one appropriateness choice per
 paragraph of 11.10.
 
-11.50 and 11.70 bind for both kinds of signature. Answer
+11.50 and 11.70 cover both kinds of signature, each through its own clauses:
+`11.50(a)`, `11.50(b)` and `11.70` for electronic signatures, and the same IDs
+with the suffix `-handwritten` for handwritten ones. Answer
 `handwritten_signatures_on_electronic_records=used` when someone signs an
 electronic record by hand, for example with a stylus on a signature pad.
 11.100 to 11.300 bind only for electronic signatures. The answers describe one
@@ -271,7 +281,8 @@ used alone.
 | --- | --- | --- | --- |
 | 11.10 controls | Test and verification records (`quire matrix`, `quoin matrix`, `quoin evidence record`); audit trail (engineering-assurance `approval-trail` capability) | System validation evidence, access-control settings, written procedures, training records | 11.10(i) and 11.10(j) are your procedures and training |
 | 11.30 | Signed-record verification (`signature-verify` capability) | Access-control settings | Open systems only |
-| 11.50, 11.70 | For electronic signatures: signed-record verification, signer registry and audit trail (`approval-trail`, `signature-verify`), signature meaning (`approval-verify`) | For electronic signatures nothing beyond signing your records; for handwritten signatures, how each shows its details and is linked to its record | Needs signed commits and an allowed-signers file. No output covers handwritten signatures yet: record a disposition |
+| 11.50, 11.70 (electronic) | Signed-record verification, signer registry and audit trail (`approval-trail`, `signature-verify`), signature meaning (`approval-verify`) | Nothing beyond signing your records | Needs signed commits and an allowed-signers file |
+| 11.50, 11.70 (`-handwritten`) | Nothing | How each handwritten signature shows its details and is linked to its record | No command checks it |
 | 11.100 | Signer registry and approval trail (`approval-trail`) | Evidence that the certification was submitted to FDA | The FDA certification is yours |
 | 11.200, 11.300 | Signer registry (`approval-trail`) | Access-control settings, written procedures, validation evidence | 11.300(b) and (c) are your procedures |
 
@@ -320,18 +331,30 @@ the tool never assigns it.
 
 ### HIPAA Security Rule
 
-Context: `hipaa_role` (`covered_entity` or `business_associate`). It affects only
-164.314(a)(2)(ii) and (iii); the rest of the set does not depend on it. Required
-and addressable implementation specifications are handled separately; an
-addressable one can be met directly, by an alternative measure, or by a
+Context: `hipaa_role` (`covered_entity` or `business_associate`),
+`clearinghouse_in_larger_organization` (`yes` or `no`) and
+`business_associate_arrangement` (`contract` or `other_arrangement`).
+The first affects only 164.314(a)(2)(i), (ii) and (iii). The second affects only
+164.308(a)(4)(ii)(A), which binds a health care clearinghouse that is part of a
+larger organization. The third affects only a covered entity, at
+164.314(a)(2)(i) and (ii): answer `other_arrangement` when it relies on an
+arrangement that meets 164.504(e)(3) in place of a contract, and evaluate once
+for each kind you have. Such an arrangement is a memorandum of understanding or
+other law between governmental entities, or, for an associate that acts under a
+legal mandate, a good-faith attempt to obtain the assurances and, if it fails,
+a record of the attempt and the reasons.
+Required and addressable implementation specifications are handled separately;
+an addressable one can be met directly, by an alternative measure, or by a
 recorded decision that it is not reasonable and appropriate.
 
 | Clauses | Tool produces | You supply | Limits |
 | --- | --- | --- | --- |
-| 164.308 administrative | Nothing | Security controls, risk records, written procedures, audit-logging and access-control records, security incident records | Mostly procedures. 164.308(a)(4)(ii)(A) concerns only a clearinghouse in a larger organization, but the set binds it for everyone |
-| 164.310 physical | Nothing | Security controls, written procedures | Mostly procedures |
+| 164.306(e) maintenance | Nothing | Records of each review of the security measures, what was changed and the documentation updated | - |
+| 164.308 administrative | Nothing | Security controls, risk records, written procedures, audit-logging and access-control records, security incident records, the evaluation report, business associate contracts | Mostly procedures |
+| 164.310 physical | Nothing | Security controls, written procedures, records of hardware and media movements | Mostly procedures |
 | 164.312 technical | Health-data flow projection (`quire relations --health-data-flows`) | Access-control records, security controls, audit-logging records, procedures | Needs a declared architecture model |
-| 164.314, 164.316 | Nothing | Written procedures and documentation | Procedures only |
+| 164.314 | Nothing | Business associate contracts or other arrangements | Documents only |
+| 164.316 | Nothing | Written procedures and documentation | Procedures only |
 
 ## The documentation level is checked against your decision
 
@@ -363,9 +386,14 @@ sections to too few users.
   11.50 and 11.70 do not bind when `electronic_signatures=not_used`. They also
   bind for handwritten signatures executed to electronic records. If you
   answered `not_used`, check whether anyone signs electronic records by hand.
-  Your old answers alone now leave 11.50(a), 11.50(b) and 11.70 unresolved.
-  Add `handwritten_signatures_on_electronic_records` with `used` or `not_used`
-  to resolve them.
+  Your old answers alone leave the `-handwritten` clauses unresolved. Add
+  `handwritten_signatures_on_electronic_records` with `used` or `not_used` to
+  resolve them.
+- **Clauses of their own for handwritten signatures.** 11.50(a), 11.50(b) and
+  11.70 now cover electronic signatures. `11.50(a)-handwritten`,
+  `11.50(b)-handwritten` and `11.70-handwritten` cover handwritten ones and
+  accept a document that you supply. If you filed a disposition under 11.50 or
+  11.70 for handwritten signatures, move it.
 - **Identification codes with passwords.** 11.300 now follows
   `signature_method` alone. The older version said that it does not bind when
   `signature_basis=biometric`. If you answered `biometric`, state
@@ -385,8 +413,31 @@ sections to too few users.
 ### `us-hhs/45-cfr-164-subpart-c@2026-12-21`
 
 Replaces 2026-11-12. The regulation did not change, and no clause changes its
-force, its style or whom it binds. Every clause was compared with the
-regulation.
+force or its style. Every clause was compared with the regulation.
+
+- **A new clause.** 164.306(e) asks you to review and modify your security
+  measures as needed and to update their documentation. The set had no clause
+  for it. It expects `security-measure-review-records`, a document that you
+  supply.
+- **Three clauses bind fewer users.** 164.308(a)(4)(ii)(A) binds only a health
+  care clearinghouse that is part of a larger organization; state
+  `clearinghouse_in_larger_organization`. 164.314(a)(2)(ii) binds only a
+  covered entity that relies on another arrangement; state
+  `business_associate_arrangement`. 164.314(a)(2)(i), the contract terms, binds
+  a business associate, and a covered entity only with
+  `business_associate_arrangement=contract`. Without an answer the clause is
+  unresolved.
+- **Movement records.** 164.310(d)(2)(iii) now expects
+  `hardware-media-movement-records`, records that you supply, in place of
+  `security-controls` and `written-procedure`. File the record of movements
+  there; a procedure does not show it.
+- **Reports and contracts.** 164.308(a)(8) now expects
+  `security-evaluation-report` in place of `security-controls` and
+  `security-risk-records`. 164.308(b), 164.308(b)(3), 164.314(a)(1),
+  164.314(a)(2)(i), 164.314(a)(2)(ii) and 164.314(a)(2)(iii) now expect
+  `business-associate-contract` in place of `written-procedure`. Move the
+  evidence you filed. A contract is a document you supply, so record it as
+  evidence instead of a `delegated` disposition.
 
 - **Evidence under a wrong duty.** Three clauses carried the duty of another
   clause. Check the evidence and dispositions that you filed under them, and
@@ -420,7 +471,7 @@ regulation.
   | 164.308(a)(3)(ii)(A) | Left out supervision and the places where the information can be reached. |
   | 164.308(a)(3)(ii)(C) | Left out that a clearance decision also ends access. |
   | 164.308(a)(4)(i) | Left out consistency with subpart E. The expected outputs named no procedure. |
-  | 164.308(a)(4)(ii)(A) | Binds only a health care clearinghouse that is part of a larger organization; the set has no input for that and binds it for everyone. The older text and expected outputs named no procedure. |
+  | 164.308(a)(4)(ii)(A) | Bound everyone. The older text and expected outputs named no procedure. |
   | 164.308(a)(4)(ii)(B) | Asked only to establish the policies, not to implement them, and limited the ways of access to appropriate system resources. |
   | 164.308(a)(4)(ii)(C) | The text named no procedure and left out what the rights give access to. |
   | 164.308(a)(5)(i) | Left out that all members are covered. |
@@ -446,6 +497,7 @@ regulation.
   | 164.310(d)(1) | Left out hardware, and the difference between movement into, out of and within a facility. The expected outputs named no procedure. |
   | 164.310(d)(2)(i) | Left out hardware. The text named no policy or procedure. |
   | 164.310(d)(2)(ii) | The text named no procedure. |
+  | 164.310(d)(2)(iii) | The expected outputs asked for no record of movements. |
   | 164.310(d)(2)(iv) | Left out that the copy is exact and made when needed. |
   | 164.312(a)(1) | Left out the systems concerned, and that the access rights come from 164.308(a)(4). The expected outputs named no procedure. |
   | 164.312(a)(2)(ii) | Left out implementation as needed. |
@@ -456,13 +508,13 @@ regulation.
   | 164.312(d) | Left out the information concerned. The text and the expected outputs named no procedure. |
   | 164.312(e)(2)(i) | Left out detection and that the duty lasts until disposal. |
   | 164.314(a)(1) | Named safeguards; the regulation refers to the content rules of 164.314(a)(2). |
-  | 164.314(a)(2)(i) | Left out breaches of unsecured information. |
-  | 164.314(a)(2)(ii) | The regulation offers this as an alternative to a contract; the set binds it for every covered entity. The older text did not name the requirements that the arrangement meets. |
+  | 164.314(a)(2)(i) | Left out breaches of unsecured information. Bound a covered entity with another arrangement, which has no contract. |
+  | 164.314(a)(2)(ii) | Bound every covered entity, although the regulation offers it in place of a contract. The older text did not name the requirements that the arrangement meets. |
   | 164.316(a) | Left out the factors to take into account and the documentation of changes. |
   | 164.316(b)(1) | Left out that policies and procedures may be kept in electronic form, and records of activities. |
   | 164.316(b)(2)(iii) | Asked for an update at every periodic review; the regulation asks for updates as needed. |
 
-- **Titles.** All 63 clauses have a new title that names the subject. The older
+- **Titles.** All 63 older clauses have a new title that names the subject. The older
   title only repeated the clause number. For the clauses that this list does not
   name, the title is the only change.
 

@@ -16,8 +16,9 @@ specification in §§ 164.308, 164.310, 164.312, 164.314(a), and 164.316. It
 excludes § 164.314(b), which is specific to group health plans and is not
 represented by the set's covered-entity and business-associate roles. Clause
 titles and summaries use original concise wording from public eCFR citations.
-The definitions and general rules in §§ 164.302 to 164.306 and the compliance
-dates in § 164.318 are not clauses.
+The maintenance duty of § 164.306(e) is a clause. The other definitions and
+general rules in §§ 164.302 to 164.306 and the compliance dates in § 164.318
+are not clauses.
 
 `tests/comparison/us-hhs-45-cfr-164-subpart-c-2026-12-21.tsv` records the
 comparison of every clause with the eCFR text: its subject, its style, who is
@@ -73,6 +74,27 @@ result, and what was corrected or remains open.
 - The set SHALL declare unordered `hipaa_role` values `covered_entity` and
   `business_associate`; each § 164.314(a)(2) clause SHALL use the applicability
   shown in the normative table.
+- The set SHALL declare `clearinghouse_in_larger_organization` with values `yes`
+  and `no`. § 164.308(a)(4)(ii)(A) SHALL bind only when it is `yes`, for either
+  role, because the paragraph binds a health care clearinghouse that is part of
+  a larger organization.
+- The set SHALL declare `business_associate_arrangement` with values `contract`
+  and `other_arrangement`. § 164.314(a)(2)(ii) SHALL bind only a covered entity
+  whose answer is `other_arrangement`. § 164.314(a)(2)(i), the terms of the
+  contract, SHALL bind a business associate, and a covered entity only when its
+  answer is `contract`. Another arrangement is not held to those terms: between
+  governmental entities it has to accomplish their objectives
+  (§ 164.504(e)(3)(i)), and for an associate that acts under a legal mandate the
+  covered entity has to attempt the assurances in good faith and document a
+  failure (§ 164.504(e)(3)(ii)). § 164.314(a)(2)(ii) covers both.
+  One evaluation describes one arrangement.
+- § 164.310(d)(2)(iii) SHALL list `hardware-media-movement-records`, because the
+  paragraph asks for a record of movements.
+- § 164.306(e) SHALL list `security-measure-review-records`, § 164.308(a)(8)
+  SHALL list `security-evaluation-report`, and §§ 164.308(b), 164.308(b)(3) and
+  each clause of § 164.314(a) SHALL list `business-associate-contract`, because
+  the document that shows the duty is a review record, a report or a contract,
+  not a procedure.
 - The set SHALL NOT derive, select, or generate an addressable disposition.
   Applicability and output evaluation SHALL NOT count as approval or
   acceptance of risk.
@@ -85,7 +107,7 @@ result, and what was corrected or remains open.
 |---|---|---|
 | FR-012-AC-1 | The M4 set identity and source metadata match `us-hhs/45-cfr-164-subpart-c@2026-12-21` and the official eCFR snapshot; source rights metadata records public US federal regulation and original text. | Test |
 | FR-012-AC-2 | The set clause ID list exactly matches every row in the normative HIPAA Security Rule table, including standards `164.308(a)(1)(i)`, `164.308(a)(3)(i)`, `164.308(a)(4)(i)`, `164.308(a)(5)(i)`, `164.308(a)(6)(i)`, and `164.308(a)(7)(i)`; every clause has force `mandatory`, an expected output in its output catalog, and the specified style. | Test |
-| FR-012-AC-3 | The set declares exactly `covered_entity` and `business_associate` as `hipaa_role` values; § 164.314(a)(2)(ii) resolves only for covered entities, § 164.314(a)(2)(iii) only for business associates, and (a)(2)(i) plus both-role clauses apply to both roles. | Test |
+| FR-012-AC-3 | The set declares exactly `covered_entity` and `business_associate` as `hipaa_role` values; § 164.314(a)(2)(ii) resolves only for covered entities with another arrangement, § 164.314(a)(2)(iii) only for business associates, (a)(2)(i) applies to business associates and to covered entities with a contract, and the other clauses apply to both roles. | Test |
 | FR-012-AC-4 | The reference-corpus direct fact discharges an addressable clause as implemented as written; each alternate addressable fact in the corpus uses a human `accepted_risk` disposition, non-empty rationale, and named `approvalRef`. Quoin records this valid fact; this criterion does not require the generic parser to infer a pack-specific style from the clause key. | Test |
 | FR-012-AC-5 | For an addressable clause with an `accepted_risk` disposition, the generated RMM preserves the decision and exposes its rationale and approver in tailoring columns; missing disposition remains unresolved, and no evaluation path generates a disposition. | Test |
 | FR-012-AC-6 | No clause summary or packaged source reproduces or paraphrases text from a paywalled standard; the set declares `rights.text: original` and a public-law source basis. | Analysis |
@@ -95,6 +117,8 @@ result, and what was corrected or remains open.
 | FR-012-AC-10 | The style and the role applicability of every clause equal the style and the bound party recorded for its ID. | Test |
 | FR-012-AC-11 | Every clause that the recorded comparison marks as asking for procedures lists `written-procedure`; § 164.308(a)(6)(ii) lists `security-incident-records`; and `audit-logging` is listed for exactly §§ 164.308(a)(1)(ii)(D), 164.308(a)(5)(ii)(C), and 164.312(b). | Test |
 | FR-012-AC-12 | The section for this set version under "Check when you update" in `README.md` names the ID of every clause that the recorded comparison marks `corrected` or `open`. | Test |
+| FR-012-AC-13 | § 164.308(a)(4)(ii)(A) is binding with `clearinghouse_in_larger_organization=yes`, not_binding with `no`, and unresolved without it, for either role. § 164.314(a)(2)(i) is binding for a business associate and for a covered entity with `business_associate_arrangement=contract`, not_binding for a covered entity with `other_arrangement`, and unresolved for a covered entity that states no arrangement. § 164.314(a)(2)(ii) is binding for a covered entity with `business_associate_arrangement=other_arrangement`, not_binding with `contract` and for a business associate, and unresolved for a covered entity that states no arrangement. | Test |
+| FR-012-AC-14 | § 164.310(d)(2)(iii) lists `hardware-media-movement-records`, § 164.306(e) lists `security-measure-review-records`, § 164.308(a)(8) lists `security-evaluation-report`, and §§ 164.308(b), 164.308(b)(3), 164.314(a)(1) and 164.314(a)(2)(i) to (iii) list `business-associate-contract`, each as their only output. | Test |
 
 ## Dependencies
 
