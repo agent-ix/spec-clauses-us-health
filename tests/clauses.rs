@@ -16,8 +16,11 @@ mod support;
 use std::fs;
 use std::path::{Path, PathBuf};
 
+use ix_trace_rs::trace;
+use serde_json::Value;
 use support::{
-    Query, clause_set_files, copy_tree, evaluate, files, fixtures, package, publish_check, scratch,
+    Query, clause_set_files, copy_tree, evaluate, files, fixtures, package, publish_check, root,
+    scratch,
 };
 
 struct Case {
@@ -145,6 +148,122 @@ fn each_invalid_case_raises_its_diagnostic() {
             ));
         }
         let _ = fs::remove_dir_all(&module);
+    }
+    assert!(failures.is_empty(), "{}", failures.join("\n"));
+}
+
+/// Every clause set of the pack with its file name.
+fn clause_sets() -> Vec<(String, Value)> {
+    clause_set_files()
+        .into_iter()
+        .map(|(file, _)| {
+            let text = fs::read_to_string(package().join("clauses").join(&file))
+                .unwrap_or_else(|error| panic!("{file}: {error}"));
+            (file, serde_json::from_str(&text).expect("clause set JSON"))
+        })
+        .collect()
+}
+
+/// The marker that starts a catalog entry's reason for listing no producer.
+const REASON: &str = "No accepted evidence: ";
+
+/// `(set file, clause, output, catalog entry)` for every expected output.
+fn expected_outputs() -> Vec<(String, String, String, Value)> {
+    let mut out = Vec::new();
+    for (file, set) in clause_sets() {
+        for clause in set["clauses"].as_array().expect("clauses") {
+            for output in clause["expectedOutputs"].as_array().expect("outputs") {
+                let name = output.as_str().expect("output name");
+                out.push((
+                    file.clone(),
+                    clause["id"].as_str().expect("clause id").to_owned(),
+                    name.to_owned(),
+                    set["outputCatalog"][name].clone(),
+                ));
+            }
+        }
+    }
+    assert!(!out.is_empty(), "no expected outputs");
+    out
+}
+
+fn description(entry: &Value) -> &str {
+    entry["description"].as_str().expect("output description")
+}
+
+fn producers(entry: &Value) -> Vec<&str> {
+    entry["producers"].as_array().map_or_else(Vec::new, |list| {
+        list.iter()
+            .map(|kind| kind.as_str().expect("producer kind"))
+            .collect()
+    })
+}
+
+#[test]
+#[trace("FR-005-AC-7")]
+fn every_expected_output_names_a_producer_or_a_stated_reason() {
+    let failures: Vec<String> = expected_outputs()
+        .iter()
+        .filter(|(_, _, _, entry)| {
+            let reason = description(entry)
+                .split_once(REASON)
+                .is_some_and(|(_, reason)| !reason.trim().is_empty());
+            producers(entry).is_empty() != reason
+        })
+        .map(|(file, clause, output, _)| format!("{file} {clause}: {output}"))
+        .collect();
+    assert!(
+        failures.is_empty(),
+        "{} expected outputs need either producers or a stated reason:\n{}",
+        failures.len(),
+        failures.join("\n")
+    );
+}
+
+#[test]
+#[trace("FR-005-AC-6", "FR-005-AC-8")]
+fn every_catalog_entry_matches_the_specification_tables() {
+    let spec = fs::read_to_string(root().join("spec/spec.md")).expect("pack specification");
+    let (before, table) = spec
+        .split_once("### US Output Producers")
+        .expect("producer table");
+    let table = table.split("\n##").next().expect("producer table body");
+    let mut failures = Vec::new();
+    for (file, set) in clause_sets() {
+        for (name, entry) in set["outputCatalog"].as_object().expect("output catalog") {
+            let kind = entry["kind"].as_str().expect("output kind");
+            let row = format!("| `{name}` | `{kind}` | {} |", description(entry));
+            if !before.contains(&row) {
+                failures.push(format!("{file}: {name}: no catalog row {row}"));
+            }
+            let kinds: Vec<String> = producers(entry)
+                .iter()
+                .map(|kind| format!("`{kind}`"))
+                .collect();
+            let want = format!("| `{name}` | {} |", kinds.join(", "));
+            let given = table
+                .lines()
+                .find(|line| line.starts_with(&format!("| `{name}` |")));
+            let matches = given.map_or(kinds.is_empty(), |line| {
+                !kinds.is_empty() && line.starts_with(&want)
+            });
+            if !matches {
+                failures.push(format!(
+                    "{file}: {name}: producer row is {given:?}, not {want}"
+                ));
+            }
+            if kinds.iter().any(|kind| kind.contains("customer-artifact"))
+                && !given.is_some_and(|line| {
+                    ["customer", "manufacturer", "supplier"]
+                        .iter()
+                        .any(|who| line.to_lowercase().contains(who))
+                })
+            {
+                failures.push(format!(
+                    "{file}: {name}: the row does not say who supplies it"
+                ));
+            }
+        }
     }
     assert!(failures.is_empty(), "{}", failures.join("\n"));
 }
