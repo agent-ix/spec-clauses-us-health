@@ -34,12 +34,12 @@ status for each shipped clause set and profile.
 
 | Clause set or profile | Source edition and date | Checked by | Date |
 | --- | --- | --- | --- |
-| Clause set `us-fda/21-cfr-11` | 21 CFR Part 11, eCFR snapshot dated 2026-11-12 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| Clause set `us-fda/21-cfr-11` | 21 CFR Part 11, eCFR snapshot dated 2026-12-21 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | Clause set `us-fda/21-cfr-820` | 21 CFR Part 820 (QMSR), eCFR snapshot dated 2026-11-12 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | Clause set `us-congress/fdca-524b` | FD&C Act § 524B, 21 U.S.C. § 360n-2, source snapshot dated 2026-10-15 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | Clause set `us-fda/premarket-cybersecurity` | FDA, *Cybersecurity in Medical Devices: Quality Management System Considerations and Content of Premarket Submissions*, issued 2026-02-03 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | Clause set `us-fda/premarket-device-software` | FDA, *Content of Premarket Submissions for Device Software Functions*, issued 2023-06-14 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
-| Clause set `us-hhs/45-cfr-164-subpart-c` | 45 CFR Part 164 Subpart C, eCFR snapshot dated 2026-11-12 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| Clause set `us-hhs/45-cfr-164-subpart-c` | 45 CFR Part 164 Subpart C, eCFR snapshot dated 2026-12-21 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | Profile `fda-design-controls` | 21 CFR Part 820 (QMSR), eCFR snapshot dated 2026-11-12 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | Profile `us-fda-premarket-software` | FDA device-software guidance issued 2023-06-14; FDA medical-device cybersecurity guidance issued 2026-02-03; FD&C Act § 524B (21 U.S.C. § 360n-2), source snapshot dated 2026-10-15 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | Profile `us-fda-qmsr-design-release` | 21 CFR Part 820 (QMSR), eCFR snapshot dated 2026-11-12 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
@@ -65,13 +65,14 @@ its own evidence.
 With an older version, one customer document can show these clauses as
 "Compliant" although evidence is missing:
 
-- 30 clauses that must stay open, because another of their outputs accepts
+- 39 clauses that must stay open, because another of their outputs accepts
   no evidence yet, for example `524B(b)(2)` of the FD&C Act;
-- 11 clauses that need several customer documents.
+- 12 clauses that need several customer documents.
 
 An older version also shows 5 clauses as "Compliant" on a test run or a scan
-alone. That has nothing to do with the customer documents, and earlier versions
-of the pack have such clauses too.
+alone, and earlier versions of the pack have such clauses too. Four of them also
+expect a customer document, and one such document alone has the same effect:
+`524B(b)(1)`, `11.10(a)`, `VII.C.1` and `VII.C.2`. The last one is among the 39.
 
 Do not update the pack before you use a release with the rule. The git command
 below installs the current default branch. To stay on the last release, name its
@@ -146,8 +147,9 @@ open.
 M=$HOME/.ix/filament/modules/spec_clauses_us_health   # installed module path
 
 quire clauses evaluate --module $M --authority us-fda --set 21-cfr-11 \
-  --version 2026-11-12 --json \
+  --version 2026-12-21 --json \
   --context system_type=closed --context electronic_signatures=not_used \
+  --context handwritten_signatures_on_electronic_records=not_used \
   > binding.json
 
 cat > facts.json <<'JSON'
@@ -162,14 +164,15 @@ quoin evidence record-discharge --binding binding.json --facts facts.json
 
 quoin discharge --rmm --pack spec_clauses_us_health --repo . \
   --as-of 2026-11-14T00:00:00Z \
-  --context system_type=closed --context electronic_signatures=not_used
+  --context system_type=closed --context electronic_signatures=not_used \
+  --context handwritten_signatures_on_electronic_records=not_used
 ```
 
 Trimmed output (the other sets' matrices and most rows are left out; the rest
 is verbatim, including the Markdown escaping):
 
 ```text
-# Requirements mapping matrix: us-fda/21-cfr-11@2026-11-12
+# Requirements mapping matrix: us-fda/21-cfr-11@2026-12-21
 
 | Req# | Applicability | Compliance | Evidence | Tailoring Description | Tailoring Rationale |
 | --- | --- | --- | --- | --- | --- |
@@ -218,17 +221,33 @@ that clause, not that nothing checks your records.
 
 ### 21 CFR Part 11
 
-Context: `system_type`, `electronic_signatures`, `signature_basis`,
-`signature_method`, and for open systems one appropriateness choice per
+Context: `system_type`, `electronic_signatures`,
+`handwritten_signatures_on_electronic_records`, `signature_basis`,
+`non_biometric_signature_elements`, `signature_method`, and for open systems one appropriateness choice per
 paragraph of 11.10.
+
+11.50 and 11.70 bind for both kinds of signature. Answer
+`handwritten_signatures_on_electronic_records=used` when someone signs an
+electronic record by hand, for example with a stylus on a signature pad.
+11.100 to 11.300 bind only for electronic signatures. The answers describe one
+system and one kind of electronic signature: if you have a closed and an open
+system, or biometric and other signatures, evaluate the set once for each. For
+a signature based on biometrics, `non_biometric_signature_elements` says whether
+it also has an element that is not, such as a badge or a password. With `used`,
+both 11.200(a) and 11.200(b) bind. Answer `not_used` only when biometrics are
+used alone.
 
 | Clauses | Tool produces | You supply | Limits |
 | --- | --- | --- | --- |
 | 11.10 controls | Test and verification records (`quire matrix`, `quoin matrix`, `quoin evidence record`); audit trail (engineering-assurance `approval-trail` capability) | System validation evidence, access-control settings, written procedures, training records | 11.10(i) and 11.10(j) are your procedures and training |
 | 11.30 | Signed-record verification (`signature-verify` capability) | Access-control settings | Open systems only |
-| 11.50, 11.70 | Signed-record verification, signer registry and audit trail (`approval-trail`, `signature-verify`), signature meaning (`approval-verify`) | None beyond signing your records | Needs signed commits and an allowed-signers file |
+| 11.50, 11.70 | For electronic signatures: signed-record verification, signer registry and audit trail (`approval-trail`, `signature-verify`), signature meaning (`approval-verify`) | For electronic signatures nothing beyond signing your records; for handwritten signatures, how each shows its details and is linked to its record | Needs signed commits and an allowed-signers file. No output covers handwritten signatures yet: record a disposition |
 | 11.100 | Signer registry and approval trail (`approval-trail`) | Evidence that the certification was submitted to FDA | The FDA certification is yours |
 | 11.200, 11.300 | Signer registry (`approval-trail`) | Access-control settings, written procedures, validation evidence | 11.300(b) and (c) are your procedures |
+
+For the access-control settings, a person at your organization exports the
+settings or writes them down, and gives that file as evidence (11.10(d),
+11.10(g), 11.200(b), 11.300(d)).
 
 ### 21 CFR Part 820
 
@@ -279,7 +298,7 @@ recorded decision that it is not reasonable and appropriate.
 
 | Clauses | Tool produces | You supply | Limits |
 | --- | --- | --- | --- |
-| 164.308 administrative | Nothing | Security controls, risk records, written procedures, audit-logging and access-control records | Mostly procedures |
+| 164.308 administrative | Nothing | Security controls, risk records, written procedures, audit-logging and access-control records, security incident records | Mostly procedures. 164.308(a)(4)(ii)(A) concerns only a clearinghouse in a larger organization, but the set binds it for everyone |
 | 164.310 physical | Nothing | Security controls, written procedures | Mostly procedures |
 | 164.312 technical | Health-data flow projection (`quire relations --health-data-flows`) | Access-control records, security controls, audit-logging records, procedures | Needs a declared architecture model |
 | 164.314, 164.316 | Nothing | Written procedures and documentation | Procedures only |
@@ -307,6 +326,124 @@ The first versions that read this mapping are Quoin 0.46.0 and Dossier 0.1.0.
 - With Quoin 0.46.0 and its default modules, `quoin dossier export` of this
   profile stops on structural validation of `DOS-PKG`, whether or not the levels
   agree. Use `generate` and `check` for the comparison.
+
+## Check when you update
+
+Each new version of a clause set replaces the older one in the pack. Evaluate
+the set again, and compare the result with your last binding report. Profiles
+and scripts that name the older version must name the new one.
+
+### `us-fda/21-cfr-11@2026-12-21`
+
+Replaces 2026-11-12. The regulation did not change; the pack applied four
+sections to too few users.
+
+- **Handwritten signatures on electronic records.** The older version said that
+  11.50 and 11.70 do not bind when `electronic_signatures=not_used`. They also
+  bind for handwritten signatures executed to electronic records. If you
+  answered `not_used`, check whether anyone signs electronic records by hand.
+  Your old answers alone now leave 11.50(a), 11.50(b) and 11.70 unresolved.
+  Add `handwritten_signatures_on_electronic_records` with `used` or `not_used`
+  to resolve them.
+- **Identification codes with passwords.** 11.300 now follows
+  `signature_method` alone. The older version said that it does not bind when
+  `signature_basis=biometric`. If you answered `biometric`, state
+  `signature_method`; without it, 11.300(a) to (e) are unresolved.
+- **Biometrics combined with another element.** The older version said that
+  11.200(a) does not bind when `signature_basis=biometric`. FDA applies the
+  requirements for each element of a combined signature (62 FR 13459), so
+  11.200(a) also binds when the signature needs, for example, a fingerprint and
+  a badge or a password. If you answered `biometric`, your old answers alone
+  leave 11.200(a) unresolved, unless you also answered
+  `signature_method=identification_code_password`: then it binds. Add
+  `non_biometric_signature_elements` with `used` or `not_used`. With `used`, check
+  that you have evidence for 11.200(a).
+- With `electronic_signatures=used` and `signature_basis=non_biometric`, no
+  outcome changes.
+
+### `us-hhs/45-cfr-164-subpart-c@2026-12-21`
+
+Replaces 2026-11-12. The regulation did not change, and no clause changes its
+force, its style or whom it binds. Every clause was compared with the
+regulation.
+
+- **Evidence under a wrong duty.** Three clauses carried the duty of another
+  clause. Check the evidence and dispositions that you filed under them, and
+  move what belongs elsewhere:
+
+  | Clause | The older text asked for | The regulation asks for |
+  | --- | --- | --- |
+  | 164.308(a)(3)(ii)(B) | authorization and supervision, which is 164.308(a)(3)(ii)(A) | a decision whether each person's access is appropriate |
+  | 164.308(a)(6)(i) | response to incidents and their documentation, which is 164.308(a)(6)(ii) | policies and procedures for security incidents |
+  | 164.308(a)(6)(ii) | procedures for incidents, which is 164.308(a)(6)(i) | response to incidents and their documentation |
+
+- **Incident records.** 164.308(a)(6)(ii) now expects
+  `security-incident-records`, a document that you supply, in place of
+  `audit-logging` and `written-procedure`.
+- **Procedures.** These clauses now also expect `written-procedure`, because
+  the regulation asks for procedures: 164.308(a)(1)(ii)(D), 164.308(a)(4)(i),
+  164.308(a)(4)(ii)(A), 164.308(a)(5)(ii)(B), 164.308(a)(5)(ii)(C),
+  164.308(a)(7)(ii)(A), 164.308(a)(7)(ii)(B), 164.308(a)(7)(ii)(C),
+  164.310(a)(1), 164.310(d)(1), 164.312(a)(1), 164.312(c)(1) and 164.312(d).
+- **Other corrected clauses.** For each of these clauses, check that your
+  evidence covers what the older version left out or stated wrongly:
+
+  | Clause | What was wrong in the older version |
+  | --- | --- |
+  | 164.308(a)(1)(i) | Named the reduction of risks, which is 164.308(a)(1)(ii)(B). |
+  | 164.308(a)(1)(ii)(A) | Left out confidentiality, integrity and availability. |
+  | 164.308(a)(1)(ii)(B) | Was limited to identified risks and left out the measure, which is compliance with 164.306(a). |
+  | 164.308(a)(1)(ii)(D) | The text and the expected outputs named no procedure. |
+  | 164.308(a)(2) | Left out what the official is responsible for: the policies and procedures. |
+  | 164.308(a)(3)(i) | Left out policies, the information concerned, and that all members are covered. |
+  | 164.308(a)(3)(ii)(A) | Left out supervision and the places where the information can be reached. |
+  | 164.308(a)(3)(ii)(C) | Left out that a clearance decision also ends access. |
+  | 164.308(a)(4)(i) | Left out consistency with subpart E. The expected outputs named no procedure. |
+  | 164.308(a)(4)(ii)(A) | Binds only a health care clearinghouse that is part of a larger organization; the set has no input for that and binds it for everyone. The older text and expected outputs named no procedure. |
+  | 164.308(a)(4)(ii)(B) | Asked only to establish the policies, not to implement them, and limited the ways of access to appropriate system resources. |
+  | 164.308(a)(4)(ii)(C) | The text named no procedure and left out what the rights give access to. |
+  | 164.308(a)(5)(i) | Left out that all members are covered. |
+  | 164.308(a)(5)(ii)(B) | The text and the expected outputs named no procedure. |
+  | 164.308(a)(5)(ii)(C) | The text and the expected outputs named no procedure. |
+  | 164.308(a)(5)(ii)(D) | Left out the protection of passwords. |
+  | 164.308(a)(7)(i) | Left out other occurrences than emergencies, and implementation as needed. |
+  | 164.308(a)(7)(ii)(A) | Left out creating the copies. The text and the expected outputs named no procedure. |
+  | 164.308(a)(7)(ii)(B) | Was limited to emergencies and left out implementation as needed. The text and the expected outputs named no procedure. |
+  | 164.308(a)(7)(ii)(C) | Left out implementation as needed and which processes are meant: those that protect the information. The text and the expected outputs named no procedure. |
+  | 164.308(a)(7)(ii)(D) | Named emergency procedures in place of contingency plans, which can be read as 164.312(a)(2)(ii). |
+  | 164.308(a)(7)(ii)(E) | Left out data and the purpose for the contingency plan. |
+  | 164.308(a)(8) | Left out the measure of the evaluation: how far policies and procedures meet the rule. |
+  | 164.308(b) | Covers (b)(1) for a covered entity and (b)(2) for a business associate; the text left out (b)(2). |
+  | 164.308(b)(3) | Left out that the contract meets 164.314(a). |
+  | 164.310(a)(1) | Left out the information systems. The text and the expected outputs named no procedure. |
+  | 164.310(a)(2)(i) | Left out lost data, the two plans, and implementation as needed. |
+  | 164.310(a)(2)(ii) | The text asked for plans, not for policies and procedures, and left out the equipment. |
+  | 164.310(a)(2)(iii) | Left out visitors and access to software for testing and revision. The text named no procedure. |
+  | 164.310(a)(2)(iv) | The text named no policy or procedure. |
+  | 164.310(b) | Left out what the policies specify: the proper functions, the manner of performing them, and the physical surroundings. |
+  | 164.310(c) | Left out that all workstations are covered, and the purpose: access only for authorized users. |
+  | 164.310(d)(1) | Left out hardware, and the difference between movement into, out of and within a facility. The expected outputs named no procedure. |
+  | 164.310(d)(2)(i) | Left out hardware. The text named no policy or procedure. |
+  | 164.310(d)(2)(ii) | The text named no procedure. |
+  | 164.310(d)(2)(iv) | Left out that the copy is exact and made when needed. |
+  | 164.312(a)(1) | Left out the systems concerned, and that the access rights come from 164.308(a)(4). The expected outputs named no procedure. |
+  | 164.312(a)(2)(ii) | Left out implementation as needed. |
+  | 164.312(a)(2)(iii) | Left out that the system ends the session, not a person. The electronic procedure is a function of the system, not a written procedure. |
+  | 164.312(a)(2)(iv) | Added the limit "as appropriate", which belongs to 164.312(e)(2)(ii). |
+  | 164.312(b) | Left out systems that use the information without containing it, and the kinds of mechanism. |
+  | 164.312(c)(1) | The expected outputs named no procedure. |
+  | 164.312(d) | Left out the information concerned. The text and the expected outputs named no procedure. |
+  | 164.312(e)(2)(i) | Left out detection and that the duty lasts until disposal. |
+  | 164.314(a)(1) | Named safeguards; the regulation refers to the content rules of 164.314(a)(2). |
+  | 164.314(a)(2)(i) | Left out breaches of unsecured information. |
+  | 164.314(a)(2)(ii) | The regulation offers this as an alternative to a contract; the set binds it for every covered entity. The older text did not name the requirements that the arrangement meets. |
+  | 164.316(a) | Left out the factors to take into account and the documentation of changes. |
+  | 164.316(b)(1) | Left out that policies and procedures may be kept in electronic form, and records of activities. |
+  | 164.316(b)(2)(iii) | Asked for an update at every periodic review; the regulation asks for updates as needed. |
+
+- **Titles.** All 63 clauses have a new title that names the subject. The older
+  title only repeated the clause number. For the clauses that this list does not
+  name, the title is the only change.
 
 ## What the tool does not do
 
@@ -373,17 +510,22 @@ make lint           # cargo fmt --check, clippy
 make pack           # npm pack --dry-run
 ```
 
-`cargo test` runs three suites. `clauses` evaluates each case in
+The main test suites: `clauses` evaluates each case in
 `tests/fixtures/evaluate/<set file>/<case>.tsv`, whose `# set:` and
 `# context:` lines name the set and context and whose body is the exact
 `quire clauses evaluate --format tsv` output, and requires each
 `tests/fixtures/invalid/<case>/` (a changed clause-set file, `command.txt`
 and `expected-diagnostic.txt`) to fail with its named diagnostic. `publish`
 runs `quire publish-check` on the module. `spec` validates `spec/` and the
-synthetic corpus in `tests/corpus/`. The Cargo package is test-only: it is
+synthetic corpus in `tests/corpus/`. `signatures` checks which Part 11 clauses
+bind for which signatures against the recorded comparison with the regulation
+in `tests/comparison/`; `source_comparison` does the same for the subject, the
+duty, the style and the bound party of every HIPAA clause. The Cargo package is test-only: it is
 never published and is not in the npm package.
 
 When a clause changes, update its evaluation cases and review the TSV diff:
-it shows every outcome the change moves. CI (`.github/workflows/ci.yml`) runs
+it shows every outcome the change moves. When a clause set gets a new version,
+compare each clause with the source and record the result in
+`tests/comparison/`. CI (`.github/workflows/ci.yml`) runs
 the same targets and is dispatched manually; the release workflow runs
 `make publish-check` before publishing.

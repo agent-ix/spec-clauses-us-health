@@ -1,0 +1,30 @@
+# set: us-fda/21-cfr-11@2026-12-21
+# source: https://www.ecfr.gov/api/versioner/v1/full/2026-12-21/title-21.xml?part=11
+# compared: 2026-12-22, each clause once, by an AI agent; the text of Part 11 is the same in the 2026-11-12 snapshot
+# preamble: 62 FR 13430, March 20, 1997
+clause_id	force	binds_for	result	note
+11.10(a)	mandatory	record system	unchanged	Closed systems always; open systems where 11.30 makes the control appropriate.
+11.10(b)	mandatory	record system	unchanged	As 11.10(a).
+11.10(c)	mandatory	record system	unchanged	As 11.10(a).
+11.10(d)	mandatory	record system	unchanged	As 11.10(a).
+11.10(e)	mandatory	record system	unchanged	As 11.10(a).
+11.10(f)	mandatory	record system	unchanged	As 11.10(a). The source limits the check to where it is appropriate; so does the text.
+11.10(g)	mandatory	record system	unchanged	As 11.10(a).
+11.10(h)	mandatory	record system	unchanged	As 11.10(a). The source limits the check to where it is appropriate; so does the text.
+11.10(i)	mandatory	record system	unchanged	As 11.10(a).
+11.10(j)	mandatory	record system	unchanged	The policy concerns electronic signatures, but the source asks every closed system for it without a condition.
+11.10(k)	mandatory	record system	unchanged	As 11.10(a).
+11.30	mandatory	open system	unchanged	-
+11.50(a)	mandatory	any signature	corrected	Was limited to electronic signatures. The source speaks of signed electronic records; the preamble extends the section to all types of signings (page 13453, comment 100).
+11.50(b)	mandatory	any signature	corrected	As 11.50(a).
+11.70	mandatory	any signature	corrected	Was limited to electronic signatures. The source names handwritten signatures executed to electronic records.
+11.100(a)	mandatory	electronic signature	unchanged	Subpart C does not cover handwritten signatures recorded electronically (page 13435, comment 15).
+11.100(b)	mandatory	electronic signature	unchanged	As 11.100(a).
+11.100(c)	mandatory	electronic signature	unchanged	The certification itself is signed by hand, but only users of electronic signatures owe it.
+11.200(a)	mandatory	electronic signature with an element other than biometrics	corrected	Was not binding for biometrics combined with another element, such as a password or a badge. The preamble applies the requirements for each element of a combination (page 13459).
+11.200(b)	mandatory	electronic signature with biometrics	unchanged	-
+11.300(a)	mandatory	identification code with password	corrected	Was not binding with a biometric basis. The source names only the use of identification codes with passwords.
+11.300(b)	mandatory	identification code with password	corrected	As 11.300(a).
+11.300(c)	mandatory	identification code with password	corrected	As 11.300(a).
+11.300(d)	mandatory	identification code with password	corrected	As 11.300(a).
+11.300(e)	mandatory	identification code with password	corrected	As 11.300(a).
