@@ -50,6 +50,37 @@ back it. The HIPAA Security Rule set also records the relationships to NIST SP
 800-53 that NIST publishes with SP 800-66 Rev. 2. The pack maps no other clause
 to another law or framework.
 
+## Before you install or update
+
+This version of the pack needs a program that applies this rule when it
+evaluates the clause matrix: a clause is met only when every expected output has
+its own evidence.
+
+- **Quoin 0.46.0 and earlier do not apply it.** Their `quoin discharge`, and the
+  matrix in the submission packages they generate, show a clause as "Compliant"
+  when one record fits one of its outputs.
+- **Quoin 0.47.0 and later do not evaluate the matrix.** The program that took
+  this over applies the rule from the first release after 0.2.0.
+
+With an older version, one customer document can show these clauses as
+"Compliant" although evidence is missing:
+
+- 30 clauses that must stay open, because another of their outputs accepts
+  no evidence yet, for example `524B(b)(2)` of the FD&C Act;
+- 11 clauses that need several customer documents.
+
+An older version also shows 5 clauses as "Compliant" on a test run or a scan
+alone. That has nothing to do with the customer documents, and earlier versions
+of the pack have such clauses too.
+
+Do not update the pack before you use a release with the rule. The git command
+below installs the current default branch. To stay on the last release, name its
+tag:
+
+```sh
+quoin module install github:agent-ix/spec-clauses-us-health//spec_clauses_us_health@v0.4.0
+```
+
 ## Install
 
 From npm, once the package is published:
@@ -101,6 +132,9 @@ cargo install --git https://github.com/agent-ix/engineering-assurance \
    `temporary_exception` also needs `decisionExpiresAt`, no later than the
    attestation's `expiresAt`.
 4. Render the matrix for every set with `quoin discharge --rmm --pack`.
+   `quoin discharge` exists in Quoin 0.46.0 and earlier only, and those
+   versions do not check every output: see
+   [Before you install or update](#before-you-install-or-update).
 
 ### Example
 
@@ -267,6 +301,9 @@ The first versions that read this mapping are Quoin 0.46.0 and Dossier 0.1.0.
   `DOSSIER_INVALID_SUBMISSION` and ``unknown field `contextDecisions` `` and
   writes nothing.
 - Quoin 0.47.0 and later has no dossier commands.
+- These first versions do not check every output of a clause. Use them for this
+  comparison, not for the state of a clause: see
+  [Before you install or update](#before-you-install-or-update).
 - With Quoin 0.46.0 and its default modules, `quoin dossier export` of this
   profile stops on structural validation of `DOS-PKG`, whether or not the levels
   agree. Use `generate` and `check` for the comparison.
@@ -316,6 +353,8 @@ The first versions that read this mapping are Quoin 0.46.0 and Dossier 0.1.0.
   unless you record a disposition for it. The most common cause is typed
   records in the evaluated repository, such as requirements, architecture and
   risk records: no evidence record kind covers them yet.
+  An older program version can show such a clause as "Compliant": see
+  [Before you install or update](#before-you-install-or-update).
 
 ## Development
 
