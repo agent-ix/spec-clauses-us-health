@@ -56,7 +56,7 @@
     },
     "configuration-management-plan": {
       "kind": "document",
-      "description": "Customer-provided configuration-management and maintenance plan; no toolchain producer.",
+      "description": "Configuration-management and maintenance plans: `dossier generate --doc configuration-management-plan` renders the configuration management plan from the `configuration_management_plan` record the customer authors, or it is a customer-provided document; the maintenance plan is always a customer-provided document.",
       "producers": ["customer-artifact"]
     },
     "verification-records": {

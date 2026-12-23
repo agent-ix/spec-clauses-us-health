@@ -10,6 +10,8 @@ use std::fs;
 use std::path::Path;
 use std::process::Command;
 
+use ix_trace_rs::trace;
+
 const PROFILE: &str = "spec_clauses_us_health/submissions/us-fda-premarket-software.yaml";
 const TRACE_PROFILE: &str = "spec_clauses_us_health/trace-matrices/fda-design-controls.yaml";
 
@@ -85,6 +87,107 @@ fn declared(file: &str) -> Vec<String> {
         .iter()
         .map(|clause| clause["id"].as_str().expect("id").to_owned())
         .collect()
+}
+
+/// The dossier documents and the client-provided item ids of each section.
+fn sections() -> BTreeMap<String, (Vec<String>, Vec<String>)> {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let text = fs::read_to_string(root.join(PROFILE)).expect("profile");
+    let mut sections: BTreeMap<String, (Vec<String>, Vec<String>)> = BTreeMap::new();
+    let mut section = None;
+    for line in text.lines() {
+        if let Some(id) = line.strip_prefix("  - id: ") {
+            section = Some(id.to_owned());
+            sections.insert(id.to_owned(), (Vec::new(), Vec::new()));
+            continue;
+        }
+        let Some((documents, items)) = section.as_ref().and_then(|id| sections.get_mut(id)) else {
+            continue;
+        };
+        if let Some(rest) = line.strip_prefix("    documents: [") {
+            let list = rest.strip_suffix(']').expect("a one-line document list");
+            documents.extend(list.split(',').map(|kind| kind.trim().to_owned()));
+        } else if let Some(id) = line.strip_prefix("      - id: ") {
+            items.push(id.to_owned());
+        }
+    }
+    sections
+}
+
+fn assert_section(id: &str, document: &str, items: &[&str]) {
+    let sections = sections();
+    let (documents, listed) = sections
+        .get(id)
+        .unwrap_or_else(|| panic!("no section {id}"));
+    assert!(
+        documents.iter().any(|kind| kind == document),
+        "section {id} must name the document {document}: {documents:?}"
+    );
+    assert_eq!(listed, items, "client-provided items of section {id}");
+}
+
+#[test]
+#[trace("FR-022-AC-10")]
+fn practices_and_risk_assessment_are_named_with_only_the_unrendered_parts() {
+    assert_section("VI.G", "lifecycle-practices", &[]);
+    assert_section(
+        "CYB-2",
+        "cybersecurity-risk-assessment",
+        &["risk-scoring-and-transfer"],
+    );
+}
+
+#[test]
+#[trace("FR-022-AC-11")]
+fn only_the_parts_no_document_renders_stay_client_items() {
+    assert_section(
+        "VI.G-enhanced",
+        "configuration-management-plan",
+        &["software-maintenance-plan"],
+    );
+    assert_section(
+        "CYB-2-processes",
+        "cybersecurity-risk-assessment",
+        &["cybersecurity-processes"],
+    );
+    let lists = clause_lists();
+    let processes: Vec<&Vec<String>> = lists
+        .iter()
+        .filter(|(section, ..)| section == "CYB-2-processes")
+        .map(|(.., ids)| ids)
+        .collect();
+    assert_eq!(processes, [&vec!["VII.C.2".to_owned()]]);
+}
+
+#[test]
+#[trace("FR-022-AC-12")]
+fn no_section_asks_for_what_a_document_renders() {
+    for id in ["524B(a)", "524B(b)(2)", "524B(b)(2)(A)", "524B(b)(2)(B)"] {
+        let sections = sections();
+        let (documents, _) = sections
+            .get(id)
+            .unwrap_or_else(|| panic!("no section {id}"));
+        assert!(
+            documents
+                .iter()
+                .any(|kind| kind == "cybersecurity-risk-assessment"),
+            "section {id}: {documents:?}"
+        );
+    }
+    for (section, (_, items)) in sections() {
+        for item in items {
+            assert!(
+                ![
+                    "development-practices",
+                    "configuration-management-plan",
+                    "security-risk-assessment",
+                    "security-risk-records",
+                ]
+                .contains(&item.as_str()),
+                "section {section} still asks for {item}"
+            );
+        }
+    }
 }
 
 #[test]
@@ -198,9 +301,9 @@ fn the_fda_profile_leaves_design_transfer_unbound() {
 
 #[test]
 /// Implements: FR-023-AC-6.
-#[ignore = "requires QUOIN_BIN from the Quoin FR-253 implementation worktree"]
+#[ignore = "requires DOSSIER_BIN, a Dossier build after 0.2.0"]
 fn installed_fda_profile_renders_through_dossier_generate() {
-    let quoin = std::env::var_os("QUOIN_BIN").expect("set QUOIN_BIN to the tested Quoin binary");
+    let dossier = std::env::var_os("DOSSIER_BIN").expect("set DOSSIER_BIN to a dossier program");
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
     let fixture = root.join("tests/fixtures/fda-trace-dossier");
     let temporary =
@@ -227,16 +330,8 @@ fn installed_fda_profile_renders_through_dossier_generate() {
         module_root
     };
     let output = temporary.join("output");
-    let quoin_path = Path::new(&quoin);
-    let old_path = std::env::var_os("PATH").unwrap_or_default();
-    let path = format!(
-        "{}:{}",
-        quoin_path.parent().unwrap().display(),
-        old_path.to_string_lossy()
-    );
-    let result = Command::new(&quoin)
+    let result = Command::new(&dossier)
         .args([
-            "dossier",
             "generate",
             "--scope",
             fixture.join("scope").to_str().unwrap(),
@@ -253,7 +348,6 @@ fn installed_fda_profile_renders_through_dossier_generate() {
             "--out",
             output.to_str().unwrap(),
         ])
-        .env("PATH", path)
         .output()
         .unwrap();
     assert!(
