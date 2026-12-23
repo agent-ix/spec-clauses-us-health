@@ -39,8 +39,8 @@ sections:
         description: >-
           The tested software version, programming language, hardware
           platform and operating system, the device features the software
-          controls, any off-the-shelf software and, for a machine learning
-          device, each model.
+          controls, how the software was realized, any off-the-shelf software
+          and, for a machine learning device, each model.
   - id: SW-RISK-FILE
     title: Risk Management File (including Hazard Analysis)
     clauses:
@@ -231,7 +231,8 @@ sections:
       - id: anomaly-security-assessment
         description: >-
           An assessment of each unresolved anomaly for cybersecurity impact,
-          or a statement that there are none.
+          with any weakness categories (CWE), or a statement that there are
+          none.
   - id: CS-METRICS
     title: Cybersecurity, Cybersecurity Metrics
     clientProvided:

@@ -21,7 +21,8 @@ been tried in a real submission.
 Run the commands in your project repository with:
 
 - Dossier 0.2.0 or later, and this module installed.
-- Quire CLI 0.58.0, Pandoc and Typst for export.
+- Quire CLI 0.58.0.
+- Pandoc, Typst and `engineering-assurance` on `PATH`, for export.
 - `mmdr`, which renders the diagram in the `architecture` document.
 
 1. Evaluate which clauses apply, from your source profile. The second command
@@ -62,10 +63,11 @@ Run the commands in your project repository with:
 
 6. Attach each file to its slot, and add the items you supply.
 
-The `release-record` document also needs `--snapshot`, with a file from
-`dossier release snapshot`, and `--release-verify`, with the result of
-`engineering-assurance release-verify`. Add both to `options` in step 2.
-Without them it holds no release, evidence or version history.
+The `release-record` document also needs two files. Pass a committed file from
+`dossier release snapshot` as `--snapshot`, and the result of
+`engineering-assurance release-verify` as `--release-verify`. Add both to
+`options` in step 2. Without them it holds no release, evidence or version
+history.
 
 A command exits 1 when a document has gaps, and still writes the file.
 `dossier export --submission` writes one file that holds every document. Use it
@@ -83,7 +85,7 @@ The software slots appear here in the order of the form.
 | Slot | Export with `--doc` | You add |
 | --- | --- | --- |
 | Documentation Level Evaluation | `documentation-level-decision` | Nothing |
-| Software/Firmware Description | `software-description`, `device-description` | Version, platform, language, controlled features, off-the-shelf software |
+| Software/Firmware Description | `software-description`, `device-description` | Version, platform, language, features, realization, off-the-shelf software |
 | Risk Management File | `risk-management-plan`, `risk-management` | Risk management report |
 | Software Requirements Specifications | `srs`, `trace-matrix` | Nothing |
 | System and Software Architecture Design | `architecture` | Data flow and outside interactions |
