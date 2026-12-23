@@ -81,6 +81,32 @@ tag:
 quoin module install github:agent-ix/spec-clauses-us-health//spec_clauses_us_health@v0.4.0
 ```
 
+### The FDA premarket profile after version 0.4.0
+
+`us-fda-premarket-software` now names documents that Dossier renders from your
+records, where version 0.4.0 asked you to supply your own. It needs the first
+Dossier release after 0.2.0. The `configuration_management_plan` record needs
+`spec-objects-safety` 0.12.0 or later. Dossier 0.2.0 and earlier and
+Quoin refuse the whole profile and write nothing.
+
+| Section | Version 0.4.0 asked you for | Now | What you do |
+| --- | --- | --- | --- |
+| `VI.G` | `development-practices` | `DOS-LIFE` | Write a `lifecycle_practices` record in `dossier/sources/lifecycle_practices/`, with your declaration of conformity if you make one |
+| `VI.G-enhanced` | `configuration-management-plan` | `DOS-CMP` and `software-maintenance-plan` | Write a `configuration_management_plan` record that names your `lifecycle_practices` record, and supply the maintenance plan |
+| `CYB-2` | `security-risk-assessment` | `DOS-CRA` | Write `risk` and `control` records, with `## Residual Risk` and `## Decision Rationale` on each risk and `## Verification` on each control |
+| `CYB-2-processes` (new, `VII.C.2`) | Part of `CYB-2` | `DOS-CRA` and `cybersecurity-processes` | Supply the description of your cybersecurity processes |
+| `524B(b)(2)` | `security-risk-records` | `DOS-CRA` and `cybersecurity-processes` | Supply the description of your processes and procedures |
+| `524B(b)(2)(A)`, `524B(b)(2)(B)` | `security-risk-records` | `DOS-CRA` | Nothing more than the `risk` and `control` records |
+
+A file that you attached to one of the removed items is no longer read or
+listed by the package. The file in your repository is not changed. A
+`confirmation` that you added to the installed profile is lost when you install
+the new version. Move what the file says into the records above. If it holds
+material that the records do not, send the file to FDA with the package. A
+file you recorded with `quoin evidence record-customer-artifact` for
+`security-risk-assessment` or `configuration-management-plan` still counts in
+the requirements mapping matrix.
+
 ## Install
 
 From npm, once the package is published:
@@ -198,8 +224,8 @@ not declare `cyber_device`.
 
 ## What each clause set needs
 
-"Tool produces" lists outputs whose catalog entry names a Quoin, Quire or
-engineering-assurance command or capability. "You supply" lists everything
+"Tool produces" lists outputs whose catalog entry names a Dossier, Quoin, Quire
+or engineering-assurance command or capability. "You supply" lists everything
 else: records you author, documents, procedures and settings. The tool never
 fills these in.
 
@@ -256,9 +282,9 @@ do not depend on it.
 
 | Clauses | Tool produces | You supply | Limits |
 | --- | --- | --- | --- |
-| V.A to V.C | Threat model document (`quoin dossier generate --doc threat-model`), data-flow findings (`quire relations --flow`), SBOM and component report, anomaly report, recorded test results (`quoin evidence record`) | Security risk assessment, architecture views document, dynamic and penetration test results | Threat model needs your security records first |
+| V.A to V.C | Threat model document (`dossier generate --doc threat-model`), cybersecurity risk assessment (`dossier generate --doc cybersecurity-risk-assessment`), data-flow findings (`quire relations --flow`), SBOM and component report, anomaly report, recorded test results (`quoin evidence record`) | Security `risk` and `control` records, architecture views document, dynamic and penetration test results | Threat model and assessment need your security records first |
 | VI.B | Nothing | Vulnerability-management plan | Customer document |
-| VII.C | Anomaly report, data-flow findings, SBOM and component report, recorded test results | Vulnerability-management plan, security risk assessment | Findings need a person's assessment |
+| VII.C | Cybersecurity risk assessment (`dossier generate --doc cybersecurity-risk-assessment`), anomaly report, data-flow findings, SBOM and component report, recorded test results | Vulnerability-management plan, description of your cybersecurity processes | Findings need a person's assessment |
 
 ### FDA device-software guidance
 
@@ -267,7 +293,7 @@ the tool never assigns it.
 
 | Clauses | Tool produces | You supply | Limits |
 | --- | --- | --- | --- |
-| VI.A to VI.J | Risk summary (`quoin risk-summary`), verification records (`quire matrix`, `quoin evidence record`), release snapshot (`quoin release snapshot`), anomaly list (`quoin anomaly report`) | Documentation-level statement, software description, requirements, architecture, design, procedures, configuration-management plan | Enhanced-level clauses apply only if you declare it |
+| VI.A to VI.J | Risk summary (`quoin risk-summary`), verification records (`quire matrix`, `quoin evidence record`), release snapshot (`quoin release snapshot`), anomaly list (`quoin anomaly report`), lifecycle practices (`dossier generate --doc lifecycle-practices`), configuration management plan (`dossier generate --doc configuration-management-plan`) | Documentation-level statement, software description, requirements, architecture, design, procedures, `lifecycle_practices` and `configuration_management_plan` records, software maintenance plan | Enhanced-level clauses apply only if you declare it |
 
 ### HIPAA Security Rule
 
@@ -295,18 +321,9 @@ level missing on either side is a `context_decision_missing` gap. `generate` and
 `check` still finish when the levels differ. Both exit 1 for any gap, so read the
 gap list, not the exit status.
 
-The first versions that read this mapping are Quoin 0.46.0 and Dossier 0.1.0.
-
-- Quoin 0.45.1 refuses the whole profile: it exits 2 with
-  `DOSSIER_INVALID_SUBMISSION` and ``unknown field `contextDecisions` `` and
-  writes nothing.
-- Quoin 0.47.0 and later has no dossier commands.
-- These first versions do not check every output of a clause. Use them for this
-  comparison, not for the state of a clause: see
-  [Before you install or update](#before-you-install-or-update).
-- With Quoin 0.46.0 and its default modules, `quoin dossier export` of this
-  profile stops on structural validation of `DOS-PKG`, whether or not the levels
-  agree. Use `generate` and `check` for the comparison.
+The first Dossier release after 0.2.0 reads this profile. Dossier 0.2.0 and
+earlier and Quoin refuse it and write nothing: see
+[The FDA premarket profile after version 0.4.0](#the-fda-premarket-profile-after-version-040).
 
 ## What the tool does not do
 
