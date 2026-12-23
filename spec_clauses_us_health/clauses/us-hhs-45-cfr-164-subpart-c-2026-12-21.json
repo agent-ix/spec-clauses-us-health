@@ -3,7 +3,7 @@
   "authority": "us-hhs",
   "id": "45-cfr-164-subpart-c",
   "title": "45 CFR Part 164 Subpart C Security Standards for the Protection of Electronic Protected Health Information",
-  "version": "2026-11-12",
+  "version": "2026-12-21",
   "rights": {
     "structure": "citation_only",
     "text": "original",
@@ -13,7 +13,7 @@
   "source": {
     "title": "45 CFR Part 164 Subpart C, Security Standards for the Protection of Electronic Protected Health Information",
     "identifier": "45 CFR Part 164 Subpart C",
-    "officialUrl": "https://www.ecfr.gov/on/2026-11-12/title-45/subtitle-A/subchapter-C/part-164/subpart-C"
+    "officialUrl": "https://www.ecfr.gov/on/2026-12-21/title-45/subtitle-A/subchapter-C/part-164/subpart-C"
   },
   "classificationDimensions": {
     "hipaa_role": {
@@ -37,6 +37,11 @@
       "description": "Customer-owned written procedure.",
       "producers": ["customer-artifact"]
     },
+    "security-incident-records": {
+      "kind": "record",
+      "description": "Customer-provided records of security incidents: what happened, the response, the harm reduced, and the outcome; no toolchain producer.",
+      "producers": ["customer-artifact"]
+    },
     "audit-logging": {
       "kind": "record",
       "description": "`security.audit_event` records and associated retention evidence. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
@@ -55,8 +60,8 @@
     {
       "id": "164.308(a)(1)(i)",
       "force": "mandatory",
-      "title": "§ 164.308(a)(1)(i) Security Rule clause",
-      "text": "Establish and maintain security measures that manage risks to electronic protected health information.",
+      "title": "Policies against security violations",
+      "text": "Adopt and follow policies and procedures that prevent security violations, detect them, limit their effect, and correct them.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -74,7 +79,7 @@
     {
       "id": "164.308(a)(1)(ii)(A)",
       "force": "mandatory",
-      "title": "§ 164.308(a)(1)(ii)(A) Security Rule clause",
+      "title": "Assessment of risks and vulnerabilities",
       "text": "Conduct an accurate and thorough assessment of risks and vulnerabilities to electronic protected health information.",
       "subjects": [
         "electronic-protected-health-information"
@@ -91,7 +96,7 @@
     {
       "id": "164.308(a)(1)(ii)(B)",
       "force": "mandatory",
-      "title": "§ 164.308(a)(1)(ii)(B) Security Rule clause",
+      "title": "Reduction of identified risks",
       "text": "Implement security measures sufficient to reduce identified risks and vulnerabilities to a reasonable and appropriate level.",
       "subjects": [
         "electronic-protected-health-information"
@@ -109,7 +114,7 @@
     {
       "id": "164.308(a)(1)(ii)(C)",
       "force": "mandatory",
-      "title": "§ 164.308(a)(1)(ii)(C) Security Rule clause",
+      "title": "Sanctions for workforce members",
       "text": "Apply appropriate sanctions to workforce members who fail to comply with security policies and procedures.",
       "subjects": [
         "electronic-protected-health-information"
@@ -126,8 +131,8 @@
     {
       "id": "164.308(a)(1)(ii)(D)",
       "force": "mandatory",
-      "title": "§ 164.308(a)(1)(ii)(D) Security Rule clause",
-      "text": "Regularly review records of information-system activity, including audit logs, access reports, and incident tracking.",
+      "title": "Regular review of system activity",
+      "text": "Follow procedures to regularly review records of information-system activity, including audit logs, access reports, and incident tracking.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -137,13 +142,14 @@
         "implementation": "required"
       },
       "expectedOutputs": [
-        "audit-logging"
+        "audit-logging",
+        "written-procedure"
       ]
     },
     {
       "id": "164.308(a)(2)",
       "force": "mandatory",
-      "title": "§ 164.308(a)(2) Security Rule clause",
+      "title": "Named security official",
       "text": "Assign security responsibility to an identified security official.",
       "subjects": [
         "electronic-protected-health-information"
@@ -160,7 +166,7 @@
     {
       "id": "164.308(a)(3)(i)",
       "force": "mandatory",
-      "title": "§ 164.308(a)(3)(i) Security Rule clause",
+      "title": "Appropriate access for the workforce",
       "text": "Implement procedures that ensure workforce members have appropriate access and prevent access by those who should not have it.",
       "subjects": [
         "electronic-protected-health-information"
@@ -178,8 +184,8 @@
     {
       "id": "164.308(a)(3)(ii)(A)",
       "force": "mandatory",
-      "title": "§ 164.308(a)(3)(ii)(A) Security Rule clause",
-      "text": "Authorize workforce members who need access to electronic protected health information.",
+      "title": "Authorization and supervision of the workforce",
+      "text": "Follow procedures to authorize or supervise workforce members who work with electronic protected health information or in places where it can be reached.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -196,8 +202,8 @@
     {
       "id": "164.308(a)(3)(ii)(B)",
       "force": "mandatory",
-      "title": "§ 164.308(a)(3)(ii)(B) Security Rule clause",
-      "text": "Determine workforce-member access to electronic protected health information through authorization and supervision procedures.",
+      "title": "Clearance of workforce members",
+      "text": "Follow procedures to decide whether the access that a workforce member has to electronic protected health information is appropriate.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -214,8 +220,8 @@
     {
       "id": "164.308(a)(3)(ii)(C)",
       "force": "mandatory",
-      "title": "§ 164.308(a)(3)(ii)(C) Security Rule clause",
-      "text": "Terminate access when a workforce member leaves or no longer needs it.",
+      "title": "End of workforce access",
+      "text": "Follow procedures to end access to electronic protected health information when a workforce member’s employment or other arrangement ends, or when clearance finds that the access is not appropriate.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -233,7 +239,7 @@
     {
       "id": "164.308(a)(4)(i)",
       "force": "mandatory",
-      "title": "§ 164.308(a)(4)(i) Security Rule clause",
+      "title": "Rules for authorizing access",
       "text": "Implement policies and procedures for authorizing access to electronic protected health information.",
       "subjects": [
         "electronic-protected-health-information"
@@ -245,14 +251,15 @@
       },
       "expectedOutputs": [
         "ephi-access-control",
-        "security-controls"
+        "security-controls",
+        "written-procedure"
       ]
     },
     {
       "id": "164.308(a)(4)(ii)(A)",
       "force": "mandatory",
-      "title": "§ 164.308(a)(4)(ii)(A) Security Rule clause",
-      "text": "When a clearinghouse is part of a larger organization, protect its electronic protected health information from unauthorized access by that organization.",
+      "title": "Separation of a clearinghouse from its larger organization",
+      "text": "When a clearinghouse is part of a larger organization, follow policies and procedures that protect its electronic protected health information from unauthorized access by that organization.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -262,13 +269,14 @@
         "implementation": "required"
       },
       "expectedOutputs": [
-        "ephi-access-control"
+        "ephi-access-control",
+        "written-procedure"
       ]
     },
     {
       "id": "164.308(a)(4)(ii)(B)",
       "force": "mandatory",
-      "title": "§ 164.308(a)(4)(ii)(B) Security Rule clause",
+      "title": "Granting of access",
       "text": "Establish policies and procedures for granting access to electronic protected health information through appropriate system resources.",
       "subjects": [
         "electronic-protected-health-information"
@@ -286,7 +294,7 @@
     {
       "id": "164.308(a)(4)(ii)(C)",
       "force": "mandatory",
-      "title": "§ 164.308(a)(4)(ii)(C) Security Rule clause",
+      "title": "Setup and change of access rights",
       "text": "Establish, document, review, and modify users’ access rights under the organization’s access authorization policies.",
       "subjects": [
         "electronic-protected-health-information"
@@ -304,7 +312,7 @@
     {
       "id": "164.308(a)(5)(i)",
       "force": "mandatory",
-      "title": "§ 164.308(a)(5)(i) Security Rule clause",
+      "title": "Security training for the whole workforce",
       "text": "Implement a security awareness and training program for workforce members, including management.",
       "subjects": [
         "electronic-protected-health-information"
@@ -322,7 +330,7 @@
     {
       "id": "164.308(a)(5)(ii)(A)",
       "force": "mandatory",
-      "title": "§ 164.308(a)(5)(ii)(A) Security Rule clause",
+      "title": "Regular reminders about security",
       "text": "Provide periodic security reminders to the workforce.",
       "subjects": [
         "electronic-protected-health-information"
@@ -339,8 +347,8 @@
     {
       "id": "164.308(a)(5)(ii)(B)",
       "force": "mandatory",
-      "title": "§ 164.308(a)(5)(ii)(B) Security Rule clause",
-      "text": "Protect against, detect, and report malicious software.",
+      "title": "Defense against malicious software",
+      "text": "Follow procedures to protect against, detect, and report malicious software.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -350,14 +358,15 @@
         "implementation": "addressable"
       },
       "expectedOutputs": [
-        "security-controls"
+        "security-controls",
+        "written-procedure"
       ]
     },
     {
       "id": "164.308(a)(5)(ii)(C)",
       "force": "mandatory",
-      "title": "§ 164.308(a)(5)(ii)(C) Security Rule clause",
-      "text": "Monitor log-in attempts and report discrepancies.",
+      "title": "Watch over log-in attempts",
+      "text": "Follow procedures to monitor log-in attempts and report discrepancies.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -368,14 +377,15 @@
       },
       "expectedOutputs": [
         "audit-logging",
-        "security-controls"
+        "security-controls",
+        "written-procedure"
       ]
     },
     {
       "id": "164.308(a)(5)(ii)(D)",
       "force": "mandatory",
-      "title": "§ 164.308(a)(5)(ii)(D) Security Rule clause",
-      "text": "Establish and change passwords as needed to support access security.",
+      "title": "Handling of passwords",
+      "text": "Follow procedures for making, changing, and protecting passwords.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -393,8 +403,8 @@
     {
       "id": "164.308(a)(6)(i)",
       "force": "mandatory",
-      "title": "§ 164.308(a)(6)(i) Security Rule clause",
-      "text": "Identify and respond to suspected or known security incidents, mitigate harmful effects, and document outcomes.",
+      "title": "Policies for security incidents",
+      "text": "Adopt and follow policies and procedures for dealing with security incidents.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -411,8 +421,8 @@
     {
       "id": "164.308(a)(6)(ii)",
       "force": "mandatory",
-      "title": "§ 164.308(a)(6)(ii) Security Rule clause",
-      "text": "Establish and implement procedures for responding to and reporting security incidents.",
+      "title": "Response to security incidents",
+      "text": "Identify suspected or known security incidents and respond to them, reduce known harmful effects as far as practicable, and document each incident and its outcome.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -422,14 +432,13 @@
         "implementation": "required"
       },
       "expectedOutputs": [
-        "audit-logging",
-        "written-procedure"
+        "security-incident-records"
       ]
     },
     {
       "id": "164.308(a)(7)(i)",
       "force": "mandatory",
-      "title": "§ 164.308(a)(7)(i) Security Rule clause",
+      "title": "Policies for emergencies",
       "text": "Establish policies and procedures for responding to emergencies that damage systems containing electronic protected health information.",
       "subjects": [
         "electronic-protected-health-information"
@@ -447,8 +456,8 @@
     {
       "id": "164.308(a)(7)(ii)(A)",
       "force": "mandatory",
-      "title": "§ 164.308(a)(7)(ii)(A) Security Rule clause",
-      "text": "Maintain retrievable exact copies of electronic protected health information.",
+      "title": "Backup copies of information",
+      "text": "Follow procedures to create and maintain retrievable exact copies of electronic protected health information.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -458,14 +467,15 @@
         "implementation": "required"
       },
       "expectedOutputs": [
-        "security-controls"
+        "security-controls",
+        "written-procedure"
       ]
     },
     {
       "id": "164.308(a)(7)(ii)(B)",
       "force": "mandatory",
-      "title": "§ 164.308(a)(7)(ii)(B) Security Rule clause",
-      "text": "Restore lost data and information after an emergency.",
+      "title": "Recovery of lost data",
+      "text": "Follow procedures to restore lost data.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -475,14 +485,15 @@
         "implementation": "required"
       },
       "expectedOutputs": [
-        "security-controls"
+        "security-controls",
+        "written-procedure"
       ]
     },
     {
       "id": "164.308(a)(7)(ii)(C)",
       "force": "mandatory",
-      "title": "§ 164.308(a)(7)(ii)(C) Security Rule clause",
-      "text": "Continue critical business processes while protecting electronic protected health information during an emergency.",
+      "title": "Critical work during an emergency",
+      "text": "Follow procedures to continue critical business processes and protect electronic protected health information while operating in emergency mode.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -492,14 +503,15 @@
         "implementation": "required"
       },
       "expectedOutputs": [
-        "security-controls"
+        "security-controls",
+        "written-procedure"
       ]
     },
     {
       "id": "164.308(a)(7)(ii)(D)",
       "force": "mandatory",
-      "title": "§ 164.308(a)(7)(ii)(D) Security Rule clause",
-      "text": "Test and revise emergency procedures periodically.",
+      "title": "Tests of contingency plans",
+      "text": "Follow procedures to test contingency plans periodically and to revise them.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -516,8 +528,8 @@
     {
       "id": "164.308(a)(7)(ii)(E)",
       "force": "mandatory",
-      "title": "§ 164.308(a)(7)(ii)(E) Security Rule clause",
-      "text": "Assess the criticality of applications containing electronic protected health information.",
+      "title": "Criticality of applications and data",
+      "text": "Assess how critical specific applications and data are compared with each other, as input for the other parts of the contingency plan.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -533,8 +545,8 @@
     {
       "id": "164.308(a)(8)",
       "force": "mandatory",
-      "title": "§ 164.308(a)(8) Security Rule clause",
-      "text": "Periodically evaluate security policies, procedures, and technical and nontechnical measures.",
+      "title": "Periodic evaluation of security",
+      "text": "Evaluate periodically, with technical and nontechnical methods, how far security policies and procedures meet the Security Rule: first against its standards, then after environmental or operational changes that affect security.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -551,8 +563,8 @@
     {
       "id": "164.308(b)",
       "force": "mandatory",
-      "title": "§ 164.308(b) Security Rule clause",
-      "text": "Obtain satisfactory assurances from business associates that they will safeguard electronic protected health information.",
+      "title": "Assurances from business associates and subcontractors",
+      "text": "Before another party handles electronic protected health information for you, obtain satisfactory assurances that it will safeguard the information. A covered entity obtains them from its business associates, and a business associate from its subcontractors.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -568,7 +580,7 @@
     {
       "id": "164.308(b)(3)",
       "force": "mandatory",
-      "title": "§ 164.308(b)(3) Security Rule clause",
+      "title": "Written contract for the assurances",
       "text": "Document satisfactory assurances through a written contract or other arrangement.",
       "subjects": [
         "electronic-protected-health-information"
@@ -585,8 +597,8 @@
     {
       "id": "164.310(a)(1)",
       "force": "mandatory",
-      "title": "§ 164.310(a)(1) Security Rule clause",
-      "text": "Limit physical access to facilities while ensuring authorized access is permitted.",
+      "title": "Physical access to systems and facilities",
+      "text": "Follow policies and procedures that limit physical access to electronic information systems and the facilities that house them, while ensuring authorized access is permitted.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -596,13 +608,14 @@
         "implementation": "required"
       },
       "expectedOutputs": [
-        "security-controls"
+        "security-controls",
+        "written-procedure"
       ]
     },
     {
       "id": "164.310(a)(2)(i)",
       "force": "mandatory",
-      "title": "§ 164.310(a)(2)(i) Security Rule clause",
+      "title": "Facility access during recovery",
       "text": "Establish procedures for facility access that support restoration after an emergency or other occurrence.",
       "subjects": [
         "electronic-protected-health-information"
@@ -620,7 +633,7 @@
     {
       "id": "164.310(a)(2)(ii)",
       "force": "mandatory",
-      "title": "§ 164.310(a)(2)(ii) Security Rule clause",
+      "title": "Protection of the facility and its equipment",
       "text": "Establish facility security plans and safeguards against unauthorized physical access, tampering, and theft.",
       "subjects": [
         "electronic-protected-health-information"
@@ -638,8 +651,8 @@
     {
       "id": "164.310(a)(2)(iii)",
       "force": "mandatory",
-      "title": "§ 164.310(a)(2)(iii) Security Rule clause",
-      "text": "Control and validate access to facilities based on a person’s role or function.",
+      "title": "Facility access by role",
+      "text": "Control and validate access to facilities based on a person’s role or function. Include visitors, and access to software programs for testing and revision.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -656,7 +669,7 @@
     {
       "id": "164.310(a)(2)(iv)",
       "force": "mandatory",
-      "title": "§ 164.310(a)(2)(iv) Security Rule clause",
+      "title": "Records of facility repairs",
       "text": "Document security-related repairs and modifications to facility components such as hardware, walls, doors, and locks.",
       "subjects": [
         "electronic-protected-health-information"
@@ -674,7 +687,7 @@
     {
       "id": "164.310(b)",
       "force": "mandatory",
-      "title": "§ 164.310(b) Security Rule clause",
+      "title": "Use of workstations",
       "text": "Implement policies and procedures for workstation use that protect electronic protected health information.",
       "subjects": [
         "electronic-protected-health-information"
@@ -692,7 +705,7 @@
     {
       "id": "164.310(c)",
       "force": "mandatory",
-      "title": "§ 164.310(c) Security Rule clause",
+      "title": "Physical protection of workstations",
       "text": "Implement physical safeguards for workstations that access electronic protected health information.",
       "subjects": [
         "electronic-protected-health-information"
@@ -709,8 +722,8 @@
     {
       "id": "164.310(d)(1)",
       "force": "mandatory",
-      "title": "§ 164.310(d)(1) Security Rule clause",
-      "text": "Implement policies and procedures for receipt, removal, and movement of electronic media containing protected health information.",
+      "title": "Movement of hardware and media",
+      "text": "Implement policies and procedures for receipt, removal, and movement of hardware and electronic media containing protected health information.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -720,13 +733,14 @@
         "implementation": "required"
       },
       "expectedOutputs": [
-        "security-controls"
+        "security-controls",
+        "written-procedure"
       ]
     },
     {
       "id": "164.310(d)(2)(i)",
       "force": "mandatory",
-      "title": "§ 164.310(d)(2)(i) Security Rule clause",
+      "title": "Disposal of information and media",
       "text": "Dispose of electronic protected health information and the media on which it is stored securely.",
       "subjects": [
         "electronic-protected-health-information"
@@ -744,7 +758,7 @@
     {
       "id": "164.310(d)(2)(ii)",
       "force": "mandatory",
-      "title": "§ 164.310(d)(2)(ii) Security Rule clause",
+      "title": "Erasure before media are used again",
       "text": "Remove electronic protected health information from electronic media before reuse.",
       "subjects": [
         "electronic-protected-health-information"
@@ -762,7 +776,7 @@
     {
       "id": "164.310(d)(2)(iii)",
       "force": "mandatory",
-      "title": "§ 164.310(d)(2)(iii) Security Rule clause",
+      "title": "Tracking of hardware and media",
       "text": "Maintain records of hardware and electronic media movements and responsible persons.",
       "subjects": [
         "electronic-protected-health-information"
@@ -780,8 +794,8 @@
     {
       "id": "164.310(d)(2)(iv)",
       "force": "mandatory",
-      "title": "§ 164.310(d)(2)(iv) Security Rule clause",
-      "text": "Create retrievable copies of electronic protected health information before moving equipment.",
+      "title": "Copy before equipment is moved",
+      "text": "When needed, make an exact, retrievable copy of electronic protected health information before moving equipment.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -797,7 +811,7 @@
     {
       "id": "164.312(a)(1)",
       "force": "mandatory",
-      "title": "§ 164.312(a)(1) Security Rule clause",
+      "title": "Technical limits on access",
       "text": "Implement technical policies and procedures that allow access only to authorized persons or software programs.",
       "subjects": [
         "electronic-protected-health-information"
@@ -809,13 +823,14 @@
       },
       "expectedOutputs": [
         "ephi-access-control",
-        "security-controls"
+        "security-controls",
+        "written-procedure"
       ]
     },
     {
       "id": "164.312(a)(2)(i)",
       "force": "mandatory",
-      "title": "§ 164.312(a)(2)(i) Security Rule clause",
+      "title": "Unique identity for each user",
       "text": "Assign a unique name or number to identify and track each user.",
       "subjects": [
         "electronic-protected-health-information"
@@ -832,7 +847,7 @@
     {
       "id": "164.312(a)(2)(ii)",
       "force": "mandatory",
-      "title": "§ 164.312(a)(2)(ii) Security Rule clause",
+      "title": "Access to information in an emergency",
       "text": "Establish procedures for obtaining necessary electronic protected health information during an emergency.",
       "subjects": [
         "electronic-protected-health-information"
@@ -850,7 +865,7 @@
     {
       "id": "164.312(a)(2)(iii)",
       "force": "mandatory",
-      "title": "§ 164.312(a)(2)(iii) Security Rule clause",
+      "title": "End of inactive sessions",
       "text": "Terminate an electronic session after a predetermined period of inactivity.",
       "subjects": [
         "electronic-protected-health-information"
@@ -868,7 +883,7 @@
     {
       "id": "164.312(a)(2)(iv)",
       "force": "mandatory",
-      "title": "§ 164.312(a)(2)(iv) Security Rule clause",
+      "title": "Encrypting and decrypting information",
       "text": "Encrypt and decrypt electronic protected health information as appropriate.",
       "subjects": [
         "electronic-protected-health-information"
@@ -885,7 +900,7 @@
     {
       "id": "164.312(b)",
       "force": "mandatory",
-      "title": "§ 164.312(b) Security Rule clause",
+      "title": "Recording and examining system activity",
       "text": "Implement mechanisms that record and examine activity in systems containing electronic protected health information.",
       "subjects": [
         "electronic-protected-health-information"
@@ -902,7 +917,7 @@
     {
       "id": "164.312(c)(1)",
       "force": "mandatory",
-      "title": "§ 164.312(c)(1) Security Rule clause",
+      "title": "Protection from alteration and destruction",
       "text": "Implement policies and procedures that protect electronic protected health information from improper alteration or destruction.",
       "subjects": [
         "electronic-protected-health-information"
@@ -913,13 +928,14 @@
         "implementation": "required"
       },
       "expectedOutputs": [
-        "security-controls"
+        "security-controls",
+        "written-procedure"
       ]
     },
     {
       "id": "164.312(c)(2)",
       "force": "mandatory",
-      "title": "§ 164.312(c)(2) Security Rule clause",
+      "title": "Confirmation that information is unaltered",
       "text": "Implement electronic mechanisms to confirm that electronic protected health information has not been improperly altered or destroyed.",
       "subjects": [
         "electronic-protected-health-information"
@@ -936,8 +952,8 @@
     {
       "id": "164.312(d)",
       "force": "mandatory",
-      "title": "§ 164.312(d) Security Rule clause",
-      "text": "Verify that a person or entity seeking access is who or what it claims to be.",
+      "title": "Identity check before access",
+      "text": "Follow procedures to verify that a person or entity seeking access is who or what it claims to be.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -948,13 +964,14 @@
       },
       "expectedOutputs": [
         "ephi-access-control",
-        "security-controls"
+        "security-controls",
+        "written-procedure"
       ]
     },
     {
       "id": "164.312(e)(1)",
       "force": "mandatory",
-      "title": "§ 164.312(e)(1) Security Rule clause",
+      "title": "Protection of information in transmission",
       "text": "Implement technical security measures against unauthorized access to electronic protected health information transmitted over communications networks.",
       "subjects": [
         "electronic-protected-health-information"
@@ -972,8 +989,8 @@
     {
       "id": "164.312(e)(2)(i)",
       "force": "mandatory",
-      "title": "§ 164.312(e)(2)(i) Security Rule clause",
-      "text": "Implement security measures to ensure electronic protected health information is not improperly modified during transmission.",
+      "title": "Detection of changes to transmitted information",
+      "text": "Implement security measures so that improper changes to electronically transmitted health information are detected, until the information is disposed of.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -990,7 +1007,7 @@
     {
       "id": "164.312(e)(2)(ii)",
       "force": "mandatory",
-      "title": "§ 164.312(e)(2)(ii) Security Rule clause",
+      "title": "Encryption of transmitted information",
       "text": "Implement a mechanism to encrypt electronic protected health information when appropriate during transmission.",
       "subjects": [
         "electronic-protected-health-information"
@@ -1008,8 +1025,8 @@
     {
       "id": "164.314(a)(1)",
       "force": "mandatory",
-      "title": "§ 164.314(a)(1) Security Rule clause",
-      "text": "Require business associate contracts and other arrangements to include applicable safeguards for electronic protected health information.",
+      "title": "Content rules for business associate contracts",
+      "text": "Make sure that each business associate contract or other arrangement meets the requirements of § 164.314(a)(2) that apply to it.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -1025,8 +1042,8 @@
     {
       "id": "164.314(a)(2)(i)",
       "force": "mandatory",
-      "title": "§ 164.314(a)(2)(i) Security Rule clause",
-      "text": "Require a business associate to comply with applicable safeguards, flow down those requirements to subcontractors, and report security incidents to the covered entity.",
+      "title": "What a business associate must promise",
+      "text": "Provide in the contract that the business associate complies with the Security Rule, binds its subcontractors to it by contract, and reports security incidents to the covered entity, including breaches of unsecured protected health information.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -1042,7 +1059,7 @@
     {
       "id": "164.314(a)(2)(ii)",
       "force": "mandatory",
-      "title": "§ 164.314(a)(2)(ii) Security Rule clause",
+      "title": "Other arrangement of a covered entity",
       "text": "A covered entity may use another arrangement that meets the referenced requirements in place of a business associate contract.",
       "subjects": [
         "electronic-protected-health-information"
@@ -1064,7 +1081,7 @@
     {
       "id": "164.314(a)(2)(iii)",
       "force": "mandatory",
-      "title": "§ 164.314(a)(2)(iii) Security Rule clause",
+      "title": "Contracts with subcontractors",
       "text": "Apply the applicable business associate contract requirements to agreements between a business associate and its subcontractors.",
       "subjects": [
         "electronic-protected-health-information"
@@ -1086,7 +1103,7 @@
     {
       "id": "164.316(a)",
       "force": "mandatory",
-      "title": "§ 164.316(a) Security Rule clause",
+      "title": "Policies and procedures for the whole rule",
       "text": "Implement reasonable and appropriate policies and procedures to comply with the Security Rule.",
       "subjects": [
         "electronic-protected-health-information"
@@ -1103,7 +1120,7 @@
     {
       "id": "164.316(b)(1)",
       "force": "mandatory",
-      "title": "§ 164.316(b)(1) Security Rule clause",
+      "title": "Written policies and records",
       "text": "Maintain written policies and procedures and written or electronic records of required actions and assessments.",
       "subjects": [
         "electronic-protected-health-information"
@@ -1120,7 +1137,7 @@
     {
       "id": "164.316(b)(2)(i)",
       "force": "mandatory",
-      "title": "§ 164.316(b)(2)(i) Security Rule clause",
+      "title": "Six-year retention of documentation",
       "text": "Retain required documentation for six years from creation or the date it was last in effect, whichever is later.",
       "subjects": [
         "electronic-protected-health-information"
@@ -1137,7 +1154,7 @@
     {
       "id": "164.316(b)(2)(ii)",
       "force": "mandatory",
-      "title": "§ 164.316(b)(2)(ii) Security Rule clause",
+      "title": "Documentation for those who need it",
       "text": "Make documentation available to those responsible for implementing the procedures to which it relates.",
       "subjects": [
         "electronic-protected-health-information"
@@ -1154,7 +1171,7 @@
     {
       "id": "164.316(b)(2)(iii)",
       "force": "mandatory",
-      "title": "§ 164.316(b)(2)(iii) Security Rule clause",
+      "title": "Review and update of documentation",
       "text": "Review and update documentation periodically and when environmental or operational changes affect security.",
       "subjects": [
         "electronic-protected-health-information"

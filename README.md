@@ -39,7 +39,7 @@ status for each shipped clause set and profile.
 | Clause set `us-congress/fdca-524b` | FD&C Act § 524B, 21 U.S.C. § 360n-2, source snapshot dated 2026-10-15 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | Clause set `us-fda/premarket-cybersecurity` | FDA, *Cybersecurity in Medical Devices: Quality Management System Considerations and Content of Premarket Submissions*, issued 2026-02-03 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | Clause set `us-fda/premarket-device-software` | FDA, *Content of Premarket Submissions for Device Software Functions*, issued 2023-06-14 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
-| Clause set `us-hhs/45-cfr-164-subpart-c` | 45 CFR Part 164 Subpart C, eCFR snapshot dated 2026-11-12 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| Clause set `us-hhs/45-cfr-164-subpart-c` | 45 CFR Part 164 Subpart C, eCFR snapshot dated 2026-12-21 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | Profile `fda-design-controls` | 21 CFR Part 820 (QMSR), eCFR snapshot dated 2026-11-12 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | Profile `us-fda-premarket-software` | FDA device-software guidance issued 2023-06-14; FDA medical-device cybersecurity guidance issued 2026-02-03; FD&C Act § 524B (21 U.S.C. § 360n-2), source snapshot dated 2026-10-15 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | Profile `us-fda-qmsr-design-release` | 21 CFR Part 820 (QMSR), eCFR snapshot dated 2026-11-12 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
@@ -65,9 +65,9 @@ its own evidence.
 With an older version, one customer document can show these clauses as
 "Compliant" although evidence is missing:
 
-- 30 clauses that must stay open, because another of their outputs accepts
+- 38 clauses that must stay open, because another of their outputs accepts
   no evidence yet, for example `524B(b)(2)` of the FD&C Act;
-- 11 clauses that need several customer documents.
+- 12 clauses that need several customer documents.
 
 An older version also shows 5 clauses as "Compliant" on a test run or a scan
 alone. That has nothing to do with the customer documents, and earlier versions
@@ -289,7 +289,7 @@ recorded decision that it is not reasonable and appropriate.
 
 | Clauses | Tool produces | You supply | Limits |
 | --- | --- | --- | --- |
-| 164.308 administrative | Nothing | Security controls, risk records, written procedures, audit-logging and access-control records | Mostly procedures |
+| 164.308 administrative | Nothing | Security controls, risk records, written procedures, audit-logging and access-control records, security incident records | Mostly procedures. 164.308(a)(4)(ii)(A) concerns only a clearinghouse in a larger organization, but the set binds it for everyone |
 | 164.310 physical | Nothing | Security controls, written procedures | Mostly procedures |
 | 164.312 technical | Health-data flow projection (`quire relations --health-data-flows`) | Access-control records, security controls, audit-logging records, procedures | Needs a declared architecture model |
 | 164.314, 164.316 | Nothing | Written procedures and documentation | Procedures only |
@@ -342,6 +342,37 @@ sections to too few users.
   `signature_method`; without it, 11.300(a) to (e) are unresolved.
 - With `electronic_signatures=used` and `signature_basis=non_biometric`, no
   outcome changes.
+
+### `us-hhs/45-cfr-164-subpart-c@2026-12-21`
+
+Replaces 2026-11-12. The regulation did not change, and no clause changes its
+force, its style or whom it binds. Every clause was compared with the
+regulation.
+
+- **Evidence under a wrong duty.** Three clauses carried the duty of another
+  clause. Check the evidence and dispositions that you filed under them, and
+  move what belongs elsewhere:
+
+  | Clause | The older text asked for | The regulation asks for |
+  | --- | --- | --- |
+  | 164.308(a)(3)(ii)(B) | authorization and supervision, which is 164.308(a)(3)(ii)(A) | a decision whether each person's access is appropriate |
+  | 164.308(a)(6)(i) | response to incidents and their documentation, which is 164.308(a)(6)(ii) | policies and procedures for security incidents |
+  | 164.308(a)(6)(ii) | procedures for incidents, which is 164.308(a)(6)(i) | response to incidents and their documentation |
+
+- **Incident records.** 164.308(a)(6)(ii) now expects
+  `security-incident-records`, a document that you supply, in place of
+  `audit-logging` and `written-procedure`.
+- **Risk reduction and security violations.** 164.308(a)(1)(i) asked for
+  measures against risks, which is 164.308(a)(1)(ii)(B). It asks for policies
+  and procedures against security violations.
+- **Procedures.** These clauses now also expect `written-procedure`, because
+  the regulation asks for procedures: 164.308(a)(1)(ii)(D), (a)(4)(i),
+  (a)(4)(ii)(A), (a)(5)(ii)(B), (a)(5)(ii)(C), (a)(7)(ii)(A) to (C),
+  164.310(a)(1), 164.310(d)(1), 164.312(a)(1), 164.312(c)(1) and 164.312(d).
+- **More complete texts.** Other texts left out part of their duty. The file
+  `tests/comparison/us-hhs-45-cfr-164-subpart-c-2026-12-21.tsv` in the
+  repository lists each correction.
+- Every clause has a title that names its subject.
 
 ## What the tool does not do
 
@@ -417,10 +448,13 @@ and `expected-diagnostic.txt`) to fail with its named diagnostic. `publish`
 runs `quire publish-check` on the module. `spec` validates `spec/` and the
 synthetic corpus in `tests/corpus/`. `signatures` checks which Part 11 clauses
 bind for which signatures against the recorded comparison with the regulation
-in `tests/comparison/`. The Cargo package is test-only: it is
+in `tests/comparison/`; `source_comparison` does the same for the subject, the
+duty, the style and the bound party of every HIPAA clause. The Cargo package is test-only: it is
 never published and is not in the npm package.
 
 When a clause changes, update its evaluation cases and review the TSV diff:
-it shows every outcome the change moves. CI (`.github/workflows/ci.yml`) runs
+it shows every outcome the change moves. When a clause set gets a new version,
+compare each clause with the source and record the result in
+`tests/comparison/`. CI (`.github/workflows/ci.yml`) runs
 the same targets and is dispatched manually; the release workflow runs
 `make publish-check` before publishing.
