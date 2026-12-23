@@ -34,6 +34,13 @@ sections:
       - set: {authority: us-fda, id: premarket-device-software, version: "2023-06-14"}
         ids: [VI.B]
     documents: [software-description, device-description]
+    clientProvided:
+      - id: software-description-details
+        description: >-
+          The tested software version, programming language, hardware
+          platform and operating system, the device features the software
+          controls, any off-the-shelf software and, for a machine learning
+          device, each model.
   - id: SW-RISK-FILE
     title: Risk Management File (including Hazard Analysis)
     clauses:
@@ -43,31 +50,37 @@ sections:
     clientProvided:
       - id: risk-management-report
         description: >-
-          The risk management report for the software.
+          The risk management report for the software, and the risk
+          assessment of any off-the-shelf software.
   - id: SW-SRS
     title: Software Requirements Specifications (SRS)
     clauses:
       - set: {authority: us-fda, id: premarket-device-software, version: "2023-06-14"}
         ids: [VI.D]
-    documents: [srs]
+    documents: [srs, trace-matrix]
   - id: SW-ARCHITECTURE
     title: System and Software Architecture Design (SAD) Chart
     clauses:
       - set: {authority: us-fda, id: premarket-device-software, version: "2023-06-14"}
         ids: [VI.E]
     documents: [architecture]
+    clientProvided:
+      - id: data-flow-and-users
+        description: >-
+          The data inputs and outputs, the flow of data and how users and
+          external products interact with the system, where the architecture
+          document does not show them.
   - id: SW-SDS
     title: Software Design Specifications (SDS)
     clauses:
       - set: {authority: us-fda, id: premarket-device-software, version: "2023-06-14"}
         ids: [VI.F.enhanced]
     documents: [software-design-specification]
-  - id: SW-TRACEABILITY
-    title: Traceability Analysis
-    clauses:
-      - set: {authority: us-fda, id: premarket-device-software, version: "2023-06-14"}
-        ids: [VI.D]
-    documents: [trace-matrix]
+    clientProvided:
+      - id: software-design-details
+        description: >-
+          The technical design details of how the software functions and how
+          the design implements the software requirements.
   - id: SW-LIFE-CYCLE
     title: Software Life Cycle Process Description / Development, Configuration Management and Maintenance Practices
     clauses:
@@ -93,7 +106,9 @@ sections:
           A summary of unit, integration and system testing, and the
           system-level protocol and report with expected results, observed
           results and pass or fail. At the enhanced level, also the unit and
-          integration protocols and reports.
+          integration protocols and reports. Where they apply, the testing
+          of off-the-shelf software and of each hardware configuration and
+          operating system.
   - id: SW-VERSION-HISTORY
     title: Software Version / Revision Level History
     clauses:
@@ -105,13 +120,19 @@ sections:
         description: >-
           A table of every tested version with its date, version number and
           changes since the previous tested version, ending with the
-          released version.
+          released version and its differences from the tested one.
   - id: SW-ANOMALIES
     title: Unresolved Software Anomalies
     clauses:
       - set: {authority: us-fda, id: premarket-device-software, version: "2023-06-14"}
         ids: [VI.J]
     documents: [anomalies]
+    clientProvided:
+      - id: anomaly-analysis
+        description: >-
+          For each unresolved anomaly, a description, the root cause, how it
+          was discovered and the outcome of its evaluation, including
+          effects on use.
   - id: CS-RISK-REPORT
     title: Cybersecurity, Risk Management - Report
     clauses:
@@ -130,6 +151,10 @@ sections:
       - set: {authority: us-fda, id: premarket-cybersecurity, version: "2026-02-03"}
         ids: [V.A.1]
     documents: [threat-model]
+    clientProvided:
+      - id: threat-methodology-rationale
+        description: >-
+          The rationale for the threat modeling method chosen.
   - id: CS-RISK-ASSESSMENT
     title: Cybersecurity, Risk Management - Cybersecurity Risk Assessment
     clauses:
@@ -244,8 +269,9 @@ sections:
       - id: security-test-reports
         description: >-
           Reports of security testing, including threat mitigation,
-          vulnerability and penetration testing, with any third-party report
-          and the assessment of its findings.
+          vulnerability and penetration testing, with the boundary analysis
+          and its rationale, who tested and how independent they were, any
+          third-party report and the assessment of the findings.
   - id: CS-MANAGEMENT-PLAN
     title: Cybersecurity, Cybersecurity Management Plan
     clauses:
@@ -254,6 +280,15 @@ sections:
       - set: {authority: us-congress, id: fdca-524b, version: "2026-10-15"}
         ids: [524B(b)(1), 524B(b)(2), 524B(b)(2)(A), 524B(b)(2)(B)]
     documents: [vulnerability-management-plan]
+    clientProvided:
+      - id: management-plan-elements
+        description: >-
+          Where the plan does not already state them: who is responsible;
+          monitoring sources, methods and frequency, including the CISA
+          Known Exploited Vulnerabilities catalog; periodic security
+          testing; patch timelines with their justification; update
+          processes; patching capability; coordinated disclosure; and how
+          customers learn of updates.
   - id: IOP-INTERFACE
     title: Interoperability, Risk Assessment / Verification and Validation
     clientProvided:

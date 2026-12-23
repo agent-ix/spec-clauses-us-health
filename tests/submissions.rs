@@ -484,34 +484,159 @@ fn the_npm_package_ships_its_module_profiles() {
     ));
 }
 
-/// The eSTAR 7.1 attachment slots, in the order of the form.
-const ESTAR_SLOTS: [&str; 26] = [
-    "SW-DOC-LEVEL",
-    "SW-DESCRIPTION",
-    "SW-RISK-FILE",
-    "SW-SRS",
-    "SW-ARCHITECTURE",
-    "SW-SDS",
-    "SW-TRACEABILITY",
-    "SW-LIFE-CYCLE",
-    "SW-TESTING",
-    "SW-VERSION-HISTORY",
-    "SW-ANOMALIES",
-    "CS-RISK-REPORT",
-    "CS-THREAT-MODEL",
-    "CS-RISK-ASSESSMENT",
-    "CS-SBOM",
-    "CS-SUPPORT",
-    "CS-VULNERABILITY-ASSESSMENT",
-    "CS-UNCONTROLLED-CURRENT",
-    "CS-UNCONTROLLED-REMEDIATED",
-    "CS-ANOMALIES",
-    "CS-METRICS",
-    "CS-CONTROLS",
-    "CS-ARCHITECTURE-VIEWS",
-    "CS-TESTING",
-    "CS-MANAGEMENT-PLAN",
-    "IOP-INTERFACE",
+/// The eSTAR 7.1 attachment slots shown to an FDA submission, in form order:
+/// (section id, title, documents, client-provided item ids).
+const ESTAR_SLOTS: [(&str, &str, &str, &str); 25] = [
+    (
+        "SW-DOC-LEVEL",
+        "Documentation Level Evaluation",
+        "documentation-level-decision",
+        "",
+    ),
+    (
+        "SW-DESCRIPTION",
+        "Software/Firmware Description",
+        "software-description, device-description",
+        "software-description-details",
+    ),
+    (
+        "SW-RISK-FILE",
+        "Risk Management File (including Hazard Analysis)",
+        "risk-management-plan, risk-management",
+        "risk-management-report",
+    ),
+    (
+        "SW-SRS",
+        "Software Requirements Specifications (SRS)",
+        "srs, trace-matrix",
+        "",
+    ),
+    (
+        "SW-ARCHITECTURE",
+        "System and Software Architecture Design (SAD) Chart",
+        "architecture",
+        "data-flow-and-users",
+    ),
+    (
+        "SW-SDS",
+        "Software Design Specifications (SDS)",
+        "software-design-specification",
+        "software-design-details",
+    ),
+    (
+        "SW-LIFE-CYCLE",
+        "Software Life Cycle Process Description / Development, Configuration Management and Maintenance Practices",
+        "",
+        "development-practices",
+    ),
+    (
+        "SW-TESTING",
+        "Software Testing as Part of Verification and Validation",
+        "verification-report",
+        "test-protocols-and-reports",
+    ),
+    (
+        "SW-VERSION-HISTORY",
+        "Software Version / Revision Level History",
+        "release-record",
+        "tested-version-history",
+    ),
+    (
+        "SW-ANOMALIES",
+        "Unresolved Software Anomalies",
+        "anomalies",
+        "anomaly-analysis",
+    ),
+    (
+        "CS-RISK-REPORT",
+        "Cybersecurity, Risk Management - Report",
+        "",
+        "security-risk-management-report",
+    ),
+    (
+        "CS-THREAT-MODEL",
+        "Cybersecurity, Risk Management - Threat Model",
+        "threat-model",
+        "threat-methodology-rationale",
+    ),
+    (
+        "CS-RISK-ASSESSMENT",
+        "Cybersecurity, Risk Management - Cybersecurity Risk Assessment",
+        "",
+        "security-risk-assessment",
+    ),
+    (
+        "CS-SBOM",
+        "Cybersecurity, Risk Management - Software Bill of Materials (SBOM)",
+        "",
+        "sbom",
+    ),
+    (
+        "CS-SUPPORT",
+        "Cybersecurity, Risk Management - Software Level of Support and End-of-Support Date",
+        "soup",
+        "support-justification",
+    ),
+    (
+        "CS-VULNERABILITY-ASSESSMENT",
+        "Cybersecurity, Risk Management - Safety and Security Assessment of Component Vulnerabilities",
+        "",
+        "vulnerability-assessment",
+    ),
+    (
+        "CS-UNCONTROLLED-CURRENT",
+        "Cybersecurity, Vulnerabilities with Uncontrolled Risk - Current",
+        "",
+        "critical-vulnerability-statement",
+    ),
+    (
+        "CS-UNCONTROLLED-REMEDIATED",
+        "Cybersecurity, Vulnerabilities with Uncontrolled Risk - Remediated",
+        "",
+        "remediation-statement",
+    ),
+    (
+        "CS-ANOMALIES",
+        "Cybersecurity, Assessment of Unresolved Anomalies",
+        "anomalies",
+        "anomaly-security-assessment",
+    ),
+    (
+        "CS-METRICS",
+        "Cybersecurity, Cybersecurity Metrics",
+        "",
+        "cybersecurity-metrics",
+    ),
+    (
+        "CS-CONTROLS",
+        "Cybersecurity, Cybersecurity Controls",
+        "security-controls",
+        "security-control-categories",
+    ),
+    (
+        "CS-ARCHITECTURE-VIEWS",
+        "Cybersecurity, Architecture Views",
+        "",
+        "security-architecture-views",
+    ),
+    (
+        "CS-TESTING",
+        "Cybersecurity, Cybersecurity Testing",
+        "verification-report",
+        "security-test-reports",
+    ),
+    (
+        "CS-MANAGEMENT-PLAN",
+        "Cybersecurity, Cybersecurity Management Plan",
+        "vulnerability-management-plan",
+        "management-plan-elements",
+    ),
+    (
+        "IOP-INTERFACE",
+        "Interoperability, Risk Assessment / Verification and Validation",
+        "",
+        "interoperability-assessment",
+    ),
 ];
 
 /// The document kinds of Dossier 0.2.0 that the eSTAR profile may name.
@@ -552,12 +677,37 @@ fn documents(profile: &str) -> Vec<String> {
 /// Implements: FR-025-AC-1.
 fn the_estar_profile_lists_each_slot_once_in_form_order() {
     let text = read(ESTAR_PROFILE);
-    let ids: Vec<&str> = text
-        .lines()
-        .filter_map(|line| line.strip_prefix("  - id: "))
+    let found: Vec<(String, String, String, String)> = text
+        .split("\n  - id: ")
+        .skip(1)
+        .map(|section| {
+            let line = |prefix| {
+                section
+                    .lines()
+                    .filter_map(move |line| line.strip_prefix(prefix))
+            };
+            let id = section.lines().next().expect("section id");
+            let title = line("    title: ").next().expect("title");
+            let documents = line("    documents: [")
+                .next()
+                .map_or("", |rest| rest.trim_end_matches(']'));
+            let items: Vec<&str> = line("      - id: ").collect();
+            (
+                id.to_owned(),
+                title.to_owned(),
+                documents.to_owned(),
+                items.join(", "),
+            )
+        })
         .collect();
-    // The expected list has no repeats, so equality also proves unique ids.
-    assert_eq!(ids, ESTAR_SLOTS);
+    let expected: Vec<(String, String, String, String)> = ESTAR_SLOTS
+        .iter()
+        .map(|&(id, title, documents, items)| {
+            (id.into(), title.into(), documents.into(), items.into())
+        })
+        .collect();
+    // The expected list has no repeated id, so equality also proves unique ids.
+    assert_eq!(found, expected);
 }
 
 #[test]
@@ -566,12 +716,18 @@ fn the_estar_profile_names_only_declared_clauses() {
     let lists = clause_lists(ESTAR_PROFILE);
     let written = read(ESTAR_PROFILE).matches("ids: [").count();
     assert_eq!(lists.len(), written, "every clause list was read");
-    for (section, _, list_set, _, ids) in &lists {
+    for (section, authority, list_set, version, ids) in &lists {
         let (_, file) = SETS
             .iter()
             .chain([&FDCA_524B])
             .find(|(set, _)| set == list_set)
             .unwrap_or_else(|| panic!("{section} names unknown set {list_set}"));
+        let set: serde_json::Value = serde_json::from_str(&read(file)).expect("json");
+        assert_eq!(
+            [authority, list_set, version].map(String::as_str),
+            ["authority", "id", "version"].map(|key| set[key].as_str().expect(key)),
+            "{section} names a set that is not shipped"
+        );
         let declared = declared(file);
         for id in ids {
             assert!(declared.contains(id), "{list_set} does not declare {id}");

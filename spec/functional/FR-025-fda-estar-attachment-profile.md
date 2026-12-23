@@ -21,12 +21,13 @@ covers both.
 
 ## Behavior
 
-- The profile SHALL hold one section per attachment slot, in the order of the form.
+- The profile SHALL hold one section per attachment slot shown to an FDA submission, in the order of the form.
+- A slot that the form shows only to Health Canada or IMDRF SHALL have no section.
 - Each section title SHALL let a reader find the slot by its heading in the form.
 - Where a slot's content matches a section of `us-fda-premarket-software`, the section SHALL name the matching clauses and dossier documents.
 - Every clause named by `us-fda-premarket-software` SHALL be named by at least one section or be listed in the how-to as having no slot, with the reason.
 - A section SHALL name a dossier document only when the document answers the slot and Dossier 0.2.0 generates it.
-- Where a document does not fully answer a slot, the section SHALL name what the manufacturer supplies as `clientProvided`.
+- Where a document does not fully answer a slot, or does not print a fact that the form asks for, the section SHALL name what the manufacturer supplies as `clientProvided`.
 - The profile SHALL carry clause ids and short slot titles only, and SHALL NOT hold the form's questions.
 - The profile SHALL NOT state a documentation level, a cyber-device status, or that any section is satisfied.
 - The profile SHALL carry the `contextDecisions` entry of FR-022.
@@ -36,11 +37,12 @@ covers both.
 
 | ID | Criteria | Verification |
 |----|----------|--------------|
-| FR-025-AC-1 | Section ids are unique and are the slot list in form order. | Test |
-| FR-025-AC-2 | Every named clause is declared by its clause set. | Test |
+| FR-025-AC-1 | Section ids, titles, documents and client items equal the expected slot list, in form order. | Test |
+| FR-025-AC-2 | Every clause list names the authority, id and version of a shipped clause set, and only clauses that set declares. | Test |
 | FR-025-AC-3 | Every clause of `us-fda-premarket-software` is named here or listed in the how-to as having no slot. | Test |
 | FR-025-AC-4 | Every named document is one that Dossier 0.2.0 generates. | Test |
-| FR-025-AC-5 | A person fills the eSTAR form once with the exported files and confirms that the form accepts them and the layout suits. | Inspection |
+| FR-025-AC-5 | A person fills the eSTAR form once with the exported files and confirms that the form accepts them, that each document answers its slot and that the layout suits. | Inspection |
+| FR-025-AC-6 | The profile carries the `contextDecisions` entry of FR-022-AC-6. | Test |
 
 ## Dependencies
 
