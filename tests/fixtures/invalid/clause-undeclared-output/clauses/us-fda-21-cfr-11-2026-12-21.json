@@ -40,6 +40,12 @@
         "biometric"
       ]
     },
+    "non_biometric_signature_elements": {
+      "values": [
+        "used",
+        "not_used"
+      ]
+    },
     "signature_method": {
       "values": [
         "identification_code_password",
@@ -835,6 +841,11 @@
                 "op": "eq",
                 "dimension": "signature_method",
                 "value": "identification_code_password"
+              },
+              {
+                "op": "eq",
+                "dimension": "non_biometric_signature_elements",
+                "value": "used"
               }
             ]
           }

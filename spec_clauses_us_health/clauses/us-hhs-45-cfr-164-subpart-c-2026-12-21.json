@@ -457,7 +457,7 @@
       "id": "164.308(a)(7)(ii)(A)",
       "force": "mandatory",
       "title": "Backup copies of information",
-      "text": "Follow procedures to create and maintain retrievable exact copies of electronic protected health information.",
+      "text": "Establish and implement procedures to create and maintain retrievable exact copies of electronic protected health information.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -475,7 +475,7 @@
       "id": "164.308(a)(7)(ii)(B)",
       "force": "mandatory",
       "title": "Recovery of lost data",
-      "text": "Follow procedures to restore lost data.",
+      "text": "Establish, and implement as needed, procedures to restore lost data.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -493,7 +493,7 @@
       "id": "164.308(a)(7)(ii)(C)",
       "force": "mandatory",
       "title": "Critical work during an emergency",
-      "text": "Follow procedures to continue critical business processes and protect electronic protected health information while operating in emergency mode.",
+      "text": "Establish, and implement as needed, procedures to continue the critical business processes that protect the security of electronic protected health information while operating in emergency mode.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -511,7 +511,7 @@
       "id": "164.308(a)(7)(ii)(D)",
       "force": "mandatory",
       "title": "Tests of contingency plans",
-      "text": "Follow procedures to test contingency plans periodically and to revise them.",
+      "text": "Implement procedures to test and revise contingency plans periodically.",
       "subjects": [
         "electronic-protected-health-information"
       ],

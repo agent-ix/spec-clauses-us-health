@@ -223,7 +223,7 @@ that clause, not that nothing checks your records.
 
 Context: `system_type`, `electronic_signatures`,
 `handwritten_signatures_on_electronic_records`, `signature_basis`,
-`signature_method`, and for open systems one appropriateness choice per
+`non_biometric_signature_elements`, `signature_method`, and for open systems one appropriateness choice per
 paragraph of 11.10.
 
 11.50 and 11.70 bind for both kinds of signature. Answer
@@ -231,11 +231,11 @@ paragraph of 11.10.
 electronic record by hand, for example with a stylus on a signature pad.
 11.100 to 11.300 bind only for electronic signatures. The answers describe one
 system and one kind of electronic signature: if you have a closed and an open
-system, or biometric and other signatures, evaluate the set once for each. When
-one signature combines biometrics with an identification code and password,
-answer `signature_basis=biometric` and
-`signature_method=identification_code_password` in one evaluation: 11.200(a),
-11.200(b) and 11.300 then all bind.
+system, or biometric and other signatures, evaluate the set once for each. For
+a signature based on biometrics, `non_biometric_signature_elements` says whether
+it also has an element that is not, such as a badge or a password. With `used`,
+both 11.200(a) and 11.200(b) bind. Answer `not_used` only when biometrics are
+used alone.
 
 | Clauses | Tool produces | You supply | Limits |
 | --- | --- | --- | --- |
@@ -349,11 +349,15 @@ sections to too few users.
   `signature_method` alone. The older version said that it does not bind when
   `signature_basis=biometric`. If you answered `biometric`, state
   `signature_method`; without it, 11.300(a) to (e) are unresolved.
-- **Biometrics combined with a code and password.** 11.200(a) now also binds for
-  this combination, because FDA applies the requirements for each element
-  (62 FR 13459). The older version said that it does not bind when
-  `signature_basis=biometric`. Check that you have evidence for 11.200(a).
-  Without `signature_method`, 11.200(a) is unresolved.
+- **Biometrics combined with another element.** The older version said that
+  11.200(a) does not bind when `signature_basis=biometric`. FDA applies the
+  requirements for each element of a combined signature (62 FR 13459), so
+  11.200(a) also binds when the signature needs, for example, a fingerprint and
+  a badge or a password. If you answered `biometric`, your old answers alone
+  leave 11.200(a) unresolved, unless you also answered
+  `signature_method=identification_code_password`: then it binds. Add
+  `non_biometric_signature_elements` with `used` or `not_used`. With `used`, check
+  that you have evidence for 11.200(a).
 - With `electronic_signatures=used` and `signature_basis=non_biometric`, no
   outcome changes.
 
@@ -403,10 +407,10 @@ regulation.
   | 164.308(a)(5)(ii)(C) | The text and the expected outputs named no procedure. |
   | 164.308(a)(5)(ii)(D) | Left out the protection of passwords. |
   | 164.308(a)(7)(i) | Left out other occurrences than emergencies, and implementation as needed. |
-  | 164.308(a)(7)(ii)(A) | The text and the expected outputs named no procedure. |
-  | 164.308(a)(7)(ii)(B) | The text and the expected outputs named no procedure. |
-  | 164.308(a)(7)(ii)(C) | The text and the expected outputs named no procedure. |
-  | 164.308(a)(7)(ii)(D) | Named emergency procedures, which can be read as 164.312(a)(2)(ii). |
+  | 164.308(a)(7)(ii)(A) | Left out creating the copies. The text and the expected outputs named no procedure. |
+  | 164.308(a)(7)(ii)(B) | Was limited to emergencies and left out implementation as needed. The text and the expected outputs named no procedure. |
+  | 164.308(a)(7)(ii)(C) | Left out implementation as needed and which processes are meant: those that protect the information. The text and the expected outputs named no procedure. |
+  | 164.308(a)(7)(ii)(D) | Named emergency procedures in place of contingency plans, which can be read as 164.312(a)(2)(ii). |
   | 164.308(a)(7)(ii)(E) | Left out data and the purpose for the contingency plan. |
   | 164.308(a)(8) | Left out the measure of the evaluation: how far policies and procedures meet the rule. |
   | 164.308(b) | Covers (b)(1) for a covered entity and (b)(2) for a business associate; the text left out (b)(2). |
