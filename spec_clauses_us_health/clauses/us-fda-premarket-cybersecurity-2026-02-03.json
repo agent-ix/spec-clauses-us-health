@@ -26,7 +26,7 @@
   "outputCatalog": {
     "threat-model": {
       "kind": "record",
-      "description": "Product threat model and trust-boundary analysis, produced by `quoin dossier generate --doc threat-model` from `spec-objects-security` threat model records. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet."
+      "description": "Product threat model and trust-boundary analysis, generated from `spec-objects-security` threat model records. No accepted evidence: only the document generated from those records proves this, and this set names no evidence record kind for it yet."
     },
     "security-risk-assessment": {
       "kind": "document",
