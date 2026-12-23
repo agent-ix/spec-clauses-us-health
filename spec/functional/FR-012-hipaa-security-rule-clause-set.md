@@ -38,6 +38,10 @@ result, and what was corrected or remains open.
 - Each clause summary SHALL contain the duty words that the recorded comparison
   gives for its ID.
 - A clause summary SHALL NOT contain all the duty words of another ID.
+- A clause summary SHALL state every element of the duty in its paragraph.
+- A clause summary SHALL NOT add a limit that the paragraph does not have.
+- The update notes of the set in `README.md` SHALL name every clause that the
+  recorded comparison marks `corrected` or `open`.
 - Every listed clause SHALL use the style in the normative table. A standard
   with no implementation specification SHALL use style `required`.
 - Each clause SHALL encode the table's value in
@@ -90,6 +94,7 @@ result, and what was corrected or remains open.
 | FR-012-AC-9 | Every clause summary contains the duty words recorded for its ID. No summary contains all the duty words of another ID, so any two exchanged summaries fail. | Test |
 | FR-012-AC-10 | The style and the role applicability of every clause equal the style and the bound party recorded for its ID. | Test |
 | FR-012-AC-11 | Every clause that the recorded comparison marks as asking for procedures lists `written-procedure`; § 164.308(a)(6)(ii) lists `security-incident-records`; and `audit-logging` is listed for exactly §§ 164.308(a)(1)(ii)(D), 164.308(a)(5)(ii)(C), and 164.312(b). | Test |
+| FR-012-AC-12 | The section for this set version under "Check when you update" in `README.md` names the ID of every clause that the recorded comparison marks `corrected` or `open`. | Test |
 
 ## Dependencies
 
