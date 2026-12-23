@@ -17,7 +17,7 @@ description: >-
   The software documentation FDA's June 2023 device-software guidance asks a
   premarket submission to include, at the basic or enhanced documentation
   level, followed by the cybersecurity documentation of FDA's premarket
-  cybersecurity guidance. Each section lists the package documents that answer
+  cybersecurity guidance. Each section lists the generated documents that answer
   it and anything the manufacturer supplies outside Quoin.
 contextDecisions:
   - dimension: documentation_level

@@ -139,7 +139,7 @@ fn gaps_of_every_command(
     let generated = consumer(&work, "generate", &[]);
     let checked = consumer(&work, "check", &[]);
     git(&work, &["add", "dossier"]);
-    git(&work, &["commit", "-qm", "package documents"]);
+    git(&work, &["commit", "-qm", "generated documents"]);
     // Export compares the committed documents and reports their gaps before
     // it hands them to Quire, so the report does not depend on the converter.
     let quire = quire();

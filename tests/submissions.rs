@@ -89,7 +89,7 @@ fn declared(file: &str) -> Vec<String> {
         .collect()
 }
 
-/// The package documents and the client-provided item ids of each section.
+/// The generated documents and the client-provided item ids of each section.
 fn sections() -> BTreeMap<String, (Vec<String>, Vec<String>)> {
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
     let text = fs::read_to_string(root.join(PROFILE)).expect("profile");

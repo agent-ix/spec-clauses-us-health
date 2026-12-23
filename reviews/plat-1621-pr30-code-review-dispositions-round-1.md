@@ -16,7 +16,7 @@ type: Review
 
 At updated head `0a7419bf4ba7d208bb8b5b7b1e7ab72ed8ddb90c`, FND-001 through FND-004 are fixed. FND-005 remains open: `164.308(a)(5)(ii)(A)` has `styles.implementation: addressable` and only the `written-procedure` output, yet TC-084 puts it in `CUSTOMER_OWNED`, records `decision: delegated`, and asserts a tailored row. FR-012 Behavior says any other addressable discharge must be a human `accepted_risk` disposition, and FR-012-AC-4 rejects an alternate without `accepted_risk`. A delegated disposition is a non-direct discharge on that addressable clause, so the accepted report violates the existing requirement. FR-173-AC-13 rejects missing or invalid `scope_exclusion` fields; it does not change the M4 pack-specific rule. The current focused test passes on Quoin 0.35.0 while preserving the invalid result. This needs a Quoin-side conformance fix or a requirement-consistent test input before merge.
 
-Updated artifact: `/tmp/plat-1621-pr30-reviews/plat-1621-pr30-code-review.md`.
+Updated artifact: `plat-1621-pr30-code-review.md`.
 
 +++ [reviewer data]
 

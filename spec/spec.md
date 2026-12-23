@@ -649,7 +649,7 @@ through the Quire CLI pinned in `tools/package.json`:
 - `publish`: `quire publish-check` accepts the module.
 - `submissions`: the FDA submission profile names every clause of the two FDA
   guidance sets exactly once and nothing else, gives each enhanced-level clause
-  a section of its own, names the package documents that render the evidence in
+  a section of its own, names the generated documents that render the evidence in
   place of items the manufacturer supplies, and is in the npm package (FR-022).
 - `spec`: `quire validate` accepts `spec/**/*.md` and the Markdown of
   `tests/corpus/`.

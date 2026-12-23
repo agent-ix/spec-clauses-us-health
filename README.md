@@ -240,7 +240,7 @@ not declare `cyber_device`.
 
 ## What each clause set needs
 
-"Tool produces" lists outputs whose catalog entry names a package consumer, Quoin,
+"Tool produces" lists outputs whose catalog entry names the package consumer, Quoin,
 Quire or engineering-assurance command or capability. "You supply" lists everything
 else: records you author, documents, procedures and settings. The tool never
 fills these in.
