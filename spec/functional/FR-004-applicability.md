@@ -32,10 +32,12 @@ electronic signatures only (62 FR 13435, comment 15).
 - `handwritten_signatures_on_electronic_records` SHALL have unordered values
   `used`, `not_used`. It states whether anyone signs an electronic record by
   hand, for example with a stylus on a signature pad.
-- 11.50(a), 11.50(b), and 11.70 SHALL bind when either kind of signature is
-  `used`. They SHALL be not_binding only when both kinds are `not_used`, and
-  unresolved while one kind is `not_used` or not stated and the other is not
-  stated.
+- 11.50(a), 11.50(b), and 11.70 SHALL bind when `electronic_signatures` is `used`.
+  Their counterparts `11.50(a)-handwritten`, `11.50(b)-handwritten`, and
+  `11.70-handwritten` SHALL bind when
+  `handwritten_signatures_on_electronic_records` is `used`. Each is unresolved
+  while its own input is not stated. A clause expects every output it lists, so
+  the two kinds of signature have their own clauses and their own evidence.
 - `signature_basis` SHALL have unordered values `non_biometric`, `biometric`;
   11.200(b) requires biometric.
 - `non_biometric_signature_elements` SHALL have unordered values `used`,
@@ -69,9 +71,10 @@ electronic signatures only (62 FR 13435, comment 15).
 | FR-004-AC-4 | With `electronic_signatures=used,signature_method=identification_code_password`, 11.300 clauses bind for either `signature_basis` and without one; with `signature_method=other`, they are not_binding; without a method, they are unresolved for either basis. | Test |
 | FR-004-AC-5 | With an empty context, every clause evaluates unresolved. | Test |
 | FR-004-AC-6 | Every applicability expression conforms to `clause-set-v1`; no undeclared dimension or value is accepted. | Test |
-| FR-004-AC-7 | 11.50(a), 11.50(b), and 11.70 bind with handwritten signatures only, with electronic signatures only, and with both; they are not_binding with neither; and they are unresolved when one kind is `not_used` and the other is not stated, and when neither is stated. | Test |
+| FR-004-AC-7 | 11.50(a), 11.50(b), and 11.70 follow `electronic_signatures` alone, and their `-handwritten` counterparts follow `handwritten_signatures_on_electronic_records` alone: with handwritten signatures only the counterparts bind, with electronic only the three paragraphs bind, with both all six bind, and each is unresolved when its input is not stated. | Test |
 | FR-004-AC-8 | With handwritten signatures only, every 11.100–11.300 clause is not_binding; when `electronic_signatures`, `signature_basis` and `signature_method` are not stated, every one of them is unresolved, whatever is stated about handwritten signatures. | Test |
 | FR-004-AC-9 | With `electronic_signatures=used`, 11.200(a) binds with `signature_basis=non_biometric` for every method, with `signature_method=identification_code_password` for either basis and without one, and with `non_biometric_signature_elements=used` for either method and without one. With `signature_basis=biometric,signature_method=other`, it is unresolved until `non_biometric_signature_elements` is stated, and not_binding when that is `not_used`. 11.200(b) follows `signature_basis` alone. | Test |
+| FR-004-AC-10 | With handwritten signatures only, the binding signature clauses are exactly `11.50(a)-handwritten`, `11.50(b)-handwritten`, and `11.70-handwritten`, and every output each of them expects lists a producer. | Test |
 
 ## Dependencies
 

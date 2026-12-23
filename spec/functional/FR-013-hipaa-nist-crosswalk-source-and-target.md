@@ -21,7 +21,8 @@ normalized to the installed 5.2.0 catalog.
   source record without inventing an ID.
 - The record set SHALL contain every workbook row whose reference element is
   within §§ 164.308, 164.310, 164.312, 164.314(a), or 164.316. It SHALL NOT
-  contain a § 164.314(b) relationship. Implementations SHALL NOT infer an
+  contain a § 164.314(b) relationship. The workbook rows do not reference
+  § 164.306(e), which therefore has no relationship. Implementations SHALL NOT infer an
   additional relation from wording or fan out a parent-level element to child
   clauses.
 - Each normalized target SHALL resolve in the installed

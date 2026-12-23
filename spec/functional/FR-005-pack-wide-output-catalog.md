@@ -35,8 +35,9 @@ outside this requirement's enforceable scope.
   makes it. The effect on a clause's discharge SHALL NOT be a reason for the
   decision.
 - Typed records in the evaluated repository, the output of a command, and
-  signature or approval evidence SHALL NOT list `customer-artifact`. A pointer
-  to a document would bypass the check that proves them.
+  evidence of electronic signatures or approvals SHALL NOT list `customer-artifact`. A pointer
+  to a document would bypass the check that proves them. No command checks a
+  handwritten signature, so its evidence is a customer document.
 - `customer-artifact` shows that a named person supplied a described document
   and said where it is kept. It does not show that the content is adequate or
   unchanged.
@@ -59,6 +60,10 @@ Catalog; `README, You supply` is that column of the tables in `README.md`.
 
 | Output | Pack text | Where |
 |---|---|---|
+| `handwritten-signature-records` | Customer-provided evidence of how each handwritten signature executed to an electronic record shows its details and is linked to its record | catalog |
+| `security-measure-review-records` | Customer-provided records of each review of the security measures | catalog |
+| `security-evaluation-report` | Customer-provided report of the periodic technical and nontechnical evaluation | catalog |
+| `business-associate-contract` | Customer-provided business associate contract or other arrangement | catalog |
 | `access-control` | Access-control settings | README, You supply |
 | `additional-cybersecurity-requirement-records` | Customer-provided evidence of compliance with cybersecurity requirements FDA establishes by regulation under 524B(b)(4) | catalog |
 | `advisory-notice-records` | Customer-provided records of advisory notices and related actions | catalog |
