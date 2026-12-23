@@ -62,7 +62,7 @@ It does not determine whether a customer is legally compliant.
 The repository ships a clause-only quire module. Its manifest lists every pack
 set using module-relative paths in `clause_sets`; it declares no object types,
 archetypes, or edges. It contains the sets defined in this specification. The
-M1 set is `us-fda/21-cfr-11@2026-11-12`; the M4 set is
+M1 set is `us-fda/21-cfr-11@2026-12-21`; the M4 set is
 `us-hhs/45-cfr-164-subpart-c@2026-11-12`. Each version is the eCFR “up to date
 as of” date read for that snapshot. A later eCFR snapshot is a new set version,
 compared with `quire clauses diff`.
@@ -81,7 +81,9 @@ standard, including material incorporated by reference, is included or
 paraphrased.
 
 The Part 11 set uses `system_type` (`closed`, `open`),
-`electronic_signatures` (`used`, `not_used`), `signature_basis`
+`electronic_signatures` (`used`, `not_used`),
+`handwritten_signatures_on_electronic_records` (`used`, `not_used`),
+`signature_basis`
 (`non_biometric`, `biometric`), `signature_method`
 (`identification_code_password`, `other`). For each § 11.10 paragraph, the pack
 also declares an unordered
@@ -90,8 +92,10 @@ and `not_appropriate`. The signature method and each open-system applicability
 value are supplied by the user; the pack does not infer them. Section 11.10
 controls bind for closed systems. For open systems, each control remains
 unresolved until the user classifies that control as appropriate or not
-appropriate under § 11.30. Section 11.300 binds only for non-biometric
-signatures that the user classifies as using an identification-code/password
+appropriate under § 11.30. Sections 11.50 and 11.70 bind when electronic
+signatures or handwritten signatures executed to electronic records are used;
+§§ 11.100–11.300 concern electronic signatures only. Section 11.300 binds only
+for signatures that the user classifies as using an identification-code/password
 method. Applicability uses the existing
 `clause-set-v1` expression model. The Part 11 clause table below is normative
 for identifiers, applicability, and output names. The clause content ticket
@@ -117,19 +121,19 @@ catalog below. `all[...]` denotes the engine's `all` expression and each
 | `11.10(j)` | `any[eq system_type closed, all[eq system_type open, eq open_system_11_10_j_applicability appropriate]]` | `written-procedure` |
 | `11.10(k)` | `any[eq system_type closed, all[eq system_type open, eq open_system_11_10_k_applicability appropriate]]` | `access-control`, `audit-trail` |
 | `11.30` | `eq system_type open` | `signed-record`, `access-control` |
-| `11.50(a)` | `eq electronic_signatures used` | `signed-record`, `signer-registry`, `signature-meaning` |
-| `11.50(b)` | `eq electronic_signatures used` | `signed-record`, `audit-trail` |
-| `11.70` | `eq electronic_signatures used` | `signed-record` |
+| `11.50(a)` | `any[eq electronic_signatures used, eq handwritten_signatures_on_electronic_records used]` | `signed-record`, `signer-registry`, `signature-meaning` |
+| `11.50(b)` | `any[eq electronic_signatures used, eq handwritten_signatures_on_electronic_records used]` | `signed-record`, `audit-trail` |
+| `11.70` | `any[eq electronic_signatures used, eq handwritten_signatures_on_electronic_records used]` | `signed-record` |
 | `11.100(a)` | `eq electronic_signatures used` | `signer-registry` |
 | `11.100(b)` | `eq electronic_signatures used` | `signer-registry`, `approval-trail` |
 | `11.100(c)` | `eq electronic_signatures used` | `fda-certification-record` |
 | `11.200(a)` | `all[eq electronic_signatures used, eq signature_basis non_biometric]` | `signer-registry`, `access-control`, `written-procedure` |
 | `11.200(b)` | `all[eq electronic_signatures used, eq signature_basis biometric]` | `access-control`, `system-validation` |
-| `11.300(a)` | `all[eq electronic_signatures used, eq signature_basis non_biometric, eq signature_method identification_code_password]` | `signer-registry`, `access-control` |
-| `11.300(b)` | `all[eq electronic_signatures used, eq signature_basis non_biometric, eq signature_method identification_code_password]` | `written-procedure` |
-| `11.300(c)` | `all[eq electronic_signatures used, eq signature_basis non_biometric, eq signature_method identification_code_password]` | `written-procedure` |
-| `11.300(d)` | `all[eq electronic_signatures used, eq signature_basis non_biometric, eq signature_method identification_code_password]` | `access-control`, `written-procedure` |
-| `11.300(e)` | `all[eq electronic_signatures used, eq signature_basis non_biometric, eq signature_method identification_code_password]` | `system-validation` |
+| `11.300(a)` | `all[eq electronic_signatures used, eq signature_method identification_code_password]` | `signer-registry`, `access-control` |
+| `11.300(b)` | `all[eq electronic_signatures used, eq signature_method identification_code_password]` | `written-procedure` |
+| `11.300(c)` | `all[eq electronic_signatures used, eq signature_method identification_code_password]` | `written-procedure` |
+| `11.300(d)` | `all[eq electronic_signatures used, eq signature_method identification_code_password]` | `access-control`, `written-procedure` |
+| `11.300(e)` | `all[eq electronic_signatures used, eq signature_method identification_code_password]` | `system-validation` |
 
 Sections 11.1–11.3 establish scope, implementation, and definitions and are not
 clauses in this set. Paragraph IDs retain the CFR designator, including
@@ -599,6 +603,9 @@ through the Quire CLI pinned in `tools/package.json`:
   known evidence kind or a reason, the sets match the producer table, and only
   the reviewed customer documents list `customer-artifact` (FR-005-AC-5 to
   AC-8).
+- `signatures`: a table of signature answers and the outcome that each
+  condition in the recorded Part 11 comparison must have (FR-003-AC-6, FR-004-AC-4,
+  FR-004-AC-7, FR-004-AC-8).
 - `publish`: `quire publish-check` accepts the module.
 - `submissions`: the FDA submission profile names every clause of the two FDA
   guidance sets exactly once and nothing else, gives each enhanced-level clause
@@ -630,7 +637,10 @@ or by running the named tool by hand:
 ## References
 
 - Electronic Code of Federal Regulations, 21 CFR Part 11, Title 21 up to date
-  as of 2026-11-12: <https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-11>.
+  as of 2026-12-21: <https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-11>.
+- FDA, *Electronic Records; Electronic Signatures*, final rule, 62 FR 13430,
+  March 20, 1997: <https://www.govinfo.gov/content/pkg/FR-1997-03-20/html/97-6833.htm>.
+  Its preamble states which signatures §§ 11.50 and 11.100–11.300 cover.
 - FDA, *Part 11, Electronic Records; Electronic Signatures — Scope and
   Application* (2003). This public guidance may be cited for context, but is
   not an M1 set and no guidance text is incorporated here.
