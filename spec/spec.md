@@ -84,7 +84,8 @@ The Part 11 set uses `system_type` (`closed`, `open`),
 `electronic_signatures` (`used`, `not_used`),
 `handwritten_signatures_on_electronic_records` (`used`, `not_used`),
 `signature_basis`
-(`non_biometric`, `biometric`), `signature_method`
+(`non_biometric`, `biometric`),
+`non_biometric_signature_elements` (`used`, `not_used`), `signature_method`
 (`identification_code_password`, `other`). For each § 11.10 paragraph, the pack
 also declares an unordered
 `open_system_11_10_<letter>_applicability` dimension with values `appropriate`
@@ -96,8 +97,8 @@ appropriate under § 11.30. Sections 11.50 and 11.70 bind when electronic
 signatures or handwritten signatures executed to electronic records are used;
 §§ 11.100–11.300 concern electronic signatures only. Section 11.300 binds only
 for signatures that the user classifies as using an identification-code/password
-method. Section 11.200(a) also binds for those signatures when they are combined
-with biometrics. Applicability uses the existing
+method. Section 11.200(a) also binds when biometrics are combined with any
+element that is not based on biometrics. Applicability uses the existing
 `clause-set-v1` expression model. The Part 11 clause table below is normative
 for identifiers, applicability, and output names. The clause content ticket
 authors original concise summaries from the listed citations.
@@ -128,7 +129,7 @@ catalog below. `all[...]` denotes the engine's `all` expression and each
 | `11.100(a)` | `eq electronic_signatures used` | `signer-registry` |
 | `11.100(b)` | `eq electronic_signatures used` | `signer-registry`, `approval-trail` |
 | `11.100(c)` | `eq electronic_signatures used` | `fda-certification-record` |
-| `11.200(a)` | `all[eq electronic_signatures used, any[eq signature_basis non_biometric, eq signature_method identification_code_password]]` | `signer-registry`, `access-control`, `written-procedure` |
+| `11.200(a)` | `all[eq electronic_signatures used, any[eq signature_basis non_biometric, eq signature_method identification_code_password, eq non_biometric_signature_elements used]]` | `signer-registry`, `access-control`, `written-procedure` |
 | `11.200(b)` | `all[eq electronic_signatures used, eq signature_basis biometric]` | `access-control`, `system-validation` |
 | `11.300(a)` | `all[eq electronic_signatures used, eq signature_method identification_code_password]` | `signer-registry`, `access-control` |
 | `11.300(b)` | `all[eq electronic_signatures used, eq signature_method identification_code_password]` | `written-procedure` |

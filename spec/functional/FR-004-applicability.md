@@ -9,7 +9,7 @@ type: FR
 
 The set records system type, whether electronic signatures are used, whether
 handwritten signatures are executed to electronic records, the signature basis,
-the signature method, and the user's assessment of each § 11.10 control's
+whether a biometric signature has other elements too, the signature method, and the user's assessment of each § 11.10 control's
 applicability to an open system. A missing input remains unresolved. The set
 does not infer the open-system assessment or the signature method.
 
@@ -38,11 +38,16 @@ electronic signatures only (62 FR 13435, comment 15).
   stated.
 - `signature_basis` SHALL have unordered values `non_biometric`, `biometric`;
   11.200(b) requires biometric.
+- `non_biometric_signature_elements` SHALL have unordered values `used`,
+  `not_used`. It states whether a signature based on biometrics also has an
+  element that is not, for example a badge or a password.
 - 11.200(a) SHALL bind for an electronic signature when `signature_basis` is
-  `non_biometric`, and when `signature_method` is `identification_code_password`
-  whatever the basis. FDA states in the preamble that the requirements for each
-  element of a combined signature apply (62 FR 13459), so a code and password
-  used together with biometrics carry the duties of 11.200(a).
+  `non_biometric`, when `signature_method` is `identification_code_password`,
+  or when `non_biometric_signature_elements` is `used`. FDA states in the
+  preamble that the requirements for each element of a combined signature apply
+  (62 FR 13459).
+- 11.200(a) SHALL be not_binding for an electronic signature only when the user
+  answers `biometric`, `other` and `not_used`: biometrics are used alone.
 - `signature_method` SHALL have unordered values `identification_code_password`,
   `other`; a user SHALL supply this dimension before the set resolves 11.300.
   11.300 applies only when the supplied method is
@@ -50,9 +55,9 @@ electronic signatures only (62 FR 13435, comment 15).
   because § 11.300 names no exception for biometric signatures.
 - One evaluation describes one system and one kind of electronic signature. A
   user with several SHALL evaluate each of them. A signature that combines
-  biometrics with an identification code and password is one kind, with
+  biometrics with another element is one kind, with
   `signature_basis=biometric` and
-  `signature_method=identification_code_password`.
+  `non_biometric_signature_elements=used`.
 
 ## Acceptance Criteria
 
@@ -66,7 +71,7 @@ electronic signatures only (62 FR 13435, comment 15).
 | FR-004-AC-6 | Every applicability expression conforms to `clause-set-v1`; no undeclared dimension or value is accepted. | Test |
 | FR-004-AC-7 | 11.50(a), 11.50(b), and 11.70 bind with handwritten signatures only, with electronic signatures only, and with both; they are not_binding with neither; and they are unresolved when one kind is `not_used` and the other is not stated, and when neither is stated. | Test |
 | FR-004-AC-8 | With handwritten signatures only, every 11.100–11.300 clause is not_binding; when `electronic_signatures`, `signature_basis` and `signature_method` are not stated, every one of them is unresolved, whatever is stated about handwritten signatures. | Test |
-| FR-004-AC-9 | With `electronic_signatures=used`, 11.200(a) binds with `signature_basis=non_biometric` for every method, and with `signature_method=identification_code_password` for either basis and without one. With `signature_basis=biometric`, it is not_binding for `signature_method=other` and unresolved without a method. 11.200(b) follows `signature_basis` alone. | Test |
+| FR-004-AC-9 | With `electronic_signatures=used`, 11.200(a) binds with `signature_basis=non_biometric` for every method, with `signature_method=identification_code_password` for either basis and without one, and with `non_biometric_signature_elements=used` for either method and without one. With `signature_basis=biometric,signature_method=other`, it is unresolved until `non_biometric_signature_elements` is stated, and not_binding when that is `not_used`. 11.200(b) follows `signature_basis` alone. | Test |
 
 ## Dependencies
 
