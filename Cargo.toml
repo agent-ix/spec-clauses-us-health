@@ -20,6 +20,10 @@ name = "clauses"
 path = "tests/clauses.rs"
 
 [[test]]
+name = "accepted_evidence"
+path = "tests/accepted_evidence.rs"
+
+[[test]]
 name = "publish"
 path = "tests/publish.rs"
 
