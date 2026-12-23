@@ -16,7 +16,7 @@ use support::fixtures;
 #[trace("FR-023-AC-6")]
 fn the_installed_trace_profile_renders_with_its_labels() {
     let installation = Installation::new("trace-matrix");
-    let fixture = fixtures().join("fda-trace-dossier");
+    let fixture = fixtures().join("fda-trace-package");
     installation.install(&fixture.join("requirements-module"));
     let out = installation.repository().join("output");
     let generated = installation.run(

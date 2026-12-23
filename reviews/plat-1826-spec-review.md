@@ -9,7 +9,7 @@ review_set: subset
 
 ## Summary
 
-Ticket: PLAT-1826. Spec review, with integrity and EARS checks, of the FR-018 rewrite, the premarket VI table, the M2 output map, the US output catalog and TC-076. Context read: FR-014, FR-015 and FR-019, plus the review sources lane-E.md (FDA premarket coverage table) and the regulated-review "Dossier vs FDA premarket list" bullet. `quire validate` passes with one EARS warning (FND-002).
+Ticket: PLAT-1826. Spec review, with integrity and EARS checks, of the FR-018 rewrite, the premarket VI table, the M2 output map, the US output catalog and TC-076. Context read: FR-014, FR-015 and FR-019, plus the review sources: an FDA premarket coverage table and the regulated-review "package consumer vs FDA premarket list" bullet. `quire validate` passes with one EARS warning (FND-002).
 
 ## Verdict
 

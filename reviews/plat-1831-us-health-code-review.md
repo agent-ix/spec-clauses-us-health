@@ -16,7 +16,7 @@ Ticket: PLAT-1831. Reviewed `git diff origin/main...HEAD` at 57ebf933 (spec-clau
 **APPROVE.** No defects.
 
 - Versions: `npm view` against registry.npmjs.org reports quoin 0.36.10 and quire-cli 0.52.1 as the current releases.
-- Lockfile: every `resolved` URL in the file is `https://registry.npmjs.org/`, with no npm.ix or other private host. The diff changes only the two packages, their four platform optionals each, versions, and integrity hashes. No other entries change.
+- Lockfile: every `resolved` URL in the file is `https://registry.npmjs.org/`, with no private registry host. The diff changes only the two packages, their four platform optionals each, versions, and integrity hashes. No other entries change.
 - Removed block: it guarded only an exact version string, which is ceremony. Each test still calls `engine_tool("quoin")`, which runs `pytest.fail` when the CLI is missing. Each test also asserts `returncode == 0` on its first real quoin call (`module install`), so a missing or broken quoin still fails loudly. No spec FR or AC in FR-006, FR-007 or FR-019 to FR-021 requires a pinned toolchain version.
 - Style: ruff and black pass on the four touched files.
 

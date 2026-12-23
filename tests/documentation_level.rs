@@ -74,7 +74,7 @@ fn run(program: &mut Command, work: &Path, command: &str, extra: &[&str]) -> Out
 }
 
 /// Run the package consumer's `<command>` with the shipped profile and return its report.
-fn dossier(work: &Path, command: &str, extra: &[&str]) -> Value {
+fn consumer(work: &Path, command: &str, extra: &[&str]) -> Value {
     let program = std::env::var_os("PACKAGE_CONSUMER")
         .expect("set PACKAGE_CONSUMER; see `make test-package`");
     let output = run(&mut Command::new(program), work, command, extra);
@@ -136,14 +136,14 @@ fn gaps_of_every_command(
     git(&work, &["init", "-q"]);
     git(&work, &["add", "-A"]);
     git(&work, &["commit", "-qm", "records"]);
-    let generated = dossier(&work, "generate", &[]);
-    let checked = dossier(&work, "check", &[]);
+    let generated = consumer(&work, "generate", &[]);
+    let checked = consumer(&work, "check", &[]);
     git(&work, &["add", "dossier"]);
-    git(&work, &["commit", "-qm", "dossier"]);
+    git(&work, &["commit", "-qm", "generated documents"]);
     // Export compares the committed documents and reports their gaps before
     // it hands them to Quire, so the report does not depend on the converter.
     let quire = quire();
-    let exported = dossier(
+    let exported = consumer(
         &work,
         "export",
         &[

@@ -84,11 +84,12 @@ quoin module install github:agent-ix/spec-clauses-us-health//spec_clauses_us_hea
 
 ### The FDA premarket profile after version 0.4.0
 
-`us-fda-premarket-software` now names documents that Dossier renders from your
-records, where version 0.4.0 asked you to supply your own. It needs the first
-Dossier release after 0.2.0. The `configuration_management_plan` record needs
-`spec-objects-safety` 0.12.0 or later. Dossier 0.2.0 and earlier and
-Quoin refuse the whole profile and write nothing.
+`us-fda-premarket-software` now names documents that the package consumer renders
+from your records, where version 0.4.0 asked you to supply your own. It needs
+the first package consumer release after 0.2.0. The
+`configuration_management_plan` record needs `spec-objects-safety` 0.12.0 or
+later. Package consumer 0.2.0 and earlier and Quoin refuse the whole profile and
+write nothing.
 
 | Section | Version 0.4.0 asked you for | Now | What you do |
 | --- | --- | --- | --- |
@@ -239,8 +240,8 @@ not declare `cyber_device`.
 
 ## What each clause set needs
 
-"Tool produces" lists outputs whose catalog entry names a Dossier, Quoin, Quire
-or engineering-assurance command or capability. "You supply" lists everything
+"Tool produces" lists outputs whose catalog entry names the package consumer, Quoin,
+Quire or engineering-assurance command or capability. "You supply" lists everything
 else: records you author, documents, procedures and settings. The tool never
 fills these in.
 
@@ -316,9 +317,9 @@ do not depend on it.
 
 | Clauses | Tool produces | You supply | Limits |
 | --- | --- | --- | --- |
-| V.A to V.C | Threat model document (`dossier generate --doc threat-model`), cybersecurity risk assessment (`dossier generate --doc cybersecurity-risk-assessment`), data-flow findings (`quire relations --flow`), SBOM and component report, anomaly report, recorded test results (`quoin evidence record`) | Security `risk` and `control` records, architecture views document, dynamic and penetration test results | Threat model and assessment need your security records first |
+| V.A to V.C | Threat model document (the package consumer's `generate --doc threat-model`), cybersecurity risk assessment (the package consumer's `generate --doc cybersecurity-risk-assessment`), data-flow findings (`quire relations --flow`), SBOM and component report, anomaly report, recorded test results (`quoin evidence record`) | Security `risk` and `control` records, architecture views document, dynamic and penetration test results | Threat model and assessment need your security records first |
 | VI.B | Nothing | Vulnerability-management plan | Customer document |
-| VII.C | Cybersecurity risk assessment (`dossier generate --doc cybersecurity-risk-assessment`), anomaly report, data-flow findings, SBOM and component report, recorded test results | Vulnerability-management plan, description of your cybersecurity processes | Findings need a person's assessment |
+| VII.C | Cybersecurity risk assessment (the package consumer's `generate --doc cybersecurity-risk-assessment`), anomaly report, data-flow findings, SBOM and component report, recorded test results | Vulnerability-management plan, description of your cybersecurity processes | Findings need a person's assessment |
 
 ### FDA device-software guidance
 
@@ -327,7 +328,7 @@ the tool never assigns it.
 
 | Clauses | Tool produces | You supply | Limits |
 | --- | --- | --- | --- |
-| VI.A to VI.J | Risk summary (`quoin risk-summary`), verification records (`quire matrix`, `quoin evidence record`), release snapshot (`quoin release snapshot`), anomaly list (`quoin anomaly report`), lifecycle practices (`dossier generate --doc lifecycle-practices`), configuration management plan (`dossier generate --doc configuration-management-plan`) | Documentation-level statement, software description, requirements, architecture, design, procedures, `lifecycle_practices` and `configuration_management_plan` records, software maintenance plan | Enhanced-level clauses apply only if you declare it |
+| VI.A to VI.J | Risk summary (`quoin risk-summary`), verification records (`quire matrix`, `quoin evidence record`), release snapshot (`quoin release snapshot`), anomaly list (`quoin anomaly report`), lifecycle practices (the package consumer's `generate --doc lifecycle-practices`), configuration management plan (the package consumer's `generate --doc configuration-management-plan`) | Documentation-level statement, software description, requirements, architecture, design, procedures, `lifecycle_practices` and `configuration_management_plan` records, software maintenance plan | Enhanced-level clauses apply only if you declare it |
 
 ### HIPAA Security Rule
 
@@ -369,7 +370,7 @@ level missing on either side is a `context_decision_missing` gap. `generate` and
 `check` still finish when the levels differ. Both exit 1 for any gap, so read the
 gap list, not the exit status.
 
-The first Dossier release after 0.2.0 reads this profile. Dossier 0.2.0 and
+The first package consumer release after 0.2.0 reads this profile. Package consumer 0.2.0 and
 earlier and Quoin refuse it and write nothing: see
 [The FDA premarket profile after version 0.4.0](#the-fda-premarket-profile-after-version-040).
 

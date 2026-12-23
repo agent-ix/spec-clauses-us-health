@@ -17,7 +17,7 @@ type: Review
 ## Verification
 
 - `quire 0.45.0` (`engine 0.60.0`) validated `spec/**/*.md` with the installed `spec-artifacts-iso` and `spec-artifacts-process` modules; exit 0. It reported one existing grammar warning in the FDA guidance requirement on main (`FR-009-AC-5`, vague response verb `support`).
-- `/home/peter/dev/worktrees/locked-build.sh /home/peter/dev/worktrees/plat1612-review-fix/target pytest -q tests/test_clause_sets.py`; exit 0, 27 passed.
+- `pytest -q tests/test_clause_sets.py`; exit 0, 27 passed.
 - `git diff --check` passed after the review-fix changes.
 - No full build was run; the focused pytest check was required for this test assertion fix.
 

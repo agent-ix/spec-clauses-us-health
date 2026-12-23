@@ -67,7 +67,7 @@ sections:
       - id: design-and-development-evidence
         description: >-
           Design planning, review, transfer, and other quality-system evidence
-          not represented by the listed generated dossier documents.
+          not represented by the listed generated documents.
   - id: 820.10(d)
     title: Life-support device traceability
     clauses:

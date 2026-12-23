@@ -31,7 +31,7 @@ The focused test passes and the CI setup downloads the official Engineering Assu
 - Inspected `.github/workflows/ci.yml`, `spec/tests.md`, and `tests/test_m2_discharge.py` against PLAT-1588 AC1–5, PLAT-1575 AC4, FR-007, FR-016, FR-018, and neighboring Part 11 discharge tests.
 - Confirmed the release URL is the public Engineering Assurance v0.10.1 GitHub release asset. The CI workflow installs it directly in PATH; no executable is tracked and no checksum is pinned.
 - Confirmed Quoin's computed matrix marks the test function as a binder for FR-007-AC-2 and FR-007-AC-3. Those tags match the generated signed commit/tag, temporary signing key, and temporary evidence store behavior.
-- Re-ran the focused test through `/home/peter/dev/worktrees/locked-build.sh`: 1 passed.
+- Re-ran the focused test through the build lock script: 1 passed.
 - Ran the repository spec validation. It reports the pre-existing unknown `TestMatrix` type in `spec/tests.md` and the existing FR-009 vague-response advisory; the current Quire module does not register `TestMatrix`.
 - No production code changed, so Quoin gap-analysis was not applicable. No requirement statements changed, so spec sub-analyses were not applicable.
 
