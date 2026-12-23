@@ -49,9 +49,10 @@ through quoin's evaluation, never by the profile.
 | FR-022-AC-4 | `quoin dossier generate --submission us-fda-premarket-software` on a repository whose context sets `documentation_level: basic` shows the three enhanced sections as `does not apply`. | Inspection |
 | FR-022-AC-5 | Every clause in the three referenced sets appears exactly once under its own set identity, with output evidence mapped to a dossier document or client-provided item. | Test |
 | FR-022-AC-6 | The profile carries one `contextDecisions` entry: dimension `documentation_level`, document `documentation-level-decision`, record type `documentation_level_decision`, field `level`. | Test |
-| FR-022-AC-7 | When Quoin 0.46.0 runs the shipped profile and the decision record's `level` differs from the context's `documentation_level`, `dossier generate`, `check` and the `export` report carry a `context_decision_mismatch` gap on `DOS-PKG` naming both values. | Test |
+| FR-022-AC-7 | When Quoin 0.46.0 or the package consumer runs the shipped profile and the decision record's `level` differs from the context's `documentation_level`, `dossier generate`, `check` and the `export` report carry a `context_decision_mismatch` gap on `DOS-PKG` naming both values. | Test |
 | FR-022-AC-8 | When the two values are equal, the same run reports no context-decision gap. | Test |
 | FR-022-AC-9 | The README names the first Quoin and Dossier versions that read the mapping and states what Quoin 0.45.1 does with the profile. | Inspection |
+| FR-022-AC-10 | Every section holds exactly the clauses, documents and client-provided items of the reviewed list `tests/fixtures/submission-documents.tsv`; a section that loses or changes a document is refused. | Test |
 
 ## Dependencies
 

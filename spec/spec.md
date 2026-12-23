@@ -619,27 +619,43 @@ through the Quire CLI pinned in `tools/package.json`:
   a section of its own, and is in the npm package (FR-022).
 - `spec`: `quire validate` accepts `spec/**/*.md` and the Markdown of
   `tests/corpus/`.
+- `submission_documents`: every section of the FDA submission profile holds the
+  documents of the reviewed list (FR-022-AC-10).
+- `regulation_text`: the paragraphs and the words "Required" and "Addressable"
+  of the stored regulation text match the three regulation sets, and each
+  summary states the duty of its own paragraph (FR-026-AC-1 to AC-4).
+- `sources`: the version, title, identifier and address of the source of every
+  set match the reviewed list (FR-026-AC-5).
+- `crosswalk`: the NIST relationships of the HIPAA set are the rows of the
+  workbook, and their targets are controls of the NIST catalog (FR-013).
+- `handwritten_signatures`: Part 11 for a customer who signs electronic records
+  by hand (FR-004).
+
+`make test-package` runs three more suites with the package consumer, Quoin and
+Quire (FR-027). The person who releases the module runs it before the tag:
+
+- `discharge`: the requirements matrix after installation, for each set.
+- `trace_matrix`: the installed trace profile renders with its FDA labels
+  (FR-023-AC-6).
+- `documentation_level`: the checks of FR-022-AC-7 and AC-8, which `make test`
+  runs with the pinned Quoin.
+
+A test that waits for a correction carries `#[ignore]` with the ticket.
 
 These criteria were verified by the removed pytest suite and have no automated
 test now, because no Quire command observes them; they are kept by inspection
 or by running the named tool by hand:
 
-- Comparisons of the clause JSON with this specification's tables: set
-  identity, source and rights metadata (FR-002-AC-1, FR-003-AC-1,
-  FR-008-AC-1, FR-009-AC-1, FR-012-AC-1, FR-014-AC-1, FR-015-AC-1,
-  NFR-001-AC-2, NFR-001-M-1), output catalogs and their consistency across
-  sets (FR-005-AC-1 to AC-4, FR-010-AC-1 to AC-3, FR-018), the
-  documentation-level order (FR-015-AC-4) and the customer-owned inventory (FR-006-AC-1). The
-  evaluation cases pin clause ids, force and outputs as the engine reads them.
-- The published NIST relationship records in the HIPAA set (FR-013): target
-  resolution, relation values and rationales are not checked. The CPRT row
-  record `tests/fixtures/cprt-hipaa-nist-relationships.csv` stays as
-  provenance.
-- Quoin and engineering-assurance runs over the pack: `quoin module install`
-  (FR-001-AC-3), discharge and RMM rendering, and the signed-corpus
-  discharge tests (FR-006-AC-2, FR-006-AC-3, FR-007-AC-2 to AC-7,
-  FR-012-AC-4, FR-012-AC-5, the RMM half of FR-016-AC-3, FR-019, FR-020,
-  FR-021). `tests/corpus/` keeps its evidence for those runs.
+- Comparisons of the clause JSON with this specification's tables: rights
+  metadata (FR-002-AC-1, NFR-001-AC-2, NFR-001-M-1), output catalogs and their
+  consistency across sets (FR-005-AC-1 to AC-4, FR-010-AC-1 to AC-3, FR-018),
+  the documentation-level order (FR-015-AC-4) and the customer-owned inventory
+  (FR-006-AC-1). The evaluation cases pin clause ids, force and outputs as the
+  engine reads them.
+- The signed-corpus discharge tests (FR-007-AC-2 to AC-7), and the runs that
+  record facts for every clause with a corpus artifact (FR-006-AC-3,
+  FR-012-AC-4, FR-019-AC-2, FR-020-AC-5, FR-021-AC-2).
+  `tests/corpus/` keeps the evidence for them.
 
 ## References
 
