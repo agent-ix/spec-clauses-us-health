@@ -18,7 +18,7 @@ const COMPARISON: &str = "us-fda-21-cfr-11-2026-12-21.tsv";
 const CONDITIONS: [&str; 5] = [
     "any signature",
     "electronic signature",
-    "electronic signature without biometrics or with code and password",
+    "electronic signature with an element other than biometrics",
     "electronic signature with biometrics",
     "identification code with password",
 ];
@@ -38,6 +38,8 @@ const BIOMETRIC: &str = "signature_basis=biometric";
 const NON_BIOMETRIC: &str = "signature_basis=non_biometric";
 const CODE_AND_PASSWORD: &str = "signature_method=identification_code_password";
 const OTHER_METHOD: &str = "signature_method=other";
+const OTHER_ELEMENTS: &str = "non_biometric_signature_elements=used";
+const NO_OTHER_ELEMENTS: &str = "non_biometric_signature_elements=not_used";
 
 struct Case {
     name: &'static str,
@@ -94,8 +96,8 @@ const KINDS: [Case; 9] = [
     },
 ];
 
-/// How electronic signatures are made: basis and method.
-const METHODS: [Case; 8] = [
+/// How electronic signatures are made: basis, method and elements.
+const METHODS: [Case; 12] = [
     Case {
         name: "code and password",
         answers: &[ELECTRONIC, NON_BIOMETRIC, CODE_AND_PASSWORD],
@@ -122,9 +124,29 @@ const METHODS: [Case; 8] = [
         outcomes: [YES, YES, YES, NO, OPEN],
     },
     Case {
-        name: "biometrics, other method",
+        name: "biometrics, other method, other elements not stated",
         answers: &[ELECTRONIC, BIOMETRIC, OTHER_METHOD],
+        outcomes: [YES, YES, OPEN, YES, NO],
+    },
+    Case {
+        name: "fingerprint combined with a badge",
+        answers: &[ELECTRONIC, BIOMETRIC, OTHER_METHOD, OTHER_ELEMENTS],
+        outcomes: [YES, YES, YES, YES, NO],
+    },
+    Case {
+        name: "biometrics combined, method not stated",
+        answers: &[ELECTRONIC, BIOMETRIC, OTHER_ELEMENTS],
+        outcomes: [YES, YES, YES, YES, OPEN],
+    },
+    Case {
+        name: "biometrics alone",
+        answers: &[ELECTRONIC, BIOMETRIC, OTHER_METHOD, NO_OTHER_ELEMENTS],
         outcomes: [YES, YES, NO, YES, NO],
+    },
+    Case {
+        name: "biometrics alone, method not stated",
+        answers: &[ELECTRONIC, BIOMETRIC, NO_OTHER_ELEMENTS],
+        outcomes: [YES, YES, OPEN, YES, OPEN],
     },
     Case {
         name: "no biometrics, other method",
