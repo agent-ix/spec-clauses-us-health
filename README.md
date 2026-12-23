@@ -304,7 +304,7 @@ the tool never assigns it.
 Context: `hipaa_role` (`covered_entity` or `business_associate`),
 `clearinghouse_in_larger_organization` (`yes` or `no`) and
 `business_associate_arrangement` (`contract` or `other_arrangement`).
-The first affects only 164.314(a)(2)(ii) and (iii). The second affects only
+The first affects only 164.314(a)(2)(i), (ii) and (iii). The second affects only
 164.308(a)(4)(ii)(A), which binds a health care clearinghouse that is part of a
 larger organization. The third affects only a covered entity, at
 164.314(a)(2)(i) and (ii): answer `other_arrangement` when it relies on an
