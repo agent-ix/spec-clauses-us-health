@@ -24,6 +24,10 @@ name = "accepted_evidence"
 path = "tests/accepted_evidence.rs"
 
 [[test]]
+name = "signatures"
+path = "tests/signatures.rs"
+
+[[test]]
 name = "publish"
 path = "tests/publish.rs"
 
