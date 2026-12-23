@@ -542,6 +542,11 @@ profile, [FR-023](./functional/FR-023-fda-design-controls-trace-profile.md),
 provides module-owned labels and selectors for Quoin FR-253's generic trace
 view. It uses existing records and evidence and makes no compliance claim.
 
+A second FDA profile,
+[FR-025](./functional/FR-025-fda-estar-attachment-profile.md), follows the
+software, cybersecurity and interoperability attachment slots of FDA's eSTAR
+template, so each exported document has a slot.
+
 ### Upstream Contracts
 
 - `quire-rs` FR-073 and FR-083: clause-set model, validation, and publication
