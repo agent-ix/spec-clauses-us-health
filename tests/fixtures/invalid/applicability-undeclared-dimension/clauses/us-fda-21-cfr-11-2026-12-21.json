@@ -3,10 +3,10 @@
   "authority": "us-fda",
   "id": "21-cfr-11",
   "title": "21 CFR Part 11 electronic records and electronic signatures",
-  "version": "2026-11-12",
+  "version": "2026-12-21",
   "rights": {
     "structure": "citation_only",
-    "text": "licensed",
+    "text": "original",
     "clearance_ref": null,
     "licence": "Public domain: US federal regulation (17 U.S.C. 105)"
   },
@@ -23,6 +23,12 @@
       ]
     },
     "electronic_signatures": {
+      "values": [
+        "used",
+        "not_used"
+      ]
+    },
+    "handwritten_signatures_on_electronic_records": {
       "values": [
         "used",
         "not_used"
@@ -110,7 +116,10 @@
   "outputCatalog": {
     "system-validation": {
       "kind": "record",
-      "description": "Validation evidence for the toolchain's intended use."
+      "description": "Validation evidence for the toolchain's intended use.",
+      "producers": [
+        "customer-artifact"
+      ]
     },
     "verification-records": {
       "kind": "record",
@@ -121,39 +130,51 @@
     },
     "audit-trail": {
       "kind": "record",
-      "description": "Git history and signed-approval history produced by the `approval-trail` capability for the record."
+      "description": "Git history and signed-approval history produced by the `approval-trail` capability for the record. No accepted evidence: only a check of the signatures or approvals proves this, and this set names no evidence record kind for it yet."
     },
     "access-control": {
       "kind": "record",
-      "description": "Repository permission and branch-rule settings."
+      "description": "Repository permission and branch-rule settings.",
+      "producers": [
+        "customer-artifact"
+      ]
     },
     "written-procedure": {
       "kind": "procedure",
-      "description": "Customer-owned written procedure."
+      "description": "Customer-owned written procedure.",
+      "producers": [
+        "customer-artifact"
+      ]
     },
     "training-record": {
       "kind": "procedure",
-      "description": "Customer-owned training record."
+      "description": "Customer-owned training record.",
+      "producers": [
+        "customer-artifact"
+      ]
     },
     "signed-record": {
       "kind": "record",
-      "description": "Signed commits and tags verified by the `signature-verify` capability."
+      "description": "Signed commits and tags verified by the `signature-verify` capability. No accepted evidence: only a check of the signatures or approvals proves this, and this set names no evidence record kind for it yet."
     },
     "signer-registry": {
       "kind": "record",
-      "description": "Allowed-signers mapping from signing key to named person, read by the `approval-trail` capability."
+      "description": "Allowed-signers mapping from signing key to named person, read by the `approval-trail` capability. No accepted evidence: only a check of the signatures or approvals proves this, and this set names no evidence record kind for it yet."
     },
     "signature-meaning": {
       "kind": "record",
-      "description": "The `Signed-off-meaning:` trailer verified by the `approval-verify` capability."
+      "description": "The `Signed-off-meaning:` trailer verified by the `approval-verify` capability. No accepted evidence: only a check of the signatures or approvals proves this, and this set names no evidence record kind for it yet."
     },
     "approval-trail": {
       "kind": "record",
-      "description": "Signed approval history for a record produced by the `approval-trail` capability."
+      "description": "Signed approval history for a record produced by the `approval-trail` capability. No accepted evidence: only a check of the signatures or approvals proves this, and this set names no evidence record kind for it yet."
     },
     "fda-certification-record": {
       "kind": "record",
-      "description": "Evidence that the electronic-signature certification was submitted to FDA."
+      "description": "Evidence that the electronic-signature certification was submitted to FDA.",
+      "producers": [
+        "customer-artifact"
+      ]
     }
   },
   "clauses": [
@@ -190,7 +211,7 @@
               },
               {
                 "op": "eq",
-                "dimension": "open_system_11_10_a_applicability",
+                "dimension": "not_declared",
                 "value": "appropriate"
               }
             ]
@@ -640,9 +661,19 @@
         "signature-meaning"
       ],
       "applicability": {
-        "op": "eq",
-        "dimension": "electronic_signatures",
-        "value": "used"
+        "op": "any",
+        "terms": [
+          {
+            "op": "eq",
+            "dimension": "electronic_signatures",
+            "value": "used"
+          },
+          {
+            "op": "eq",
+            "dimension": "handwritten_signatures_on_electronic_records",
+            "value": "used"
+          }
+        ]
       }
     },
     {
@@ -662,9 +693,19 @@
         "audit-trail"
       ],
       "applicability": {
-        "op": "eq",
-        "dimension": "electronic_signatures",
-        "value": "used"
+        "op": "any",
+        "terms": [
+          {
+            "op": "eq",
+            "dimension": "electronic_signatures",
+            "value": "used"
+          },
+          {
+            "op": "eq",
+            "dimension": "handwritten_signatures_on_electronic_records",
+            "value": "used"
+          }
+        ]
       }
     },
     {
@@ -683,9 +724,19 @@
         "signed-record"
       ],
       "applicability": {
-        "op": "eq",
-        "dimension": "electronic_signatures",
-        "value": "used"
+        "op": "any",
+        "terms": [
+          {
+            "op": "eq",
+            "dimension": "electronic_signatures",
+            "value": "used"
+          },
+          {
+            "op": "eq",
+            "dimension": "handwritten_signatures_on_electronic_records",
+            "value": "used"
+          }
+        ]
       }
     },
     {
@@ -837,11 +888,6 @@
           },
           {
             "op": "eq",
-            "dimension": "signature_basis",
-            "value": "non_biometric"
-          },
-          {
-            "op": "eq",
             "dimension": "signature_method",
             "value": "identification_code_password"
           }
@@ -872,11 +918,6 @@
           },
           {
             "op": "eq",
-            "dimension": "signature_basis",
-            "value": "non_biometric"
-          },
-          {
-            "op": "eq",
             "dimension": "signature_method",
             "value": "identification_code_password"
           }
@@ -904,11 +945,6 @@
             "op": "eq",
             "dimension": "electronic_signatures",
             "value": "used"
-          },
-          {
-            "op": "eq",
-            "dimension": "signature_basis",
-            "value": "non_biometric"
           },
           {
             "op": "eq",
@@ -943,11 +979,6 @@
           },
           {
             "op": "eq",
-            "dimension": "signature_basis",
-            "value": "non_biometric"
-          },
-          {
-            "op": "eq",
             "dimension": "signature_method",
             "value": "identification_code_password"
           }
@@ -975,11 +1006,6 @@
             "op": "eq",
             "dimension": "electronic_signatures",
             "value": "used"
-          },
-          {
-            "op": "eq",
-            "dimension": "signature_basis",
-            "value": "non_biometric"
           },
           {
             "op": "eq",

@@ -3,7 +3,7 @@
   "authority": "us-fda",
   "id": "21-cfr-11",
   "title": "21 CFR Part 11 electronic records and electronic signatures",
-  "version": "2026-11-12",
+  "version": "2026-12-21",
   "rights": {
     "structure": "citation_only",
     "text": "original",
@@ -23,6 +23,12 @@
       ]
     },
     "electronic_signatures": {
+      "values": [
+        "used",
+        "not_used"
+      ]
+    },
+    "handwritten_signatures_on_electronic_records": {
       "values": [
         "used",
         "not_used"
@@ -643,9 +649,19 @@
         "signature-meaning"
       ],
       "applicability": {
-        "op": "eq",
-        "dimension": "electronic_signatures",
-        "value": "used"
+        "op": "any",
+        "terms": [
+          {
+            "op": "eq",
+            "dimension": "electronic_signatures",
+            "value": "used"
+          },
+          {
+            "op": "eq",
+            "dimension": "handwritten_signatures_on_electronic_records",
+            "value": "used"
+          }
+        ]
       }
     },
     {
@@ -665,9 +681,19 @@
         "audit-trail"
       ],
       "applicability": {
-        "op": "eq",
-        "dimension": "electronic_signatures",
-        "value": "used"
+        "op": "any",
+        "terms": [
+          {
+            "op": "eq",
+            "dimension": "electronic_signatures",
+            "value": "used"
+          },
+          {
+            "op": "eq",
+            "dimension": "handwritten_signatures_on_electronic_records",
+            "value": "used"
+          }
+        ]
       }
     },
     {
@@ -686,9 +712,19 @@
         "signed-record"
       ],
       "applicability": {
-        "op": "eq",
-        "dimension": "electronic_signatures",
-        "value": "used"
+        "op": "any",
+        "terms": [
+          {
+            "op": "eq",
+            "dimension": "electronic_signatures",
+            "value": "used"
+          },
+          {
+            "op": "eq",
+            "dimension": "handwritten_signatures_on_electronic_records",
+            "value": "used"
+          }
+        ]
       }
     },
     {
@@ -840,11 +876,6 @@
           },
           {
             "op": "eq",
-            "dimension": "signature_basis",
-            "value": "non_biometric"
-          },
-          {
-            "op": "eq",
             "dimension": "signature_method",
             "value": "identification_code_password"
           }
@@ -875,11 +906,6 @@
           },
           {
             "op": "eq",
-            "dimension": "signature_basis",
-            "value": "non_biometric"
-          },
-          {
-            "op": "eq",
             "dimension": "signature_method",
             "value": "identification_code_password"
           }
@@ -907,11 +933,6 @@
             "op": "eq",
             "dimension": "electronic_signatures",
             "value": "used"
-          },
-          {
-            "op": "eq",
-            "dimension": "signature_basis",
-            "value": "non_biometric"
           },
           {
             "op": "eq",
@@ -946,11 +967,6 @@
           },
           {
             "op": "eq",
-            "dimension": "signature_basis",
-            "value": "non_biometric"
-          },
-          {
-            "op": "eq",
             "dimension": "signature_method",
             "value": "identification_code_password"
           }
@@ -978,11 +994,6 @@
             "op": "eq",
             "dimension": "electronic_signatures",
             "value": "used"
-          },
-          {
-            "op": "eq",
-            "dimension": "signature_basis",
-            "value": "non_biometric"
           },
           {
             "op": "eq",

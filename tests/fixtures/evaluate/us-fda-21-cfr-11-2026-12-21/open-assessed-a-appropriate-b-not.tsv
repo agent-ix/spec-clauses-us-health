@@ -1,4 +1,4 @@
-# set: us-fda/21-cfr-11@2026-11-12
+# set: us-fda/21-cfr-11@2026-12-21
 # context: system_type=open
 # context: open_system_11_10_a_applicability=appropriate
 # context: open_system_11_10_b_applicability=not_appropriate
@@ -15,16 +15,16 @@ clause_id	force	outcome	expected_outputs	reason_codes
 11.10(j)	mandatory	unresolved	written-procedure	missing_dimension
 11.10(k)	mandatory	unresolved	access-control,audit-trail	missing_dimension
 11.30	mandatory	binding	signed-record,access-control	
-11.50(a)	mandatory	unresolved	signed-record,signer-registry,signature-meaning	missing_dimension
-11.50(b)	mandatory	unresolved	signed-record,audit-trail	missing_dimension
-11.70	mandatory	unresolved	signed-record	missing_dimension
+11.50(a)	mandatory	unresolved	signed-record,signer-registry,signature-meaning	missing_dimension,missing_dimension
+11.50(b)	mandatory	unresolved	signed-record,audit-trail	missing_dimension,missing_dimension
+11.70	mandatory	unresolved	signed-record	missing_dimension,missing_dimension
 11.100(a)	mandatory	unresolved	signer-registry	missing_dimension
 11.100(b)	mandatory	unresolved	signer-registry,approval-trail	missing_dimension
 11.100(c)	mandatory	unresolved	fda-certification-record	missing_dimension
 11.200(a)	mandatory	unresolved	signer-registry,access-control,written-procedure	missing_dimension,missing_dimension
 11.200(b)	mandatory	unresolved	access-control,system-validation	missing_dimension,missing_dimension
-11.300(a)	mandatory	unresolved	signer-registry,access-control	missing_dimension,missing_dimension,missing_dimension
-11.300(b)	mandatory	unresolved	written-procedure	missing_dimension,missing_dimension,missing_dimension
-11.300(c)	mandatory	unresolved	written-procedure	missing_dimension,missing_dimension,missing_dimension
-11.300(d)	mandatory	unresolved	access-control,written-procedure	missing_dimension,missing_dimension,missing_dimension
-11.300(e)	mandatory	unresolved	system-validation	missing_dimension,missing_dimension,missing_dimension
+11.300(a)	mandatory	unresolved	signer-registry,access-control	missing_dimension,missing_dimension
+11.300(b)	mandatory	unresolved	written-procedure	missing_dimension,missing_dimension
+11.300(c)	mandatory	unresolved	written-procedure	missing_dimension,missing_dimension
+11.300(d)	mandatory	unresolved	access-control,written-procedure	missing_dimension,missing_dimension
+11.300(e)	mandatory	unresolved	system-validation	missing_dimension,missing_dimension

@@ -34,7 +34,7 @@ status for each shipped clause set and profile.
 
 | Clause set or profile | Source edition and date | Checked by | Date |
 | --- | --- | --- | --- |
-| Clause set `us-fda/21-cfr-11` | 21 CFR Part 11, eCFR snapshot dated 2026-11-12 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| Clause set `us-fda/21-cfr-11` | 21 CFR Part 11, eCFR snapshot dated 2026-12-21 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | Clause set `us-fda/21-cfr-820` | 21 CFR Part 820 (QMSR), eCFR snapshot dated 2026-11-12 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | Clause set `us-congress/fdca-524b` | FD&C Act § 524B, 21 U.S.C. § 360n-2, source snapshot dated 2026-10-15 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | Clause set `us-fda/premarket-cybersecurity` | FDA, *Cybersecurity in Medical Devices: Quality Management System Considerations and Content of Premarket Submissions*, issued 2026-02-03 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
@@ -146,8 +146,9 @@ open.
 M=$HOME/.ix/filament/modules/spec_clauses_us_health   # installed module path
 
 quire clauses evaluate --module $M --authority us-fda --set 21-cfr-11 \
-  --version 2026-11-12 --json \
+  --version 2026-12-21 --json \
   --context system_type=closed --context electronic_signatures=not_used \
+  --context handwritten_signatures_on_electronic_records=not_used \
   > binding.json
 
 cat > facts.json <<'JSON'
@@ -162,14 +163,15 @@ quoin evidence record-discharge --binding binding.json --facts facts.json
 
 quoin discharge --rmm --pack spec_clauses_us_health --repo . \
   --as-of 2026-11-14T00:00:00Z \
-  --context system_type=closed --context electronic_signatures=not_used
+  --context system_type=closed --context electronic_signatures=not_used \
+  --context handwritten_signatures_on_electronic_records=not_used
 ```
 
 Trimmed output (the other sets' matrices and most rows are left out; the rest
 is verbatim, including the Markdown escaping):
 
 ```text
-# Requirements mapping matrix: us-fda/21-cfr-11@2026-11-12
+# Requirements mapping matrix: us-fda/21-cfr-11@2026-12-21
 
 | Req# | Applicability | Compliance | Evidence | Tailoring Description | Tailoring Rationale |
 | --- | --- | --- | --- | --- | --- |
@@ -218,15 +220,23 @@ that clause, not that nothing checks your records.
 
 ### 21 CFR Part 11
 
-Context: `system_type`, `electronic_signatures`, `signature_basis`,
+Context: `system_type`, `electronic_signatures`,
+`handwritten_signatures_on_electronic_records`, `signature_basis`,
 `signature_method`, and for open systems one appropriateness choice per
 paragraph of 11.10.
+
+11.50 and 11.70 bind for both kinds of signature. Answer
+`handwritten_signatures_on_electronic_records=used` when someone signs an
+electronic record by hand, for example with a stylus on a signature pad.
+11.100 to 11.300 bind only for electronic signatures. The answers describe one
+system and one kind of electronic signature: if you have a closed and an open
+system, or biometric and other signatures, evaluate the set once for each.
 
 | Clauses | Tool produces | You supply | Limits |
 | --- | --- | --- | --- |
 | 11.10 controls | Test and verification records (`quire matrix`, `quoin matrix`, `quoin evidence record`); audit trail (engineering-assurance `approval-trail` capability) | System validation evidence, access-control settings, written procedures, training records | 11.10(i) and 11.10(j) are your procedures and training |
 | 11.30 | Signed-record verification (`signature-verify` capability) | Access-control settings | Open systems only |
-| 11.50, 11.70 | Signed-record verification, signer registry and audit trail (`approval-trail`, `signature-verify`), signature meaning (`approval-verify`) | None beyond signing your records | Needs signed commits and an allowed-signers file |
+| 11.50, 11.70 | For electronic signatures: signed-record verification, signer registry and audit trail (`approval-trail`, `signature-verify`), signature meaning (`approval-verify`) | For electronic signatures nothing beyond signing your records; for handwritten signatures, how each shows its details and is linked to its record | Needs signed commits and an allowed-signers file. No output covers handwritten signatures yet: record a disposition |
 | 11.100 | Signer registry and approval trail (`approval-trail`) | Evidence that the certification was submitted to FDA | The FDA certification is yours |
 | 11.200, 11.300 | Signer registry (`approval-trail`) | Access-control settings, written procedures, validation evidence | 11.300(b) and (c) are your procedures |
 
@@ -308,6 +318,31 @@ The first versions that read this mapping are Quoin 0.46.0 and Dossier 0.1.0.
   profile stops on structural validation of `DOS-PKG`, whether or not the levels
   agree. Use `generate` and `check` for the comparison.
 
+## Check when you update
+
+Each new version of a clause set replaces the older one in the pack. Evaluate
+the set again, and compare the result with your last binding report. Profiles
+and scripts that name the older version must name the new one.
+
+### `us-fda/21-cfr-11@2026-12-21`
+
+Replaces 2026-11-12. The regulation did not change; the pack applied three
+sections to too few users.
+
+- **Handwritten signatures on electronic records.** The older version said that
+  11.50 and 11.70 do not bind when `electronic_signatures=not_used`. They also
+  bind for handwritten signatures executed to electronic records. If you
+  answered `not_used`, check whether anyone signs electronic records by hand.
+  Your old answers alone now leave 11.50(a), 11.50(b) and 11.70 unresolved.
+  Add `handwritten_signatures_on_electronic_records` with `used` or `not_used`
+  to resolve them.
+- **Identification codes with passwords.** 11.300 now follows
+  `signature_method` alone. The older version said that it does not bind when
+  `signature_basis=biometric`. If you answered `biometric`, state
+  `signature_method`; without it, 11.300(a) to (e) are unresolved.
+- With `electronic_signatures=used` and `signature_basis=non_biometric`, no
+  outcome changes.
+
 ## What the tool does not do
 
 - It never assigns risk scores, safety or security classes, documentation
@@ -373,14 +408,16 @@ make lint           # cargo fmt --check, clippy
 make pack           # npm pack --dry-run
 ```
 
-`cargo test` runs three suites. `clauses` evaluates each case in
+The main test suites: `clauses` evaluates each case in
 `tests/fixtures/evaluate/<set file>/<case>.tsv`, whose `# set:` and
 `# context:` lines name the set and context and whose body is the exact
 `quire clauses evaluate --format tsv` output, and requires each
 `tests/fixtures/invalid/<case>/` (a changed clause-set file, `command.txt`
 and `expected-diagnostic.txt`) to fail with its named diagnostic. `publish`
 runs `quire publish-check` on the module. `spec` validates `spec/` and the
-synthetic corpus in `tests/corpus/`. The Cargo package is test-only: it is
+synthetic corpus in `tests/corpus/`. `signatures` checks which Part 11 clauses
+bind for which signatures against the recorded comparison with the regulation
+in `tests/comparison/`. The Cargo package is test-only: it is
 never published and is not in the npm package.
 
 When a clause changes, update its evaluation cases and review the TSV diff:

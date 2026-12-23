@@ -1,4 +1,4 @@
-# set: us-fda/21-cfr-11@2026-11-12
+# set: us-fda/21-cfr-11@2026-12-21
 # context: system_type=closed
 # context: electronic_signatures=not_used
 clause_id	force	outcome	expected_outputs	reason_codes
@@ -14,9 +14,9 @@ clause_id	force	outcome	expected_outputs	reason_codes
 11.10(j)	mandatory	binding	written-procedure	
 11.10(k)	mandatory	binding	access-control,audit-trail	
 11.30	mandatory	not_binding	signed-record,access-control	
-11.50(a)	mandatory	not_binding	signed-record,signer-registry,signature-meaning	
-11.50(b)	mandatory	not_binding	signed-record,audit-trail	
-11.70	mandatory	not_binding	signed-record	
+11.50(a)	mandatory	unresolved	signed-record,signer-registry,signature-meaning	missing_dimension
+11.50(b)	mandatory	unresolved	signed-record,audit-trail	missing_dimension
+11.70	mandatory	unresolved	signed-record	missing_dimension
 11.100(a)	mandatory	not_binding	signer-registry	
 11.100(b)	mandatory	not_binding	signer-registry,approval-trail	
 11.100(c)	mandatory	not_binding	fda-certification-record	

@@ -1,7 +1,8 @@
-# set: us-fda/21-cfr-11@2026-11-12
+# set: us-fda/21-cfr-11@2026-12-21
 # context: system_type=open
-# context: electronic_signatures=used
-# context: signature_basis=biometric
+# context: electronic_signatures=not_used
+# context: handwritten_signatures_on_electronic_records=used
+# context: signature_basis=non_biometric
 # context: signature_method=identification_code_password
 # context: open_system_11_10_a_applicability=appropriate
 # context: open_system_11_10_b_applicability=appropriate
@@ -30,11 +31,11 @@ clause_id	force	outcome	expected_outputs	reason_codes
 11.50(a)	mandatory	binding	signed-record,signer-registry,signature-meaning	
 11.50(b)	mandatory	binding	signed-record,audit-trail	
 11.70	mandatory	binding	signed-record	
-11.100(a)	mandatory	binding	signer-registry	
-11.100(b)	mandatory	binding	signer-registry,approval-trail	
-11.100(c)	mandatory	binding	fda-certification-record	
+11.100(a)	mandatory	not_binding	signer-registry	
+11.100(b)	mandatory	not_binding	signer-registry,approval-trail	
+11.100(c)	mandatory	not_binding	fda-certification-record	
 11.200(a)	mandatory	not_binding	signer-registry,access-control,written-procedure	
-11.200(b)	mandatory	binding	access-control,system-validation	
+11.200(b)	mandatory	not_binding	access-control,system-validation	
 11.300(a)	mandatory	not_binding	signer-registry,access-control	
 11.300(b)	mandatory	not_binding	written-procedure	
 11.300(c)	mandatory	not_binding	written-procedure	
