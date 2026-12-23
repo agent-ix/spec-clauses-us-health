@@ -70,6 +70,7 @@ Catalog; `README, You supply` is that column of the tables in `README.md`.
 | `fda-certification-record` | Evidence that the certification was submitted to FDA | README, You supply |
 | `labeling-inspection-records` | Customer-provided labeling and packaging inspection records | catalog |
 | `regulatory-report-records` | Customer-provided records of reports to regulatory authorities | catalog |
+| `security-incident-records` | Customer-provided records of security incidents: what happened, the response, the harm reduced, and the outcome | catalog |
 | `security-risk-assessment` | Customer-provided cybersecurity risk assessment covering risks, controls, residual risk, and the rationale for each risk decision | catalog |
 | `service-records` | Customer-provided device servicing records | catalog |
 | `software-description` | Customer-provided software function, input, output, and platform description | catalog |
