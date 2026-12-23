@@ -130,9 +130,13 @@ fn gaps_of_every_command(
 ) -> [Vec<(String, String, String)>; 3] {
     let work = scratch(name);
     repository(&work, context, decided);
+    // The package reports the repository state of each client item, so the
+    // records are committed before the first document is written.
+    git(&work, &["init", "-q"]);
+    git(&work, &["add", "-A"]);
+    git(&work, &["commit", "-qm", "records"]);
     let generated = dossier(&work, "generate", &[]);
     let checked = dossier(&work, "check", &[]);
-    git(&work, &["init", "-q"]);
     git(&work, &["add", "dossier"]);
     git(&work, &["commit", "-qm", "dossier"]);
     // Export compares the committed documents and reports their gaps before
