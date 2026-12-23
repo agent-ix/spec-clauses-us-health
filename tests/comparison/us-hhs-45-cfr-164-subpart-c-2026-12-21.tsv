@@ -1,9 +1,10 @@
 # set: us-hhs/45-cfr-164-subpart-c@2026-12-21
 # source: https://www.ecfr.gov/api/versioner/v1/full/2026-12-21/title-45.xml?part=164&subpart=C
 # compared: 2026-12-22, each clause once, by an AI agent; the text of Subpart C is the same in the 2026-11-12 snapshot
-# not clauses: 164.302 (who must comply), 164.304 (definitions), 164.306 (general rules), 164.314(b) (group health plans), 164.318 (compliance dates)
-# 164.306(d)(3), the assessment and documentation of an addressable specification, is covered by FR-012; 164.306(e), the maintenance of security measures, has no clause of its own
+# not clauses: 164.302 (who must comply), 164.304 (definitions), 164.306(a) to (d) (general rules), 164.314(b) (group health plans), 164.318 (compliance dates)
+# 164.306(d)(3), the assessment and documentation of an addressable specification, is covered by FR-012
 clause_id	subject	style	bound	procedures	duty_words	result	note
+164.306(e)	Maintenance of security measures	required	covered entity and business associate	no	review the security measures; modify them as needed; § 164.316(b)(2)(iii)	corrected	The set had no clause for this paragraph.
 164.308(a)(1)(i)	Policies against security violations	required	covered entity and business associate	yes	security violations	corrected	Named the reduction of risks, which is 164.308(a)(1)(ii)(B).
 164.308(a)(1)(ii)(A)	Assessment of risks and vulnerabilities	required	covered entity and business associate	no	vulnerabilities to the confidentiality, integrity, and availability	corrected	Left out confidentiality, integrity and availability.
 164.308(a)(1)(ii)(B)	Reduction of risks and vulnerabilities	required	covered entity and business associate	no	reduce risks and vulnerabilities; § 164.306(a)	corrected	Was limited to identified risks and left out the measure, which is compliance with 164.306(a).
@@ -15,7 +16,7 @@ clause_id	subject	style	bound	procedures	duty_words	result	note
 164.308(a)(3)(ii)(B)	Clearance of workforce members	addressable	covered entity and business associate	yes	procedures to decide whether; workforce member	corrected	Named authorization and supervision, which is 164.308(a)(3)(ii)(A).
 164.308(a)(3)(ii)(C)	End of workforce access	addressable	covered entity and business associate	yes	employment or other arrangement ends	corrected	Left out that a clearance decision also ends access.
 164.308(a)(4)(i)	Rules for authorizing access	required	covered entity and business associate	yes	procedures for authorizing access; subpart e	corrected	Left out consistency with subpart E. The expected outputs named no procedure.
-164.308(a)(4)(ii)(A)	Separation of a clearinghouse from its larger organization	required	clearinghouse in a larger organization	yes	clearinghouse; larger organization	open	Binds only a health care clearinghouse that is part of a larger organization; the set has no input for that and binds it for everyone. The older text and expected outputs named no procedure.
+164.308(a)(4)(ii)(A)	Separation of a clearinghouse from its larger organization	required	clearinghouse in a larger organization	yes	clearinghouse; larger organization	corrected	The older version bound it for every covered entity and business associate, and its text and expected outputs named no procedure.
 164.308(a)(4)(ii)(B)	Granting of access	addressable	covered entity and business associate	yes	procedures for granting access; for example through	corrected	Asked only to establish the policies, not to implement them, and limited the ways of access to appropriate system resources.
 164.308(a)(4)(ii)(C)	Setup and change of access rights	addressable	covered entity and business associate	yes	policies and procedures that establish, document, review, and modify users’ access rights	corrected	The text named no procedure and left out what the rights give access to.
 164.308(a)(5)(i)	Security training for the whole workforce	required	covered entity and business associate	no	awareness and training program for all workforce members	corrected	Left out that all members are covered.
@@ -60,7 +61,7 @@ clause_id	subject	style	bound	procedures	duty_words	result	note
 164.312(e)(2)(ii)	Encryption of transmitted information	addressable	covered entity and business associate	no	mechanism to encrypt electronic; when appropriate; transmission	unchanged	-
 164.314(a)(1)	Content rules for business associate contracts	required	covered entity and business associate	no	contract or other arrangement meets the requirements	corrected	Named safeguards; the source refers to the content rules of 164.314(a)(2).
 164.314(a)(2)(i)	What a business associate must promise	required	covered entity and business associate	no	reports security incidents to the covered entity	corrected	Left out breaches of unsecured information.
-164.314(a)(2)(ii)	Other arrangement of a covered entity	required	covered entity	no	may use another arrangement; § 164.504(e)(3)	open	The source offers this as an alternative to a contract; the set binds it for every covered entity. The older text did not name the requirements that the arrangement meets.
+164.314(a)(2)(ii)	Other arrangement of a covered entity	required	covered entity with another arrangement	no	may use another arrangement; § 164.504(e)(3)	corrected	The source offers this in place of a contract; the older version bound it for every covered entity. The older text did not name the requirements that the arrangement meets.
 164.314(a)(2)(iii)	Contracts with subcontractors	required	business associate	no	between a business associate and its subcontractors	unchanged	-
 164.316(a)	Policies and procedures for the whole rule	required	covered entity and business associate	yes	reasonable and appropriate policies and procedures; § 164.306(b)(2); document changes	corrected	Left out the factors to take into account and the documentation of changes.
 164.316(b)(1)	Written policies and records	required	covered entity and business associate	yes	policies and procedures for the security rule in written form; record of each action, activity, or assessment	corrected	Left out that policies and procedures may be kept in electronic form, and records of activities.
