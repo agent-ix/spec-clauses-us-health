@@ -37,7 +37,7 @@ through Dossier's evaluation, never by the profile.
 - Where a dossier document renders the evidence of a clause from the manufacturer's records, the section SHALL name that document and SHALL NOT ask for the same evidence as a `clientProvided` item. The document reports its own gaps.
 - The `VI.G` section SHALL name `lifecycle-practices` and no `clientProvided` item.
 - The `VI.G.enhanced` section SHALL name `configuration-management-plan`, and its one `clientProvided` item SHALL be the software maintenance plan, which no dossier document renders.
-- The `V.A.2` section SHALL name `cybersecurity-risk-assessment` and no `clientProvided` item.
+- The `V.A.2` section SHALL name `cybersecurity-risk-assessment`, and its one `clientProvided` item SHALL be the methods for scoring risk before and after mitigation, the acceptance criteria, and the method for transferring security risks into the safety risk assessment, which no dossier document renders.
 - `VII.C.2` SHALL have a section of its own, so that a device that is not a cyber device is not asked for its items. It SHALL name `cybersecurity-risk-assessment`, and its one `clientProvided` item SHALL be the description of the cybersecurity processes, which no dossier document renders.
 - The `524B(a)`, `524B(b)(2)`, `524B(b)(2)(A)` and `524B(b)(2)(B)` sections SHALL name `cybersecurity-risk-assessment` and SHALL NOT ask for security risk records as a `clientProvided` item.
 - The README SHALL say what a user of module version 0.4.0 has to change for this profile, including what happens to a file attached as a `clientProvided` item that the profile no longer names.
@@ -59,7 +59,7 @@ through Dossier's evaluation, never by the profile.
 | FR-022-AC-7 | When a Dossier release after 0.2.0 runs the shipped profile and the decision record's `level` differs from the context's `documentation_level`, `dossier generate`, `check` and the `export` report carry a `context_decision_mismatch` gap on `DOS-PKG` naming both values. | Test |
 | FR-022-AC-8 | When the two values are equal, the same run reports no context-decision gap. | Test |
 | FR-022-AC-9 | The README names the first Dossier release that reads the profile and states that Dossier 0.2.0 and earlier and Quoin refuse it. | Inspection |
-| FR-022-AC-10 | The `VI.G` and `V.A.2` sections name `lifecycle-practices` and `cybersecurity-risk-assessment`, and neither has a `clientProvided` item. | Test |
+| FR-022-AC-10 | The `VI.G` section names `lifecycle-practices` and has no `clientProvided` item; the `V.A.2` section names `cybersecurity-risk-assessment` and only the `risk-scoring-and-transfer` item. | Test |
 | FR-022-AC-11 | The `VI.G.enhanced` section names `configuration-management-plan` and only the `software-maintenance-plan` item; the `VII.C.2` section holds that clause alone, names `cybersecurity-risk-assessment` and only the `cybersecurity-processes` item. | Test |
 | FR-022-AC-12 | The four 524B sections above name `cybersecurity-risk-assessment`, and no section has a `clientProvided` item `development-practices`, `configuration-management-plan`, `security-risk-assessment` or `security-risk-records`. | Test |
 | FR-022-AC-13 | Quoin 0.46.0 refuses the shipped profile, naming a section and a document kind it does not have, and writes nothing. | Test |

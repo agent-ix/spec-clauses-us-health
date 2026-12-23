@@ -30,7 +30,7 @@
     },
     "security-risk-assessment": {
       "kind": "document",
-      "description": "Cybersecurity risk assessment covering risks, controls, residual risk, and the rationale for each risk decision: `dossier generate --doc cybersecurity-risk-assessment` renders it from the `spec-objects-security` risk and control records the customer authors, or it is a customer-provided document.",
+      "description": "Cybersecurity risk assessment covering risks, controls, residual risk, and the rationale for each risk decision: `dossier generate --doc cybersecurity-risk-assessment` renders it from the `spec-objects-security` risk and control records the customer authors, or it is a customer-provided document. The generated document has no risk scoring methods, acceptance criteria or method for transferring security risks into the safety risk assessment; the customer supplies these.",
       "producers": ["customer-artifact"]
     },
     "sbom": {

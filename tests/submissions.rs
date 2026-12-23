@@ -128,9 +128,13 @@ fn assert_section(id: &str, document: &str, items: &[&str]) {
 
 #[test]
 #[trace("FR-022-AC-10")]
-fn practices_and_risk_assessment_are_documents_and_not_client_items() {
+fn practices_and_risk_assessment_are_named_with_only_the_unrendered_parts() {
     assert_section("VI.G", "lifecycle-practices", &[]);
-    assert_section("CYB-2", "cybersecurity-risk-assessment", &[]);
+    assert_section(
+        "CYB-2",
+        "cybersecurity-risk-assessment",
+        &["risk-scoring-and-transfer"],
+    );
 }
 
 #[test]

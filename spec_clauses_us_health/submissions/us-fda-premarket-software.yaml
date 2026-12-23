@@ -115,6 +115,13 @@ sections:
       - set: {authority: us-fda, id: premarket-cybersecurity, version: "2026-02-03"}
         ids: [V.A.2]
     documents: [threat-model, risk-management, cybersecurity-risk-assessment]
+    clientProvided:
+      - id: risk-scoring-and-transfer
+        description: >-
+          The methods used to score risks before and after mitigation, the
+          criteria for accepting a risk, and the method for transferring
+          security risks into the safety risk assessment. The generated
+          assessment has the risks and controls and none of these three.
   - id: CYB-2-processes
     title: Cybersecurity processes
     clauses:

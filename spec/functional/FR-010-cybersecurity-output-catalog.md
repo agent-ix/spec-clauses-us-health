@@ -41,7 +41,10 @@ sets.
 - The `security-risk-assessment` output SHALL name `dossier generate --doc
   cybersecurity-risk-assessment`, which renders it from the customer's
   `spec-objects-security` risk and control records, and SHALL accept a
-  customer-provided document in its place. The `dossier` command comes from the
+  customer-provided document in its place. The generated document has no risk
+  scoring methods, acceptance criteria or method for transferring security
+  risks into the safety risk assessment, and the row SHALL say that the
+  customer supplies these. The `dossier` command comes from the
   first Dossier release after 0.2.0, not from the installed toolchain.
 - The catalog check SHALL compare names, kinds, and descriptions across every
   US set and fail on a conflicting declaration.

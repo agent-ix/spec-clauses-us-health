@@ -94,7 +94,7 @@ Quoin refuse the whole profile and write nothing.
 | --- | --- | --- | --- |
 | `VI.G` | `development-practices` | `DOS-LIFE` | Write a `lifecycle_practices` record in `dossier/sources/lifecycle_practices/`, with your declaration of conformity if you make one |
 | `VI.G-enhanced` | `configuration-management-plan` | `DOS-CMP` and `software-maintenance-plan` | Write a `configuration_management_plan` record that names your `lifecycle_practices` record, and supply the maintenance plan |
-| `CYB-2` | `security-risk-assessment` | `DOS-CRA` | Write `risk` and `control` records, with `## Residual Risk` and `## Decision Rationale` on each risk and `## Verification` on each control |
+| `CYB-2` | `security-risk-assessment` | `DOS-CRA` and `risk-scoring-and-transfer` | Write `risk` and `control` records, with `## Residual Risk` and `## Decision Rationale` on each risk and `## Verification` on each control, and supply your risk scoring methods before and after mitigation, your acceptance criteria and your method for transferring security risks into the safety risk assessment |
 | `CYB-2-processes` (new, `VII.C.2`) | Part of `CYB-2` | `DOS-CRA` and `cybersecurity-processes` | Supply the description of your cybersecurity processes |
 | `524B(b)(2)` | `security-risk-records` | `DOS-CRA` and `cybersecurity-processes` | Supply the description of your processes and procedures |
 | `524B(b)(2)(A)`, `524B(b)(2)(B)` | `security-risk-records` | `DOS-CRA` | Nothing more than the `risk` and `control` records |
@@ -107,6 +107,10 @@ material that the records do not, send the file to FDA with the package. A
 file you recorded with `quoin evidence record-customer-artifact` for
 `security-risk-assessment` or `configuration-management-plan` still counts in
 the requirements mapping matrix.
+
+If the only thing you give for `VI.G` is a declaration of conformity, `DOS-LIFE`
+reports three gaps: software development, configuration management and
+maintenance practices are not stated. This is expected.
 
 ## Install
 
@@ -525,6 +529,13 @@ make test           # cargo test
 make publish-check  # quire publish-check on the module
 make lint           # cargo fmt --check, clippy
 make pack           # npm pack --dry-run
+```
+
+The tests of FR-022-AC-7 and FR-022-AC-8 need a Dossier build after 0.2.0 and
+do not run by default. To run them, set `DOSSIER_BIN` to that program:
+
+```bash
+DOSSIER_BIN=/path/to/dossier cargo test --test documentation_level -- --include-ignored
 ```
 
 The main test suites: `clauses` evaluates each case in
