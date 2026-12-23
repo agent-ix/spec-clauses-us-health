@@ -25,14 +25,18 @@ Subpart C as the eCFR publishes it, and compares the three sets with it.
 - `tests/fixtures/ecfr/` SHALL hold the unchanged eCFR files, with the address
   and the dates of each.
 - The set of 21 CFR Part 11 SHALL have one clause for each paragraph of
-  §§ 11.10 to 11.300 one level below the section, and one for § 11.30.
+  §§ 11.10 to 11.300 one level below the section, and one for each of § 11.30
+  and § 11.70. §§ 11.50(a), 11.50(b) and 11.70 SHALL each have a second clause,
+  suffixed `-handwritten`, for handwritten signatures executed to electronic
+  records: 28 clauses in all.
 - The set of 21 CFR Part 820 SHALL have one clause for each paragraph of
   §§ 820.10, 820.35 and 820.45 one level below the section, and for each
   paragraph of § 820.10(b). It SHALL NOT have one for § 820.10(e), on
   enforcement, or for § 820.35(d), which permits a marking.
 - The HIPAA set SHALL have one clause for each standard and each implementation
   specification of §§ 164.308, 164.310, 164.312, 164.314(a) and 164.316, and
-  one clause, `164.308(b)`, for § 164.308(b)(1) and (2).
+  one clause, `164.308(b)`, for § 164.308(b)(1) and (2), and one for the
+  maintenance duty of § 164.306(e).
 - The `implementation` style of a HIPAA clause SHALL be the word in the heading
   of the paragraph or of the nearest paragraph above it. A paragraph without
   either word is a standard and SHALL be `required`.

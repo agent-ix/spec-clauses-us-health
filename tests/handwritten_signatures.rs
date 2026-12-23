@@ -2,8 +2,9 @@
 //! no electronic signatures.
 //!
 //! § 11.70 names "handwritten signatures executed to electronic records", so it
-//! can apply to this customer. §§ 11.100 to 11.300 are Subpart C, on electronic
-//! signatures.
+//! applies to this customer, as do the signature details of § 11.50. The set
+//! states these as clauses suffixed `-handwritten`. §§ 11.100 to 11.300 are
+//! Subpart C, on electronic signatures.
 
 mod support;
 
@@ -60,11 +61,23 @@ fn the_rules_on_electronic_signatures_do_not_bind_without_one() {
     }
 }
 
+const HANDWRITTEN: [&str; 3] = [
+    "11.50(a)-handwritten",
+    "11.50(b)-handwritten",
+    "11.70-handwritten",
+];
+
 #[test]
-#[trace("FR-004-AC-7")]
-fn signature_linking_can_bind_without_an_electronic_signature() {
+#[trace("FR-004-AC-7", "FR-004-AC-10")]
+fn a_signature_by_hand_binds_its_own_three_clauses() {
+    let signed = outcomes(&SIGNED_BY_HAND);
     // The customer did not say whether anyone signs by hand.
-    assert_ne!(outcomes(&NO_ELECTRONIC_SIGNATURE)["11.70"], "not_binding");
-    // The customer said so.
-    assert_eq!(outcomes(&SIGNED_BY_HAND)["11.70"], "binding");
+    let not_stated = outcomes(&NO_ELECTRONIC_SIGNATURE);
+    for id in HANDWRITTEN {
+        assert_eq!(signed[id], "binding", "{id}");
+        assert_eq!(not_stated[id], "unresolved", "{id}");
+        let electronic = id.trim_end_matches("-handwritten");
+        assert_eq!(signed[electronic], "not_binding", "{electronic}");
+        assert_eq!(not_stated[electronic], "not_binding", "{electronic}");
+    }
 }

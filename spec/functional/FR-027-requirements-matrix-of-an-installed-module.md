@@ -32,10 +32,10 @@ clause accepts. The two are tested together.
 
 | ID | Criteria | Verification |
 |----|----------|--------------|
-| FR-027-AC-1 | For each of the six sets, with evidence for one clause, the matrix has one row for every clause of the set and no other row: the clause with evidence is `compliant` and names the evidence, every other binding clause is `undischarged`, every clause that does not bind is `not_applicable`, and every unresolved clause is `undetermined`. | Test |
+| FR-027-AC-1 | For each of the six sets, with evidence for one clause, the matrix has one row for every clause of the set and no other row: the clause with evidence names it and is `attested` when the evidence is a customer document, whose content nobody has judged, or `compliant` when it is a recorded run with a good result, every other binding clause is `undischarged`, every clause that does not bind is `not_applicable`, and every unresolved clause is `undetermined`. | Test |
 | FR-027-AC-2 | An addressable clause without a decision is `undischarged`. With an `accepted_risk` decision it is `tailored`, and the row shows the rationale and the reference of the approval. | Test |
 | FR-027-AC-3 | A fact that names evidence that is not in the store is refused, with the clause and the reference in the message. When a stored record is removed, its clause is `undischarged` again. | Test |
-| FR-027-AC-4 | One document does not make a clause compliant that asks for two outputs. | Test |
+| FR-027-AC-4 | A clause that asks for two outputs stays `undischarged` with one document. | Test |
 | FR-027-AC-5 | A document alone does not cover a clause that asks only for a written procedure; a `delegated` decision does, and the row shows its rationale and the reference of the approval. | Test |
 | FR-027-AC-6 | The matrix of the installed module lists the six sets in byte order, each with the number of rows of its clause set, and two runs print the same bytes. | Test |
 

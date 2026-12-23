@@ -11,9 +11,12 @@ clause_id	quote	summary_words
 11.10(j)	written policies that hold individuals accountable and responsible for actions initiated under their electronic signatures	written policies; actions initiated under their electronic signatures
 11.10(k)	appropriate controls over systems documentation	system documentation; distribution
 11.30	additional measures such as document encryption and use of appropriate digital signature standards	open systems; encryption; digital-signature
-11.50(a)	The printed name of the signer	printed name; date and time; meaning of the signature
-11.50(b)	included as part of any human readable form of the electronic record	human-readable; displays or printouts
-11.70	Electronic signatures and handwritten signatures executed to electronic records shall be linked to their respective electronic records	electronic or handwritten signature; detached, copied, or transferred
+11.50(a)	The printed name of the signer	printed name; date and time; meaning of the signature; signed electronic record
+11.50(a)-handwritten	Signed electronic records shall contain information associated with the signing	handwritten signature; printed name; date and time; meaning of the signature
+11.50(b)	included as part of any human readable form of the electronic record	signature details; human-readable; displays or printouts
+11.50(b)-handwritten	shall be subject to the same controls as for electronic records	handwritten signature; record controls; human-readable; displays or printouts
+11.70	Electronic signatures and handwritten signatures executed to electronic records shall be linked to their respective electronic records	electronic signature to its electronic record; detached, copied, or transferred
+11.70-handwritten	handwritten signatures executed to electronic records shall be linked	handwritten signature executed to an electronic record; detached, copied, or transferred
 11.100(a)	unique to one individual and shall not be reused by, or reassigned to, anyone else	unique to one individual; reuse or reassignment
 11.100(b)	the organization shall verify the identity of the individual	identity before; sign
 11.100(c)	certify to the agency that the electronic signatures in their system, used on or after August 20, 1997	certify to FDA; August 20, 1997; handwritten signatures

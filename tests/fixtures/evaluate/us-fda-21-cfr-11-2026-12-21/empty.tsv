@@ -12,9 +12,12 @@ clause_id	force	outcome	expected_outputs	reason_codes
 11.10(j)	mandatory	unresolved	written-procedure	missing_dimension,missing_dimension,missing_dimension
 11.10(k)	mandatory	unresolved	access-control,audit-trail	missing_dimension,missing_dimension,missing_dimension
 11.30	mandatory	unresolved	signed-record,access-control	missing_dimension
-11.50(a)	mandatory	unresolved	signed-record,signer-registry,signature-meaning	missing_dimension,missing_dimension
-11.50(b)	mandatory	unresolved	signed-record,audit-trail	missing_dimension,missing_dimension
-11.70	mandatory	unresolved	signed-record	missing_dimension,missing_dimension
+11.50(a)	mandatory	unresolved	signed-record,signer-registry,signature-meaning	missing_dimension
+11.50(a)-handwritten	mandatory	unresolved	handwritten-signature-records	missing_dimension
+11.50(b)	mandatory	unresolved	signed-record,audit-trail	missing_dimension
+11.50(b)-handwritten	mandatory	unresolved	handwritten-signature-records	missing_dimension
+11.70	mandatory	unresolved	signed-record	missing_dimension
+11.70-handwritten	mandatory	unresolved	handwritten-signature-records	missing_dimension
 11.100(a)	mandatory	unresolved	signer-registry	missing_dimension
 11.100(b)	mandatory	unresolved	signer-registry,approval-trail	missing_dimension
 11.100(c)	mandatory	unresolved	fda-certification-record	missing_dimension

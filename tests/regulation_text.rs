@@ -54,10 +54,22 @@ const PART_820: Source = Source {
 const SECURITY_RULE: Source = Source {
     set: "us-hhs/45-cfr-164-subpart-c",
     file: "title-45-part-164-subpart-C.xml",
-    sections: &["164.308", "164.310", "164.312", "164.314", "164.316"],
+    // Of § 164.306, only the maintenance duty in paragraph (e) is a clause.
+    sections: &[
+        "164.306", "164.308", "164.310", "164.312", "164.314", "164.316",
+    ],
     quotes: "45-cfr-164-subpart-c.tsv",
     stated: Stated::Text,
 };
+
+/// Part 11 paragraphs that have a second clause, for handwritten signatures
+/// executed to electronic records (FR-003).
+const ALSO_HANDWRITTEN: [&str; 3] = ["11.50(a)", "11.50(b)", "11.70"];
+
+/// The paragraph of the regulation that the clause `id` cites.
+fn paragraph_of(id: &str) -> &str {
+    id.strip_suffix("-handwritten").unwrap_or(id)
+}
 
 const SOURCES: [&Source; 3] = [&PART_11, &PART_820, &SECURITY_RULE];
 
@@ -193,6 +205,7 @@ fn quote_error(row: &Row, id: &str, others: &[Row], regulation: &Regulation) -> 
     if row.quote.split_whitespace().count() < 3 {
         return Some(format!("{id}: the quote is too short"));
     }
+    let id = paragraph_of(id);
     if regulation.paragraph(id).is_none() {
         return Some(format!("{id}: no such paragraph"));
     }
@@ -201,7 +214,7 @@ fn quote_error(row: &Row, id: &str, others: &[Row], regulation: &Regulation) -> 
     }
     others
         .iter()
-        .map(|other| other.id.as_str())
+        .map(|other| paragraph_of(&other.id))
         .filter(|other| !other.starts_with(id) && !id.starts_with(other))
         .find(|other| regulation.text(other).contains(&row.quote))
         .map(|other| format!("{id}: the quote also stands in {other}"))
@@ -228,10 +241,19 @@ fn part_11_has_a_clause_for_each_paragraph() {
     for section in PART_11.sections {
         let paragraphs = regulation.children(section);
         if paragraphs.is_empty() {
-            expected.push(*section);
+            expected.push((*section).to_owned());
         }
-        expected.extend(paragraphs);
+        expected.extend(paragraphs.into_iter().map(str::to_owned));
     }
+    let expected: Vec<String> = expected
+        .into_iter()
+        .flat_map(|id| {
+            let second = ALSO_HANDWRITTEN
+                .contains(&id.as_str())
+                .then(|| format!("{id}-handwritten"));
+            std::iter::once(id).chain(second)
+        })
+        .collect();
     assert_eq!(ids(&PART_11.clauses()), expected);
 }
 
@@ -269,6 +291,14 @@ fn the_security_rule_set_has_a_clause_for_each_standard_and_specification() {
         Some("Business associate contracts and other arrangements.")
     );
     expected.insert("164.308(b)");
+    // Of the general rules in § 164.306, only maintenance is a duty of its own.
+    assert_eq!(
+        regulation
+            .paragraph("164.306(e)")
+            .map(|paragraph| paragraph.heading.as_str()),
+        Some("Maintenance.")
+    );
+    expected.insert("164.306(e)");
     assert_eq!(ids(&clauses).into_iter().collect::<BTreeSet<_>>(), expected);
     assert_eq!(clauses.len(), expected.len(), "a clause occurs twice");
 }
@@ -318,7 +348,10 @@ fn a_quote_is_refused_at_any_other_paragraph() {
         let regulation = source.regulation();
         let rows = source.rows();
         for row in &rows {
-            for other in rows.iter().filter(|other| !row.id.starts_with(&other.id)) {
+            for other in rows
+                .iter()
+                .filter(|other| !paragraph_of(&row.id).starts_with(paragraph_of(&other.id)))
+            {
                 assert!(
                     quote_error(row, &other.id, &rows, &regulation).is_some(),
                     "the quote of {} is accepted at {}",

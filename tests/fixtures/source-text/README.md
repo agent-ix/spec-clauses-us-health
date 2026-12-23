@@ -2,7 +2,9 @@
 
 One table per regulation set. Each row has three cells:
 
-- `clause_id`: the clause, which is also the paragraph of the regulation.
+- `clause_id`: the clause, which is also the paragraph of the regulation. A
+  clause suffixed `-handwritten` is the second clause of its paragraph, for
+  handwritten signatures executed to electronic records.
 - `quote`: words of that paragraph, copied from the stored text in `../ecfr/`.
 - `summary_words`: words that the summary must have to state the same duty,
   separated by `;`. `a|b` accepts either. Upper and lower case are the same.

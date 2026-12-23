@@ -35,16 +35,18 @@ outside this requirement's enforceable scope.
   makes it. The effect on a clause's discharge SHALL NOT be a reason for the
   decision.
 - Typed records in the evaluated repository, the output of a command, and
-  signature or approval evidence SHALL NOT list `customer-artifact`. A pointer
-  to a document would bypass the check that proves them.
+  evidence of electronic signatures or approvals SHALL NOT list `customer-artifact`. A pointer
+  to a document would bypass the check that proves them. No command checks a
+  handwritten signature, so its evidence is a customer document.
 - `customer-artifact` shows that a named person supplied a described document
   and said where it is kept. It does not show that the content is adequate or
   unchanged.
 - A `procedure` output MAY list `customer-artifact`. The entry matters only for
   a clause that also expects a record or a document; a clause whose outputs are
   all procedures stays under [FR-006](./FR-006-customer-owned-obligations.md).
-- An output whose text accepts typed records or customer-supplied evidence, as
-  `ephi-access-control` does, SHALL list `customer-artifact` for the
+- An output whose text accepts typed records, or a document a command renders
+  from them, or customer-supplied evidence, as `ephi-access-control` and
+  `security-risk-assessment` do, SHALL list `customer-artifact` for the
   customer-supplied form only; its typed records close no clause until an
   evidence record kind covers them.
 - An output SHALL list `customer-artifact` exactly when the Customer Documents
@@ -59,11 +61,16 @@ Catalog; `README, You supply` is that column of the tables in `README.md`.
 
 | Output | Pack text | Where |
 |---|---|---|
+| `handwritten-signature-records` | Customer-provided evidence of how each handwritten signature executed to an electronic record shows its details and is linked to its record | catalog |
+| `security-measure-review-records` | Customer-provided records of each review of the security measures | catalog |
+| `security-evaluation-report` | Customer-provided report of the periodic technical and nontechnical evaluation | catalog |
+| `hardware-media-movement-records` | Customer-provided records of the movements of hardware and electronic media | catalog |
+| `business-associate-contract` | Customer-provided business associate contract or other arrangement | catalog |
 | `access-control` | Access-control settings | README, You supply |
 | `additional-cybersecurity-requirement-records` | Customer-provided evidence of compliance with cybersecurity requirements FDA establishes by regulation under 524B(b)(4) | catalog |
 | `advisory-notice-records` | Customer-provided records of advisory notices and related actions | catalog |
 | `complaint-records` | Customer-provided complaint intake, evaluation, investigation, and response records | catalog |
-| `configuration-management-plan` | Customer-provided configuration-management and maintenance plan | catalog |
+| `configuration-management-plan` | the maintenance plan is always a customer-provided document | catalog |
 | `device-identification-record` | Customer-provided device identity and UDI assignment records | catalog |
 | `documentation-level-decision` | Customer-provided statement of the chosen documentation level (basic or enhanced) and the reasons for the choice | catalog |
 | `ephi-access-control` | customer-supplied evidence | catalog |
@@ -71,7 +78,7 @@ Catalog; `README, You supply` is that column of the tables in `README.md`.
 | `labeling-inspection-records` | Customer-provided labeling and packaging inspection records | catalog |
 | `regulatory-report-records` | Customer-provided records of reports to regulatory authorities | catalog |
 | `security-incident-records` | Customer-provided records of security incidents: what happened, the response, the harm reduced, and the outcome | catalog |
-| `security-risk-assessment` | Customer-provided cybersecurity risk assessment covering risks, controls, residual risk, and the rationale for each risk decision | catalog |
+| `security-risk-assessment` | or it is a customer-provided document | catalog |
 | `service-records` | Customer-provided device servicing records | catalog |
 | `software-description` | Customer-provided software function, input, output, and platform description | catalog |
 | `software-design` | Customer-provided software design specification | catalog |

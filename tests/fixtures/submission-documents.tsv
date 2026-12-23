@@ -5,24 +5,25 @@ VI.C	VI.C	risk-management-plan, risk-management
 VI.D	VI.D	srs, trace-matrix	
 VI.E	VI.E	architecture	
 VI.F	VI.F.enhanced	software-design-specification	
-VI.G	VI.G		development-practices
-VI.G-enhanced	VI.G.enhanced		configuration-management-plan
+VI.G	VI.G	lifecycle-practices	
+VI.G-enhanced	VI.G.enhanced	configuration-management-plan	software-maintenance-plan
 VI.H	VI.H	verification-report, trace-matrix	
 VI.H-enhanced	VI.H.enhanced	verification-report	
 VI.I	VI.I	release-record	
 VI.J	VI.J	anomalies	
 CYB-1	V.A.1	threat-model	
-CYB-2	V.A.2, VII.C.2	threat-model, risk-management	security-risk-assessment
+CYB-2	V.A.2	threat-model, risk-management, cybersecurity-risk-assessment	risk-scoring-and-transfer
+CYB-2-processes	VII.C.2	cybersecurity-risk-assessment	cybersecurity-processes
 CYB-3	V.A.4, VII.C.3	soup	
 CYB-4	V.A.5	anomalies	
 CYB-5	V.B.2	architecture, threat-model	
 CYB-6	V.C	verification-report	
 CYB-7	VI.B, VII.C.1	vulnerability-management-plan	
-524B(a)	524B(a)	threat-model, risk-management, soup	524b-premarket-cybersecurity-information
+524B(a)	524B(a)	threat-model, risk-management, cybersecurity-risk-assessment, soup	524b-premarket-cybersecurity-information
 524B(b)(1)	524B(b)(1)	vulnerability-management-plan, anomalies	vulnerability-assessment
-524B(b)(2)	524B(b)(2)	vulnerability-management-plan, risk-management	security-risk-records
-524B(b)(2)(A)	524B(b)(2)(A)	vulnerability-management-plan, risk-management	security-risk-records
-524B(b)(2)(B)	524B(b)(2)(B)	vulnerability-management-plan, risk-management, anomalies	security-risk-records
+524B(b)(2)	524B(b)(2)	vulnerability-management-plan, risk-management, cybersecurity-risk-assessment	cybersecurity-processes
+524B(b)(2)(A)	524B(b)(2)(A)	vulnerability-management-plan, risk-management, cybersecurity-risk-assessment	
+524B(b)(2)(B)	524B(b)(2)(B)	vulnerability-management-plan, risk-management, cybersecurity-risk-assessment, anomalies	
 524B(b)(3)	524B(b)(3)	soup	sbom
 524B(b)(4)	524B(b)(4)		additional-cybersecurity-requirements
 RMM		rmm	

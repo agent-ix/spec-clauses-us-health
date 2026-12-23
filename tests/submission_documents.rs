@@ -1,4 +1,4 @@
-//! The documents of every section of the FDA software package (FR-022-AC-10).
+//! The documents of every section of the FDA software package (FR-022-AC-14).
 //!
 //! `tests/fixtures/submission-documents.tsv` is the reviewed list: section,
 //! clauses, documents and the items the manufacturer supplies. The profile is
@@ -99,13 +99,13 @@ fn changed_sections(profile: &str) -> Vec<String> {
 }
 
 #[test]
-#[trace("FR-022-AC-10")]
+#[trace("FR-022-AC-14")]
 fn every_section_keeps_its_documents() {
     assert_eq!(sections(&profile()), reviewed());
 }
 
 #[test]
-#[trace("FR-022-AC-10")]
+#[trace("FR-022-AC-14")]
 fn a_section_that_loses_or_changes_a_document_is_refused() {
     let profile = profile();
     for (section, from, to) in [
@@ -121,8 +121,8 @@ fn a_section_that_loses_or_changes_a_document_is_refused() {
         ),
         (
             "VI.G",
-            "      - id: development-practices",
-            "      - id: other-practices",
+            "documents: [lifecycle-practices]",
+            "documents: [soup]",
         ),
     ] {
         assert_eq!(profile.matches(from).count(), 1, "{section}");

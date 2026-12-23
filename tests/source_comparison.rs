@@ -139,15 +139,25 @@ fn duty_errors(clauses: &[Clause], recorded: &[Recorded]) -> Vec<String> {
 }
 
 /// The applicability of a clause that binds the recorded party.
-fn role_applicability(bound: &str) -> Value {
-    let role = |value: &str| json!({"op": "eq", "dimension": "hipaa_role", "value": value});
+fn applicability(bound: &str) -> Value {
+    let eq =
+        |dimension: &str, value: &str| json!({"op": "eq", "dimension": dimension, "value": value});
+    let role = |value: &str| eq("hipaa_role", value);
     match bound {
         "covered entity" => role("covered_entity"),
         "business associate" => role("business_associate"),
-        // The set has no input for a clearinghouse, so it binds both roles.
-        "covered entity and business associate" | "clearinghouse in a larger organization" => {
-            Value::Null
+        "covered entity with another arrangement" => json!({"op": "all", "terms": [
+            role("covered_entity"),
+            eq("business_associate_arrangement", "other_arrangement"),
+        ]}),
+        "business associate, or covered entity with a contract" => json!({"op": "any", "terms": [
+            role("business_associate"),
+            eq("business_associate_arrangement", "contract"),
+        ]}),
+        "clearinghouse in a larger organization" => {
+            eq("clearinghouse_in_larger_organization", "yes")
         }
+        "covered entity and business associate" => Value::Null,
         other => panic!("unknown bound party: {other}"),
     }
 }
@@ -218,7 +228,7 @@ fn each_clause_has_the_recorded_style_and_bound_party() {
         assert_eq!(clause.style, row.style, "{}", clause.id);
         assert_eq!(
             clause.applicability,
-            role_applicability(&row.bound),
+            applicability(&row.bound),
             "{}",
             clause.id
         );

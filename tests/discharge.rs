@@ -16,6 +16,18 @@ use ix_trace_rs::trace;
 use serde_json::{Value, json};
 use support::{Query, clause_set_files, evaluate, package, root};
 
+impl Evidence {
+    /// What the matrix calls the clause that this evidence covers. Nobody has
+    /// judged the content of a customer's document, so it is only attested; a
+    /// recorded run has a result that the consumer judges.
+    fn compliance(self) -> &'static str {
+        match self {
+            Evidence::CustomerRecord => "attested",
+            Evidence::BillOfMaterials => "compliant",
+        }
+    }
+}
+
 const AS_OF: &str = "2026-12-01T00:00:00Z";
 
 /// One matrix: the context of the evaluation and the three clauses to look at.
@@ -29,6 +41,7 @@ struct Scenario {
 }
 
 /// The kind of evidence that covers the clause.
+#[derive(Clone, Copy)]
 enum Evidence {
     /// A record of a document that the customer supplies.
     CustomerRecord,
@@ -302,54 +315,72 @@ fn row<'a>(rows: &'a [Value], clause: &str) -> &'a Value {
         .unwrap_or_else(|| panic!("no row for {clause}"))
 }
 
-/// The matrix has a row for every clause: the covered one is compliant, those
-/// that do not apply say so, and nothing else is compliant.
+/// The matrix has a row for every clause: the covered one is closed, those that
+/// do not apply say so, and nothing else is closed.
+fn assert_matrix(name: &str, scenario: &Scenario) {
+    let assessment = Assessment::new(name, scenario);
+    let reference = match scenario.evidence {
+        Evidence::CustomerRecord => assessment.customer_record("record-1"),
+        Evidence::BillOfMaterials => assessment.bill_of_materials(),
+    };
+    assessment
+        .store(&json!([direct(scenario.covered, &reference)]))
+        .unwrap_or_else(|refusal| panic!("{}: {refusal}", scenario.set));
+
+    let outcomes = outcomes(scenario);
+    assert_eq!(outcomes[scenario.uncovered], "binding");
+    assert_eq!(outcomes[scenario.not_applicable], "not_binding");
+    let expected: BTreeMap<&str, &str> = outcomes
+        .iter()
+        .map(|(clause, outcome)| {
+            let compliance = match outcome.as_str() {
+                _ if clause == scenario.covered => scenario.evidence.compliance(),
+                "binding" => "undischarged",
+                "not_binding" => "not_applicable",
+                "unresolved" => "undetermined",
+                other => panic!("{clause}: {other}"),
+            };
+            (clause.as_str(), compliance)
+        })
+        .collect();
+    let rows = assessment.matrix();
+    let found: BTreeMap<&str, &str> = rows
+        .iter()
+        .map(|row| {
+            (
+                row["clauseId"].as_str().expect("clause"),
+                row["compliance"].as_str().expect("compliance"),
+            )
+        })
+        .collect();
+    assert_eq!(rows.len(), found.len(), "{}: a clause twice", scenario.set);
+    assert_eq!(found, expected, "{}", scenario.set);
+    assert_eq!(
+        row(&rows, scenario.covered)["evidenceRefs"],
+        json!([reference])
+    );
+}
+
 #[test]
 #[trace("FR-027-AC-1", "FR-019-AC-3", "FR-020-AC-2", "FR-020-AC-3")]
 fn the_matrix_of_each_set_shows_only_the_recorded_evidence() {
-    for (index, scenario) in SCENARIOS.iter().enumerate() {
-        let assessment = Assessment::new(&format!("matrix-{index}"), scenario);
-        let reference = match scenario.evidence {
-            Evidence::CustomerRecord => assessment.customer_record("record-1"),
-            Evidence::BillOfMaterials => assessment.bill_of_materials(),
-        };
-        assessment
-            .store(&json!([direct(scenario.covered, &reference)]))
-            .unwrap_or_else(|refusal| panic!("{}: {refusal}", scenario.set));
-
-        let outcomes = outcomes(scenario);
-        assert_eq!(outcomes[scenario.uncovered], "binding");
-        assert_eq!(outcomes[scenario.not_applicable], "not_binding");
-        let expected: BTreeMap<&str, &str> = outcomes
-            .iter()
-            .map(|(clause, outcome)| {
-                let compliance = match outcome.as_str() {
-                    _ if clause == scenario.covered => "compliant",
-                    "binding" => "undischarged",
-                    "not_binding" => "not_applicable",
-                    "unresolved" => "undetermined",
-                    other => panic!("{clause}: {other}"),
-                };
-                (clause.as_str(), compliance)
-            })
-            .collect();
-        let rows = assessment.matrix();
-        let found: BTreeMap<&str, &str> = rows
-            .iter()
-            .map(|row| {
-                (
-                    row["clauseId"].as_str().expect("clause"),
-                    row["compliance"].as_str().expect("compliance"),
-                )
-            })
-            .collect();
-        assert_eq!(rows.len(), found.len(), "{}: a clause twice", scenario.set);
-        assert_eq!(found, expected, "{}", scenario.set);
-        assert_eq!(
-            row(&rows, scenario.covered)["evidenceRefs"],
-            json!([reference])
-        );
+    let documented = SCENARIOS
+        .iter()
+        .filter(|scenario| matches!(scenario.evidence, Evidence::CustomerRecord));
+    assert_eq!(documented.clone().count(), 5);
+    for (index, scenario) in documented.enumerate() {
+        assert_matrix(&format!("matrix-{index}"), scenario);
     }
+}
+
+/// Section 524B, where the evidence is a recorded bill of materials.
+#[test]
+#[trace("FR-027-AC-1", "FR-020-AC-2", "FR-020-AC-3")]
+#[ignore = "PLAT-2920: the package consumer cannot read a run that current Quoin records"]
+fn the_matrix_shows_a_recorded_run_as_compliant() {
+    let scenario = &SCENARIOS[2];
+    assert!(matches!(scenario.evidence, Evidence::BillOfMaterials));
+    assert_matrix("matrix-run", scenario);
 }
 
 /// An addressable specification may be answered by a decision; without one it
@@ -414,7 +445,7 @@ fn evidence_that_is_not_in_the_store_is_refused() {
         .expect("the evidence exists");
     assert_eq!(
         row(&assessment.matrix(), HIPAA.covered)["compliance"],
-        "compliant"
+        "attested"
     );
     let record = assessment
         .installation
@@ -430,7 +461,6 @@ fn evidence_that_is_not_in_the_store_is_refused() {
 /// `524B(b)(1)` asks for a management plan and for a scan of vulnerabilities.
 #[test]
 #[trace("FR-027-AC-4")]
-#[ignore = "PLAT-2549: one accepted document covers a clause that asks for two"]
 fn one_document_does_not_cover_a_clause_that_asks_for_two() {
     let cyber_device = &SCENARIOS[2];
     let assessment = Assessment::new("two-outputs", cyber_device);

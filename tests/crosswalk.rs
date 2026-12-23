@@ -301,6 +301,6 @@ fn the_clauses_without_a_relationship_are_listed() {
         .map(|clause| clause["id"].as_str().expect("id"))
         .filter(|id| !mapped.contains(*id))
         .collect();
-    assert_eq!(expected.len(), 14);
+    assert_eq!(expected.len(), 15);
     assert_eq!(set["unmappedSourceClauses"], json!(expected));
 }
