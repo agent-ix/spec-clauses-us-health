@@ -63,6 +63,7 @@ Catalog; `README, You supply` is that column of the tables in `README.md`.
 | `handwritten-signature-records` | Customer-provided evidence of how each handwritten signature executed to an electronic record shows its details and is linked to its record | catalog |
 | `security-measure-review-records` | Customer-provided records of each review of the security measures | catalog |
 | `security-evaluation-report` | Customer-provided report of the periodic technical and nontechnical evaluation | catalog |
+| `hardware-media-movement-records` | Customer-provided records of the movements of hardware and electronic media | catalog |
 | `business-associate-contract` | Customer-provided business associate contract or other arrangement | catalog |
 | `access-control` | Access-control settings | README, You supply |
 | `additional-cybersecurity-requirement-records` | Customer-provided evidence of compliance with cybersecurity requirements FDA establishes by regulation under 524B(b)(4) | catalog |

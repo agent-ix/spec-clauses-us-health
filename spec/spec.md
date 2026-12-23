@@ -262,7 +262,7 @@ covered by either value.
 | `164.310(d)(1)` | Standard | required | both roles | `security-controls`, `written-procedure` |
 | `164.310(d)(2)(i)` | Implementation specification | required | both roles | `security-controls`, `written-procedure` |
 | `164.310(d)(2)(ii)` | Implementation specification | required | both roles | `security-controls`, `written-procedure` |
-| `164.310(d)(2)(iii)` | Implementation specification | addressable | both roles | `security-controls`, `written-procedure` |
+| `164.310(d)(2)(iii)` | Implementation specification | addressable | both roles | `hardware-media-movement-records` |
 | `164.310(d)(2)(iv)` | Implementation specification | addressable | both roles | `security-controls` |
 | `164.312(a)(1)` | Standard | required | both roles | `ephi-access-control`, `security-controls`, `written-procedure` |
 | `164.312(a)(2)(i)` | Implementation specification | required | both roles | `ephi-access-control` |
@@ -277,7 +277,7 @@ covered by either value.
 | `164.312(e)(2)(i)` | Implementation specification | addressable | both roles | `health-data-flows`, `security-controls` |
 | `164.312(e)(2)(ii)` | Implementation specification | addressable | both roles | `health-data-flows`, `security-controls` |
 | `164.314(a)(1)` | Standard | required | both roles | `business-associate-contract` |
-| `164.314(a)(2)(i)` | Implementation specification | required | both roles | `business-associate-contract` |
+| `164.314(a)(2)(i)` | Implementation specification | required | `hipaa_role=business_associate`, or `business_associate_arrangement=contract` | `business-associate-contract` |
 | `164.314(a)(2)(ii)` | Implementation specification | required | `hipaa_role=covered_entity`, `business_associate_arrangement=other_arrangement` | `business-associate-contract` |
 | `164.314(a)(2)(iii)` | Implementation specification | required | `hipaa_role=business_associate` | `business-associate-contract` |
 | `164.316(a)` | Standard | required | both roles | `written-procedure` |
@@ -452,6 +452,7 @@ does not claim cross-repository enforcement.
 | `handwritten-signature-records` | `record` | Customer-provided evidence of how each handwritten signature executed to an electronic record shows its details and is linked to its record. |
 | `security-measure-review-records` | `record` | Customer-provided records of each review of the security measures: what was reviewed, what was modified, and the documentation updated. |
 | `security-evaluation-report` | `document` | Customer-provided report of the periodic technical and nontechnical evaluation: how far the security policies and procedures meet the Security Rule. |
+| `hardware-media-movement-records` | `record` | Customer-provided records of the movements of hardware and electronic media, and of the person responsible for each. |
 | `business-associate-contract` | `document` | Customer-provided business associate contract or other arrangement. |
 | `access-control` | `record` | Repository permission and branch-rule settings, in a file that a person at the customer exported or wrote down. |
 | `system-validation` | `record` | Validation evidence for the toolchain's intended use. |
@@ -514,6 +515,7 @@ analysis-report, scenario, experiment or operational record. An output without
 | `handwritten-signature-records` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
 | `security-measure-review-records` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
 | `security-evaluation-report` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
+| `hardware-media-movement-records` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
 | `business-associate-contract` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
 | `access-control` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
 | `system-validation` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
