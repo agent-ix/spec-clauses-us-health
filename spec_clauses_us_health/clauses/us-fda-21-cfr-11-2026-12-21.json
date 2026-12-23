@@ -130,7 +130,7 @@
     },
     "access-control": {
       "kind": "record",
-      "description": "Repository permission and branch-rule settings.",
+      "description": "Repository permission and branch-rule settings, in a file that a person at the customer exported or wrote down.",
       "producers": ["customer-artifact"]
     },
     "written-procedure": {

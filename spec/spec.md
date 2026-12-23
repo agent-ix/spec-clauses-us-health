@@ -439,7 +439,7 @@ does not claim cross-repository enforcement.
 | `signature-meaning` | `record` | The `Signed-off-meaning:` trailer verified by the `approval-verify` capability. No accepted evidence: only a check of the signatures or approvals proves this, and this set names no evidence record kind for it yet. |
 | `fda-certification-record` | `record` | Evidence that the electronic-signature certification was submitted to FDA. |
 | `approval-trail` | `record` | Signed approval history for a record produced by the `approval-trail` capability. No accepted evidence: only a check of the signatures or approvals proves this, and this set names no evidence record kind for it yet. |
-| `access-control` | `record` | Repository permission and branch-rule settings. |
+| `access-control` | `record` | Repository permission and branch-rule settings, in a file that a person at the customer exported or wrote down. |
 | `system-validation` | `record` | Validation evidence for the toolchain's intended use. |
 | `written-procedure` | `procedure` | Customer-owned written procedure. |
 | `training-record` | `procedure` | Customer-owned training record. |

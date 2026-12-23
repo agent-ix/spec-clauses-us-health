@@ -240,6 +240,10 @@ system, or biometric and other signatures, evaluate the set once for each.
 | 11.100 | Signer registry and approval trail (`approval-trail`) | Evidence that the certification was submitted to FDA | The FDA certification is yours |
 | 11.200, 11.300 | Signer registry (`approval-trail`) | Access-control settings, written procedures, validation evidence | 11.300(b) and (c) are your procedures |
 
+For the access-control settings, a person at your organization exports the
+settings or writes them down, and gives that file as evidence (11.10(d),
+11.10(g), 11.200(b), 11.300(d)).
+
 ### 21 CFR Part 820
 
 Context: five `qmsr_*_applicability` choices (traceability, advisory notices,
