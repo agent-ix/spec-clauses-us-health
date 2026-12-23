@@ -1,0 +1,263 @@
+# The software, cybersecurity and interoperability attachment slots of FDA's
+# eSTAR template, in the order of the form, laid out over the dossier documents.
+# One section per slot. Template: "For non-In Vitro Diagnostic Medical Devices
+# Version 7.1 (2026-09-21)"; the IVD template of the same version and date has
+# the same slots. Check the map again when FDA publishes a new version.
+#
+# Read by `dossier generate|check|export --submission us-fda-estar-software`
+# (Dossier 0.2.0). Short slot titles and clause ids only. How to fill the
+# slots, and the clauses that have no slot: docs/us-fda-estar.md.
+schemaVersion: submission-profile-v1
+name: us-fda-estar-software
+title: FDA eSTAR software and cybersecurity attachments
+bundleId: FDA-ESTAR-SW
+description: >-
+  The software, cybersecurity and interoperability attachment slots of FDA's
+  eSTAR premarket template, version 7.1, one section per slot. Each section
+  lists the dossier documents that answer the slot and what the manufacturer
+  supplies.
+contextDecisions:
+  - dimension: documentation_level
+    document: documentation-level-decision
+    recordType: documentation_level_decision
+    field: level
+sections:
+  - id: SW-DOC-LEVEL
+    title: Documentation Level Evaluation
+    clauses:
+      - set: {authority: us-fda, id: premarket-device-software, version: "2023-06-14"}
+        ids: [VI.A]
+    documents: [documentation-level-decision]
+  - id: SW-DESCRIPTION
+    title: Software/Firmware Description
+    clauses:
+      - set: {authority: us-fda, id: premarket-device-software, version: "2023-06-14"}
+        ids: [VI.B]
+    documents: [software-description, device-description]
+  - id: SW-RISK-FILE
+    title: Risk Management File (including Hazard Analysis)
+    clauses:
+      - set: {authority: us-fda, id: premarket-device-software, version: "2023-06-14"}
+        ids: [VI.C]
+    documents: [risk-management-plan, risk-management]
+    clientProvided:
+      - id: risk-management-report
+        description: >-
+          The risk management report for the software.
+  - id: SW-SRS
+    title: Software Requirements Specifications (SRS)
+    clauses:
+      - set: {authority: us-fda, id: premarket-device-software, version: "2023-06-14"}
+        ids: [VI.D]
+    documents: [srs]
+  - id: SW-ARCHITECTURE
+    title: System and Software Architecture Design (SAD) Chart
+    clauses:
+      - set: {authority: us-fda, id: premarket-device-software, version: "2023-06-14"}
+        ids: [VI.E]
+    documents: [architecture]
+  - id: SW-SDS
+    title: Software Design Specifications (SDS)
+    clauses:
+      - set: {authority: us-fda, id: premarket-device-software, version: "2023-06-14"}
+        ids: [VI.F.enhanced]
+    documents: [software-design-specification]
+  - id: SW-TRACEABILITY
+    title: Traceability Analysis
+    clauses:
+      - set: {authority: us-fda, id: premarket-device-software, version: "2023-06-14"}
+        ids: [VI.D]
+    documents: [trace-matrix]
+  - id: SW-LIFE-CYCLE
+    title: Software Life Cycle Process Description / Development, Configuration Management and Maintenance Practices
+    clauses:
+      - set: {authority: us-fda, id: premarket-device-software, version: "2023-06-14"}
+        ids: [VI.G, VI.G.enhanced]
+    clientProvided:
+      - id: development-practices
+        description: >-
+          A summary of the manufacturer's software life cycle, configuration
+          management and maintenance practices, or a declaration of
+          conformity to a recognized consensus standard. At the enhanced
+          level, also the complete configuration management and maintenance
+          plans, or the corresponding declaration.
+  - id: SW-TESTING
+    title: Software Testing as Part of Verification and Validation
+    clauses:
+      - set: {authority: us-fda, id: premarket-device-software, version: "2023-06-14"}
+        ids: [VI.H, VI.H.enhanced]
+    documents: [verification-report]
+    clientProvided:
+      - id: test-protocols-and-reports
+        description: >-
+          A summary of unit, integration and system testing, and the
+          system-level protocol and report with expected results, observed
+          results and pass or fail. At the enhanced level, also the unit and
+          integration protocols and reports.
+  - id: SW-VERSION-HISTORY
+    title: Software Version / Revision Level History
+    clauses:
+      - set: {authority: us-fda, id: premarket-device-software, version: "2023-06-14"}
+        ids: [VI.I]
+    documents: [release-record]
+    clientProvided:
+      - id: tested-version-history
+        description: >-
+          A table of every tested version with its date, version number and
+          changes since the previous tested version, ending with the
+          released version.
+  - id: SW-ANOMALIES
+    title: Unresolved Software Anomalies
+    clauses:
+      - set: {authority: us-fda, id: premarket-device-software, version: "2023-06-14"}
+        ids: [VI.J]
+    documents: [anomalies]
+  - id: CS-RISK-REPORT
+    title: Cybersecurity, Risk Management - Report
+    clauses:
+      - set: {authority: us-fda, id: premarket-cybersecurity, version: "2026-02-03"}
+        ids: [VII.C.2]
+      - set: {authority: us-congress, id: fdca-524b, version: "2026-10-15"}
+        ids: [524B(b)(2)]
+    clientProvided:
+      - id: security-risk-management-report
+        description: >-
+          The security risk management report, for a process separate from
+          safety risk management.
+  - id: CS-THREAT-MODEL
+    title: Cybersecurity, Risk Management - Threat Model
+    clauses:
+      - set: {authority: us-fda, id: premarket-cybersecurity, version: "2026-02-03"}
+        ids: [V.A.1]
+    documents: [threat-model]
+  - id: CS-RISK-ASSESSMENT
+    title: Cybersecurity, Risk Management - Cybersecurity Risk Assessment
+    clauses:
+      - set: {authority: us-fda, id: premarket-cybersecurity, version: "2026-02-03"}
+        ids: [V.A.2]
+    clientProvided:
+      - id: security-risk-assessment
+        description: >-
+          The manufacturer's cybersecurity risk assessment, with the method,
+          the acceptance criteria and the rationale for each risk decision.
+  - id: CS-SBOM
+    title: Cybersecurity, Risk Management - Software Bill of Materials (SBOM)
+    clauses:
+      - set: {authority: us-fda, id: premarket-cybersecurity, version: "2026-02-03"}
+        ids: [V.A.4, VII.C.3]
+      - set: {authority: us-congress, id: fdca-524b, version: "2026-10-15"}
+        ids: [524B(b)(3)]
+    clientProvided:
+      - id: sbom
+        description: >-
+          The machine-readable software bill of materials, for example
+          CycloneDX or SPDX.
+  - id: CS-SUPPORT
+    title: Cybersecurity, Risk Management - Software Level of Support and End-of-Support Date
+    clauses:
+      - set: {authority: us-fda, id: premarket-cybersecurity, version: "2026-02-03"}
+        ids: [V.A.4, VII.C.3]
+      - set: {authority: us-congress, id: fdca-524b, version: "2026-10-15"}
+        ids: [524B(b)(3)]
+    documents: [soup]
+    clientProvided:
+      - id: support-justification
+        description: >-
+          A justification for each component whose support level or
+          end-of-support date is not available, and the support information
+          for components in the SBOM that the component list does not hold.
+  - id: CS-VULNERABILITY-ASSESSMENT
+    title: Cybersecurity, Risk Management - Safety and Security Assessment of Component Vulnerabilities
+    clauses:
+      - set: {authority: us-fda, id: premarket-cybersecurity, version: "2026-02-03"}
+        ids: [V.A.2]
+    clientProvided:
+      - id: vulnerability-assessment
+        description: >-
+          The safety and security assessment of the known vulnerabilities of
+          every component in the SBOM, and the controls that address them.
+  - id: CS-UNCONTROLLED-CURRENT
+    title: Cybersecurity, Vulnerabilities with Uncontrolled Risk - Current
+    clauses:
+      - set: {authority: us-congress, id: fdca-524b, version: "2026-10-15"}
+        ids: [524B(b)(2)(B)]
+    clientProvided:
+      - id: critical-vulnerability-statement
+        description: >-
+          A statement of whether any critical vulnerability could currently
+          cause uncontrolled risk.
+  - id: CS-UNCONTROLLED-REMEDIATED
+    title: Cybersecurity, Vulnerabilities with Uncontrolled Risk - Remediated
+    clauses:
+      - set: {authority: us-congress, id: fdca-524b, version: "2026-10-15"}
+        ids: [524B(b)(2)(B)]
+    clientProvided:
+      - id: remediation-statement
+        description: >-
+          A statement of whether vulnerabilities with uncontrolled risk were
+          remediated since the last authorization, and how.
+  - id: CS-ANOMALIES
+    title: Cybersecurity, Assessment of Unresolved Anomalies
+    clauses:
+      - set: {authority: us-fda, id: premarket-cybersecurity, version: "2026-02-03"}
+        ids: [V.A.5]
+    documents: [anomalies]
+    clientProvided:
+      - id: anomaly-security-assessment
+        description: >-
+          An assessment of each unresolved anomaly for cybersecurity impact,
+          or a statement that there are none.
+  - id: CS-METRICS
+    title: Cybersecurity, Cybersecurity Metrics
+    clientProvided:
+      - id: cybersecurity-metrics
+        description: >-
+          Data from monitoring cybersecurity metrics, or a justification for
+          why there is none.
+  - id: CS-CONTROLS
+    title: Cybersecurity, Cybersecurity Controls
+    documents: [security-controls]
+    clientProvided:
+      - id: security-control-categories
+        description: >-
+          The controls arranged by category, covering authentication,
+          authorization, cryptography, integrity of code, data and
+          execution, confidentiality, event detection and logging,
+          resiliency and recovery, and updates.
+  - id: CS-ARCHITECTURE-VIEWS
+    title: Cybersecurity, Architecture Views
+    clauses:
+      - set: {authority: us-fda, id: premarket-cybersecurity, version: "2026-02-03"}
+        ids: [V.B.2]
+    clientProvided:
+      - id: security-architecture-views
+        description: >-
+          The global system view, multi-patient harm view, updateability and
+          patchability view and security use case views.
+  - id: CS-TESTING
+    title: Cybersecurity, Cybersecurity Testing
+    clauses:
+      - set: {authority: us-fda, id: premarket-cybersecurity, version: "2026-02-03"}
+        ids: [V.C]
+    documents: [verification-report]
+    clientProvided:
+      - id: security-test-reports
+        description: >-
+          Reports of security testing, including threat mitigation,
+          vulnerability and penetration testing, with any third-party report
+          and the assessment of its findings.
+  - id: CS-MANAGEMENT-PLAN
+    title: Cybersecurity, Cybersecurity Management Plan
+    clauses:
+      - set: {authority: us-fda, id: premarket-cybersecurity, version: "2026-02-03"}
+        ids: [VI.B, VII.C.1]
+      - set: {authority: us-congress, id: fdca-524b, version: "2026-10-15"}
+        ids: [524B(b)(1), 524B(b)(2), 524B(b)(2)(A), 524B(b)(2)(B)]
+    documents: [vulnerability-management-plan]
+  - id: IOP-INTERFACE
+    title: Interoperability, Risk Assessment / Verification and Validation
+    clientProvided:
+      - id: interoperability-assessment
+        description: >-
+          For each electronic interface, the risk assessment and the
+          verification and validation of the interface.

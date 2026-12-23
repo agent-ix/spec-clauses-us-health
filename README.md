@@ -42,6 +42,7 @@ status for each shipped clause set and profile.
 | Clause set `us-hhs/45-cfr-164-subpart-c` | 45 CFR Part 164 Subpart C, eCFR snapshot dated 2026-11-12 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | Profile `fda-design-controls` | 21 CFR Part 820 (QMSR), eCFR snapshot dated 2026-11-12 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | Profile `us-fda-premarket-software` | FDA device-software guidance issued 2023-06-14; FDA medical-device cybersecurity guidance issued 2026-02-03; FD&C Act § 524B (21 U.S.C. § 360n-2), source snapshot dated 2026-10-15 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| Profile `us-fda-estar-software` | FDA eSTAR template version 7.1, dated 2026-09-21; the guidance and statute editions of `us-fda-premarket-software` | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | Profile `us-fda-qmsr-design-release` | 21 CFR Part 820 (QMSR), eCFR snapshot dated 2026-11-12 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 
 Each clause carries an identifier, a force (mandatory or recommended), an
@@ -270,6 +271,13 @@ The first versions that read this mapping are Quoin 0.46.0 and Dossier 0.1.0.
 - With Quoin 0.46.0 and its default modules, `quoin dossier export` of this
   profile stops on structural validation of `DOS-PKG`, whether or not the levels
   agree. Use `generate` and `check` for the comparison.
+
+## The eSTAR attachment slots
+
+The `us-fda-estar-software` profile lays the dossier documents out over the
+software, cybersecurity and interoperability attachment slots of FDA's eSTAR
+form. To fill the slots, follow
+[Fill the eSTAR software attachment slots](docs/us-fda-estar.md).
 
 ## What the tool does not do
 
