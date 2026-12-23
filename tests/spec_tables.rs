@@ -299,7 +299,7 @@ fn each_cybersecurity_row_says_what_produces_its_output() {
             ),
             "customer" => assert!(supplied && commands.is_empty(), "{name}"),
             _ => assert!(
-                text.contains("`dossier generate --doc cybersecurity-risk-assessment`")
+                text.contains("package consumer's `generate --doc cybersecurity-risk-assessment`")
                     && text.contains("`spec-objects-security`")
                     && text.contains("customer-provided document"),
                 "{name}"
@@ -370,7 +370,10 @@ fn each_mapped_output_is_produced_or_the_customers() {
             // The one document that a command renders in part.
             ("document", false) => {
                 assert_eq!(output, "configuration-management-plan");
-                assert!(producer.contains("`dossier generate --doc"), "{output}");
+                assert!(
+                    producer.contains("package consumer's `generate --doc"),
+                    "{output}"
+                );
                 assert!(
                     producer.contains("maintenance plan is always a customer-provided document"),
                     "{output}"

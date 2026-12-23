@@ -1,9 +1,9 @@
 # The software and cybersecurity documentation of an FDA premarket submission,
-# laid out section by section over the dossier documents Dossier generates.
+# laid out section by section over the documents the package consumer generates.
 #
-# Read by `dossier generate|check|export --submission
-# us-fda-premarket-software` in the first Dossier release after 0.2.0 and later
-# (FR-244 to FR-246). Dossier 0.2.0 and earlier and Quoin refuse it. Clause
+# Read by the package consumer's `generate|check|export --submission
+# us-fda-premarket-software` in its first release after 0.2.0 and later
+# (FR-244 to FR-246). Package consumer 0.2.0 and earlier and Quoin refuse it. Clause
 # ids only: the clause wording lives in the clause sets beside this file. Which
 # sections apply comes from the repository's source-profile context
 # (`documentation_level`, `cyber_device`), never from this file.
@@ -17,7 +17,7 @@ description: >-
   The software documentation FDA's June 2023 device-software guidance asks a
   premarket submission to include, at the basic or enhanced documentation
   level, followed by the cybersecurity documentation of FDA's premarket
-  cybersecurity guidance. Each section lists the dossier documents that answer
+  cybersecurity guidance. Each section lists the package documents that answer
   it and anything the manufacturer supplies outside Quoin.
 contextDecisions:
   - dimension: documentation_level

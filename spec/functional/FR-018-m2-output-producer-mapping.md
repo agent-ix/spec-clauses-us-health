@@ -27,7 +27,7 @@ that a clause is satisfied.
 - Every produced `record` output in either M2 set SHALL name the installed
   commands or module artifact types that produce it.
 - Each command a mapping row names SHALL exist in the installed CLI, except a
-  `dossier generate` command, which SHALL come from the first Dossier release
+  `generate` command of the package consumer, which SHALL come from the first package consumer release
   after 0.2.0; the installed CLI does not hold it. Each
   `quoin dossier generate` document kind it names SHALL be a kind the installed
   `quoin` registers.
@@ -39,7 +39,7 @@ that a clause is satisfied.
 - No mapping row or output description SHALL name a ticket as owner.
 - The `documentation-level-decision` output SHALL be a customer document, and
   no command SHALL assign or infer the documentation level.
-- The `configuration-management-plan` output SHALL name `dossier generate
+- The `configuration-management-plan` output SHALL name the package consumer's `generate
   --doc configuration-management-plan`, which renders the configuration
   management plan from the customer's records, and SHALL state that the
   maintenance plan is a customer-provided document.
