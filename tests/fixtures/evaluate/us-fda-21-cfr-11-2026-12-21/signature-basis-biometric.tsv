@@ -34,7 +34,7 @@ clause_id	force	outcome	expected_outputs	reason_codes
 11.100(a)	mandatory	binding	signer-registry	
 11.100(b)	mandatory	binding	signer-registry,approval-trail	
 11.100(c)	mandatory	binding	fda-certification-record	
-11.200(a)	mandatory	not_binding	signer-registry,access-control,written-procedure	
+11.200(a)	mandatory	binding	signer-registry,access-control,written-procedure	
 11.200(b)	mandatory	binding	access-control,system-validation	
 11.300(a)	mandatory	binding	signer-registry,access-control	
 11.300(b)	mandatory	binding	written-procedure	

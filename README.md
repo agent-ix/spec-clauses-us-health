@@ -65,13 +65,14 @@ its own evidence.
 With an older version, one customer document can show these clauses as
 "Compliant" although evidence is missing:
 
-- 38 clauses that must stay open, because another of their outputs accepts
+- 39 clauses that must stay open, because another of their outputs accepts
   no evidence yet, for example `524B(b)(2)` of the FD&C Act;
 - 12 clauses that need several customer documents.
 
 An older version also shows 5 clauses as "Compliant" on a test run or a scan
-alone. That has nothing to do with the customer documents, and earlier versions
-of the pack have such clauses too.
+alone, and earlier versions of the pack have such clauses too. Four of them also
+expect a customer document, and one such document alone has the same effect:
+`524B(b)(1)`, `11.10(a)`, `VII.C.1` and `VII.C.2`. The last one is among the 39.
 
 Do not update the pack before you use a release with the rule. The git command
 below installs the current default branch. To stay on the last release, name its
@@ -230,7 +231,11 @@ paragraph of 11.10.
 electronic record by hand, for example with a stylus on a signature pad.
 11.100 to 11.300 bind only for electronic signatures. The answers describe one
 system and one kind of electronic signature: if you have a closed and an open
-system, or biometric and other signatures, evaluate the set once for each.
+system, or biometric and other signatures, evaluate the set once for each. When
+one signature combines biometrics with an identification code and password,
+answer `signature_basis=biometric` and
+`signature_method=identification_code_password` in one evaluation: 11.200(a),
+11.200(b) and 11.300 then all bind.
 
 | Clauses | Tool produces | You supply | Limits |
 | --- | --- | --- | --- |
@@ -330,7 +335,7 @@ and scripts that name the older version must name the new one.
 
 ### `us-fda/21-cfr-11@2026-12-21`
 
-Replaces 2026-11-12. The regulation did not change; the pack applied three
+Replaces 2026-11-12. The regulation did not change; the pack applied four
 sections to too few users.
 
 - **Handwritten signatures on electronic records.** The older version said that
@@ -344,6 +349,11 @@ sections to too few users.
   `signature_method` alone. The older version said that it does not bind when
   `signature_basis=biometric`. If you answered `biometric`, state
   `signature_method`; without it, 11.300(a) to (e) are unresolved.
+- **Biometrics combined with a code and password.** 11.200(a) now also binds for
+  this combination, because FDA applies the requirements for each element
+  (62 FR 13459). The older version said that it does not bind when
+  `signature_basis=biometric`. Check that you have evidence for 11.200(a).
+  Without `signature_method`, 11.200(a) is unresolved.
 - With `electronic_signatures=used` and `signature_basis=non_biometric`, no
   outcome changes.
 
@@ -366,17 +376,70 @@ regulation.
 - **Incident records.** 164.308(a)(6)(ii) now expects
   `security-incident-records`, a document that you supply, in place of
   `audit-logging` and `written-procedure`.
-- **Risk reduction and security violations.** 164.308(a)(1)(i) asked for
-  measures against risks, which is 164.308(a)(1)(ii)(B). It asks for policies
-  and procedures against security violations.
 - **Procedures.** These clauses now also expect `written-procedure`, because
-  the regulation asks for procedures: 164.308(a)(1)(ii)(D), (a)(4)(i),
-  (a)(4)(ii)(A), (a)(5)(ii)(B), (a)(5)(ii)(C), (a)(7)(ii)(A) to (C),
+  the regulation asks for procedures: 164.308(a)(1)(ii)(D), 164.308(a)(4)(i),
+  164.308(a)(4)(ii)(A), 164.308(a)(5)(ii)(B), 164.308(a)(5)(ii)(C),
+  164.308(a)(7)(ii)(A), 164.308(a)(7)(ii)(B), 164.308(a)(7)(ii)(C),
   164.310(a)(1), 164.310(d)(1), 164.312(a)(1), 164.312(c)(1) and 164.312(d).
-- **More complete texts.** Other texts left out part of their duty. The file
-  `tests/comparison/us-hhs-45-cfr-164-subpart-c-2026-12-21.tsv` in the
-  repository lists each correction.
-- Every clause has a title that names its subject.
+- **Other corrected clauses.** For each of these clauses, check that your
+  evidence covers what the older version left out or stated wrongly:
+
+  | Clause | What was wrong in the older version |
+  | --- | --- |
+  | 164.308(a)(1)(i) | Named the reduction of risks, which is 164.308(a)(1)(ii)(B). |
+  | 164.308(a)(1)(ii)(A) | Left out confidentiality, integrity and availability. |
+  | 164.308(a)(1)(ii)(B) | Was limited to identified risks and left out the measure, which is compliance with 164.306(a). |
+  | 164.308(a)(1)(ii)(D) | The text and the expected outputs named no procedure. |
+  | 164.308(a)(2) | Left out what the official is responsible for: the policies and procedures. |
+  | 164.308(a)(3)(i) | Left out policies, the information concerned, and that all members are covered. |
+  | 164.308(a)(3)(ii)(A) | Left out supervision and the places where the information can be reached. |
+  | 164.308(a)(3)(ii)(C) | Left out that a clearance decision also ends access. |
+  | 164.308(a)(4)(i) | Left out consistency with subpart E. The expected outputs named no procedure. |
+  | 164.308(a)(4)(ii)(A) | Binds only a health care clearinghouse that is part of a larger organization; the set has no input for that and binds it for everyone. The older text and expected outputs named no procedure. |
+  | 164.308(a)(4)(ii)(B) | Asked only to establish the policies, not to implement them, and limited the ways of access to appropriate system resources. |
+  | 164.308(a)(4)(ii)(C) | The text named no procedure and left out what the rights give access to. |
+  | 164.308(a)(5)(i) | Left out that all members are covered. |
+  | 164.308(a)(5)(ii)(B) | The text and the expected outputs named no procedure. |
+  | 164.308(a)(5)(ii)(C) | The text and the expected outputs named no procedure. |
+  | 164.308(a)(5)(ii)(D) | Left out the protection of passwords. |
+  | 164.308(a)(7)(i) | Left out other occurrences than emergencies, and implementation as needed. |
+  | 164.308(a)(7)(ii)(A) | The text and the expected outputs named no procedure. |
+  | 164.308(a)(7)(ii)(B) | The text and the expected outputs named no procedure. |
+  | 164.308(a)(7)(ii)(C) | The text and the expected outputs named no procedure. |
+  | 164.308(a)(7)(ii)(D) | Named emergency procedures, which can be read as 164.312(a)(2)(ii). |
+  | 164.308(a)(7)(ii)(E) | Left out data and the purpose for the contingency plan. |
+  | 164.308(a)(8) | Left out the measure of the evaluation: how far policies and procedures meet the rule. |
+  | 164.308(b) | Covers (b)(1) for a covered entity and (b)(2) for a business associate; the text left out (b)(2). |
+  | 164.308(b)(3) | Left out that the contract meets 164.314(a). |
+  | 164.310(a)(1) | Left out the information systems. The text and the expected outputs named no procedure. |
+  | 164.310(a)(2)(i) | Left out lost data, the two plans, and implementation as needed. |
+  | 164.310(a)(2)(ii) | The text asked for plans, not for policies and procedures, and left out the equipment. |
+  | 164.310(a)(2)(iii) | Left out visitors and access to software for testing and revision. The text named no procedure. |
+  | 164.310(a)(2)(iv) | The text named no policy or procedure. |
+  | 164.310(b) | Left out what the policies specify: the proper functions, the manner of performing them, and the physical surroundings. |
+  | 164.310(c) | Left out that all workstations are covered, and the purpose: access only for authorized users. |
+  | 164.310(d)(1) | Left out hardware, and the difference between movement into, out of and within a facility. The expected outputs named no procedure. |
+  | 164.310(d)(2)(i) | Left out hardware. The text named no policy or procedure. |
+  | 164.310(d)(2)(ii) | The text named no procedure. |
+  | 164.310(d)(2)(iv) | Left out that the copy is exact and made when needed. |
+  | 164.312(a)(1) | Left out the systems concerned, and that the access rights come from 164.308(a)(4). The expected outputs named no procedure. |
+  | 164.312(a)(2)(ii) | Left out implementation as needed. |
+  | 164.312(a)(2)(iii) | Left out that the system ends the session, not a person. The electronic procedure is a function of the system, not a written procedure. |
+  | 164.312(a)(2)(iv) | Added the limit "as appropriate", which belongs to 164.312(e)(2)(ii). |
+  | 164.312(b) | Left out systems that use the information without containing it, and the kinds of mechanism. |
+  | 164.312(c)(1) | The expected outputs named no procedure. |
+  | 164.312(d) | Left out the information concerned. The text and the expected outputs named no procedure. |
+  | 164.312(e)(2)(i) | Left out detection and that the duty lasts until disposal. |
+  | 164.314(a)(1) | Named safeguards; the regulation refers to the content rules of 164.314(a)(2). |
+  | 164.314(a)(2)(i) | Left out breaches of unsecured information. |
+  | 164.314(a)(2)(ii) | The regulation offers this as an alternative to a contract; the set binds it for every covered entity. The older text did not name the requirements that the arrangement meets. |
+  | 164.316(a) | Left out the factors to take into account and the documentation of changes. |
+  | 164.316(b)(1) | Left out that policies and procedures may be kept in electronic form, and records of activities. |
+  | 164.316(b)(2)(iii) | Asked for an update at every periodic review; the regulation asks for updates as needed. |
+
+- **Titles.** All 63 clauses have a new title that names the subject. The older
+  title only repeated the clause number. For the clauses that this list does not
+  name, the title is the only change.
 
 ## What the tool does not do
 

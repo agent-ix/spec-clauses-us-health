@@ -80,7 +80,7 @@
       "id": "164.308(a)(1)(ii)(A)",
       "force": "mandatory",
       "title": "Assessment of risks and vulnerabilities",
-      "text": "Conduct an accurate and thorough assessment of risks and vulnerabilities to electronic protected health information.",
+      "text": "Assess accurately and thoroughly the potential risks and vulnerabilities to the confidentiality, integrity, and availability of the electronic protected health information that you hold.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -96,8 +96,8 @@
     {
       "id": "164.308(a)(1)(ii)(B)",
       "force": "mandatory",
-      "title": "Reduction of identified risks",
-      "text": "Implement security measures sufficient to reduce identified risks and vulnerabilities to a reasonable and appropriate level.",
+      "title": "Reduction of risks and vulnerabilities",
+      "text": "Implement security measures that reduce risks and vulnerabilities to a reasonable and appropriate level, as compliance with § 164.306(a) requires.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -150,7 +150,7 @@
       "id": "164.308(a)(2)",
       "force": "mandatory",
       "title": "Named security official",
-      "text": "Assign security responsibility to an identified security official.",
+      "text": "Identify the security official who is responsible for developing and implementing the policies and procedures of the Security Rule.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -167,7 +167,7 @@
       "id": "164.308(a)(3)(i)",
       "force": "mandatory",
       "title": "Appropriate access for the workforce",
-      "text": "Implement procedures that ensure workforce members have appropriate access and prevent access by those who should not have it.",
+      "text": "Implement policies and procedures that give every workforce member appropriate access to electronic protected health information, as authorized under § 164.308(a)(4), and that keep members without this authorization from obtaining access.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -240,7 +240,7 @@
       "id": "164.308(a)(4)(i)",
       "force": "mandatory",
       "title": "Rules for authorizing access",
-      "text": "Implement policies and procedures for authorizing access to electronic protected health information.",
+      "text": "Implement policies and procedures for authorizing access to electronic protected health information that are consistent with the applicable requirements of the Privacy Rule (subpart E).",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -277,7 +277,7 @@
       "id": "164.308(a)(4)(ii)(B)",
       "force": "mandatory",
       "title": "Granting of access",
-      "text": "Establish policies and procedures for granting access to electronic protected health information through appropriate system resources.",
+      "text": "Implement policies and procedures for granting access to electronic protected health information, for example through a workstation, transaction, program, or process.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -295,7 +295,7 @@
       "id": "164.308(a)(4)(ii)(C)",
       "force": "mandatory",
       "title": "Setup and change of access rights",
-      "text": "Establish, document, review, and modify users’ access rights under the organization’s access authorization policies.",
+      "text": "Implement policies and procedures that establish, document, review, and modify users’ access rights to workstations, transactions, programs, and processes, based on your access authorization policies.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -313,7 +313,7 @@
       "id": "164.308(a)(5)(i)",
       "force": "mandatory",
       "title": "Security training for the whole workforce",
-      "text": "Implement a security awareness and training program for workforce members, including management.",
+      "text": "Implement a security awareness and training program for all workforce members, including management.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -439,7 +439,7 @@
       "id": "164.308(a)(7)(i)",
       "force": "mandatory",
       "title": "Policies for emergencies",
-      "text": "Establish policies and procedures for responding to emergencies that damage systems containing electronic protected health information.",
+      "text": "Establish, and implement as needed, policies and procedures for responding to an emergency or other occurrence, such as a fire, vandalism, a system failure, or a natural disaster, that damages systems containing electronic protected health information.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -581,7 +581,7 @@
       "id": "164.308(b)(3)",
       "force": "mandatory",
       "title": "Written contract for the assurances",
-      "text": "Document satisfactory assurances through a written contract or other arrangement.",
+      "text": "Document the satisfactory assurances in a written contract or other arrangement with the business associate that meets the applicable requirements of § 164.314(a).",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -616,7 +616,7 @@
       "id": "164.310(a)(2)(i)",
       "force": "mandatory",
       "title": "Facility access during recovery",
-      "text": "Establish procedures for facility access that support restoration after an emergency or other occurrence.",
+      "text": "Establish, and implement as needed, procedures that allow facility access in an emergency, to support the restoration of lost data under the disaster recovery plan and the emergency mode operation plan.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -634,7 +634,7 @@
       "id": "164.310(a)(2)(ii)",
       "force": "mandatory",
       "title": "Protection of the facility and its equipment",
-      "text": "Establish facility security plans and safeguards against unauthorized physical access, tampering, and theft.",
+      "text": "Implement policies and procedures that safeguard the facility and the equipment in it from unauthorized physical access, tampering, and theft.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -652,7 +652,7 @@
       "id": "164.310(a)(2)(iii)",
       "force": "mandatory",
       "title": "Facility access by role",
-      "text": "Control and validate access to facilities based on a person’s role or function. Include visitors, and access to software programs for testing and revision.",
+      "text": "Follow procedures that control and validate a person’s access to facilities based on that person’s role or function. Include visitors, and access to software programs for testing and revision.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -670,7 +670,7 @@
       "id": "164.310(a)(2)(iv)",
       "force": "mandatory",
       "title": "Records of facility repairs",
-      "text": "Document security-related repairs and modifications to facility components such as hardware, walls, doors, and locks.",
+      "text": "Implement policies and procedures to document repairs and modifications to the physical parts of a facility that concern security, such as hardware, walls, doors, and locks.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -688,7 +688,7 @@
       "id": "164.310(b)",
       "force": "mandatory",
       "title": "Use of workstations",
-      "text": "Implement policies and procedures for workstation use that protect electronic protected health information.",
+      "text": "Implement policies and procedures that specify, for a workstation or class of workstation that can access electronic protected health information, the proper functions to perform, the manner of performing them, and the physical attributes of the surroundings.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -706,7 +706,7 @@
       "id": "164.310(c)",
       "force": "mandatory",
       "title": "Physical protection of workstations",
-      "text": "Implement physical safeguards for workstations that access electronic protected health information.",
+      "text": "Implement physical safeguards for all workstations that access electronic protected health information, to restrict access to authorized users.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -723,7 +723,7 @@
       "id": "164.310(d)(1)",
       "force": "mandatory",
       "title": "Movement of hardware and media",
-      "text": "Implement policies and procedures for receipt, removal, and movement of hardware and electronic media containing protected health information.",
+      "text": "Implement policies and procedures for the receipt and removal of hardware and electronic media containing electronic protected health information into and out of a facility, and for their movement within the facility.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -741,7 +741,7 @@
       "id": "164.310(d)(2)(i)",
       "force": "mandatory",
       "title": "Disposal of information and media",
-      "text": "Dispose of electronic protected health information and the media on which it is stored securely.",
+      "text": "Implement policies and procedures for the final disposal of electronic protected health information and of the hardware or electronic media on which it is stored.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -759,7 +759,7 @@
       "id": "164.310(d)(2)(ii)",
       "force": "mandatory",
       "title": "Erasure before media are used again",
-      "text": "Remove electronic protected health information from electronic media before reuse.",
+      "text": "Implement procedures to remove electronic protected health information from electronic media before the media are made available for reuse.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -812,7 +812,7 @@
       "id": "164.312(a)(1)",
       "force": "mandatory",
       "title": "Technical limits on access",
-      "text": "Implement technical policies and procedures that allow access only to authorized persons or software programs.",
+      "text": "Implement technical policies and procedures for information systems that maintain electronic protected health information, to allow access only to persons and software programs with access rights granted under § 164.308(a)(4).",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -848,7 +848,7 @@
       "id": "164.312(a)(2)(ii)",
       "force": "mandatory",
       "title": "Access to information in an emergency",
-      "text": "Establish procedures for obtaining necessary electronic protected health information during an emergency.",
+      "text": "Establish, and implement as needed, procedures for obtaining necessary electronic protected health information during an emergency.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -866,7 +866,7 @@
       "id": "164.312(a)(2)(iii)",
       "force": "mandatory",
       "title": "End of inactive sessions",
-      "text": "Terminate an electronic session after a predetermined period of inactivity.",
+      "text": "Implement electronic procedures that terminate an electronic session after a predetermined period of inactivity.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -884,7 +884,7 @@
       "id": "164.312(a)(2)(iv)",
       "force": "mandatory",
       "title": "Encrypting and decrypting information",
-      "text": "Encrypt and decrypt electronic protected health information as appropriate.",
+      "text": "Implement a mechanism to encrypt and decrypt electronic protected health information.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -901,7 +901,7 @@
       "id": "164.312(b)",
       "force": "mandatory",
       "title": "Recording and examining system activity",
-      "text": "Implement mechanisms that record and examine activity in systems containing electronic protected health information.",
+      "text": "Implement hardware, software, or procedural mechanisms that record and examine activity in information systems that contain or use electronic protected health information.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -953,7 +953,7 @@
       "id": "164.312(d)",
       "force": "mandatory",
       "title": "Identity check before access",
-      "text": "Follow procedures to verify that a person or entity seeking access is who or what it claims to be.",
+      "text": "Follow procedures to verify that a person or entity seeking access to electronic protected health information is who or what it claims to be.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -1060,7 +1060,7 @@
       "id": "164.314(a)(2)(ii)",
       "force": "mandatory",
       "title": "Other arrangement of a covered entity",
-      "text": "A covered entity may use another arrangement that meets the referenced requirements in place of a business associate contract.",
+      "text": "A covered entity may use another arrangement that meets § 164.504(e)(3) in place of a business associate contract.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -1104,7 +1104,7 @@
       "id": "164.316(a)",
       "force": "mandatory",
       "title": "Policies and procedures for the whole rule",
-      "text": "Implement reasonable and appropriate policies and procedures to comply with the Security Rule.",
+      "text": "Implement reasonable and appropriate policies and procedures to comply with the Security Rule. Take into account the factors in § 164.306(b)(2): size, complexity, and capabilities; technical infrastructure; costs; and the probability and criticality of risks. Document changes to the policies and procedures.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -1121,7 +1121,7 @@
       "id": "164.316(b)(1)",
       "force": "mandatory",
       "title": "Written policies and records",
-      "text": "Maintain written policies and procedures and written or electronic records of required actions and assessments.",
+      "text": "Maintain the policies and procedures for the Security Rule in written form, and a written record of each action, activity, or assessment that the rule requires to be documented. Either may be electronic.",
       "subjects": [
         "electronic-protected-health-information"
       ],
@@ -1172,7 +1172,7 @@
       "id": "164.316(b)(2)(iii)",
       "force": "mandatory",
       "title": "Review and update of documentation",
-      "text": "Review and update documentation periodically and when environmental or operational changes affect security.",
+      "text": "Review documentation periodically, and update it as needed when environmental or operational changes affect the security of electronic protected health information.",
       "subjects": [
         "electronic-protected-health-information"
       ],

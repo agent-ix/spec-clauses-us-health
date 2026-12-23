@@ -18,7 +18,7 @@ clause_id	force	outcome	expected_outputs	reason_codes
 11.100(a)	mandatory	unresolved	signer-registry	missing_dimension
 11.100(b)	mandatory	unresolved	signer-registry,approval-trail	missing_dimension
 11.100(c)	mandatory	unresolved	fda-certification-record	missing_dimension
-11.200(a)	mandatory	unresolved	signer-registry,access-control,written-procedure	missing_dimension,missing_dimension
+11.200(a)	mandatory	unresolved	signer-registry,access-control,written-procedure	missing_dimension,missing_dimension,missing_dimension
 11.200(b)	mandatory	unresolved	access-control,system-validation	missing_dimension,missing_dimension
 11.300(a)	mandatory	unresolved	signer-registry,access-control	missing_dimension,missing_dimension
 11.300(b)	mandatory	unresolved	written-procedure	missing_dimension,missing_dimension

@@ -824,9 +824,19 @@
             "value": "used"
           },
           {
-            "op": "eq",
-            "dimension": "signature_basis",
-            "value": "non_biometric"
+            "op": "any",
+            "terms": [
+              {
+                "op": "eq",
+                "dimension": "signature_basis",
+                "value": "non_biometric"
+              },
+              {
+                "op": "eq",
+                "dimension": "signature_method",
+                "value": "identification_code_password"
+              }
+            ]
           }
         ]
       }
