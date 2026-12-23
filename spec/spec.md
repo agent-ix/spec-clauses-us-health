@@ -402,7 +402,7 @@ facts are recorded against artifact instances with a person's attestation.
 | `VI.E`, `820.10(c)` | `software-architecture` | `record` | `spec-objects-architecture` `part`, `port`, `connection`, and `allocation` artifacts; ADR artifacts from `spec-artifacts-process`; rendered by `quoin dossier generate --doc architecture` |
 | `VI.F.enhanced` | `software-design` | `document` | Customer-provided software design specification; no toolchain producer |
 | `VI.G`, `820.10(b)(2)`, `820.10(b)(4)`, `820.45(a)`, `820.45(c)` | `written-procedure` | `procedure` | Customer-owned written procedure; no toolchain producer |
-| `VI.G.enhanced` | `configuration-management-plan` | `document` | Customer-provided configuration-management and maintenance plan; no toolchain producer |
+| `VI.G.enhanced` | `configuration-management-plan` | `document` | Configuration-management and maintenance plans: `dossier generate --doc configuration-management-plan` renders the configuration management plan from the `configuration_management_plan` record the customer authors, or it is a customer-provided document; the maintenance plan is always a customer-provided document |
 | `VI.H`, `VI.H.enhanced`, `820.10(c)` | `verification-records` | `record` | `quire matrix` / `quoin matrix` results and `quoin evidence record`; rendered by `quoin dossier generate --doc verification-report` and `--doc trace-matrix` |
 | `VI.I`, `820.10(a)`, `820.45(b)` | `release-record` | `record` | Release evidence snapshot produced by `quoin release snapshot`; rendered by `quoin dossier generate --doc release-record` |
 | `VI.J` | `anomaly-list` | `record` | Unresolved anomalies reported by `quoin anomaly report`; rendered by `quoin dossier generate --doc anomalies` |
@@ -452,7 +452,7 @@ does not claim cross-repository enforcement.
 | `health-data-flows` | `record` | Health-data flow projection produced by `quire relations --health-data-flows` from the declared architecture model. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet. |
 | `ephi-access-control` | `record` | Access-control records for the ePHI system: `spec-objects-security` `security.role`, `security.permission`, `security.auth_flow`, `security.mfa_method`, `security.password_policy` and `security.session_config` records the customer authors, or customer-supplied evidence; the clause set defines no producer. |
 | `threat-model` | `record` | Product threat model and trust-boundary analysis, generated from `spec-objects-security` threat model records. No accepted evidence: only the document generated from those records proves this, and this set names no evidence record kind for it yet. |
-| `security-risk-assessment` | `document` | Customer-provided cybersecurity risk assessment covering risks, controls, residual risk, and the rationale for each risk decision; no toolchain producer. |
+| `security-risk-assessment` | `document` | Cybersecurity risk assessment covering risks, controls, residual risk, and the rationale for each risk decision: `dossier generate --doc cybersecurity-risk-assessment` renders it from the `spec-objects-security` risk and control records the customer authors, or it is a customer-provided document. |
 | `security-architecture-views` | `record` | Security-relevant data-flow findings reported by `quire relations --flow` over `spec-objects-security` trust boundaries; the architecture views document itself is customer-provided. No accepted evidence: the customer's document alone does not show the result of the data-flow check, and this set names no evidence record kind for that result yet. |
 | `vulnerability-assessment` | `record` | Unresolved anomalies reported by `quoin anomaly report` and vulnerability findings recorded with `quoin evidence record --adapter osv-scanner`; the assessment of each is authored by a person. |
 | `cybersecurity-test-results` | `record` | Security test runs recorded with `quoin evidence record` using the `sarif`, `osv-scanner`, `cargo-deny`, or `junit` adapter; dynamic and penetration test results are customer-supplied. |
@@ -469,7 +469,7 @@ does not claim cross-repository enforcement.
 | `documentation-level-decision` | `document` | Customer-provided statement of the chosen documentation level (basic or enhanced) and the reasons for the choice; a person decides the level and the toolchain never assigns it; no toolchain producer. |
 | `software-description` | `document` | Customer-provided software function, input, output, and platform description; no toolchain producer. |
 | `software-design` | `document` | Customer-provided software design specification; no toolchain producer. |
-| `configuration-management-plan` | `document` | Customer-provided configuration-management and maintenance plan; no toolchain producer. |
+| `configuration-management-plan` | `document` | Configuration-management and maintenance plans: `dossier generate --doc configuration-management-plan` renders the configuration management plan from the `configuration_management_plan` record the customer authors, or it is a customer-provided document; the maintenance plan is always a customer-provided document. |
 
 ### US Output Producers
 
@@ -602,7 +602,8 @@ through the Quire CLI pinned in `tools/package.json`:
 - `publish`: `quire publish-check` accepts the module.
 - `submissions`: the FDA submission profile names every clause of the two FDA
   guidance sets exactly once and nothing else, gives each enhanced-level clause
-  a section of its own, and is in the npm package (FR-022).
+  a section of its own, names the dossier documents that render the evidence in
+  place of items the manufacturer supplies, and is in the npm package (FR-022).
 - `spec`: `quire validate` accepts `spec/**/*.md` and the Markdown of
   `tests/corpus/`.
 

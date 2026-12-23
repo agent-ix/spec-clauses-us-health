@@ -43,8 +43,9 @@ outside this requirement's enforceable scope.
 - A `procedure` output MAY list `customer-artifact`. The entry matters only for
   a clause that also expects a record or a document; a clause whose outputs are
   all procedures stays under [FR-006](./FR-006-customer-owned-obligations.md).
-- An output whose text accepts typed records or customer-supplied evidence, as
-  `ephi-access-control` does, SHALL list `customer-artifact` for the
+- An output whose text accepts typed records, or a document a command renders
+  from them, or customer-supplied evidence, as `ephi-access-control` and
+  `security-risk-assessment` do, SHALL list `customer-artifact` for the
   customer-supplied form only; its typed records close no clause until an
   evidence record kind covers them.
 - An output SHALL list `customer-artifact` exactly when the Customer Documents
@@ -63,14 +64,14 @@ Catalog; `README, You supply` is that column of the tables in `README.md`.
 | `additional-cybersecurity-requirement-records` | Customer-provided evidence of compliance with cybersecurity requirements FDA establishes by regulation under 524B(b)(4) | catalog |
 | `advisory-notice-records` | Customer-provided records of advisory notices and related actions | catalog |
 | `complaint-records` | Customer-provided complaint intake, evaluation, investigation, and response records | catalog |
-| `configuration-management-plan` | Customer-provided configuration-management and maintenance plan | catalog |
+| `configuration-management-plan` | the maintenance plan is always a customer-provided document | catalog |
 | `device-identification-record` | Customer-provided device identity and UDI assignment records | catalog |
 | `documentation-level-decision` | Customer-provided statement of the chosen documentation level (basic or enhanced) and the reasons for the choice | catalog |
 | `ephi-access-control` | customer-supplied evidence | catalog |
 | `fda-certification-record` | Evidence that the certification was submitted to FDA | README, You supply |
 | `labeling-inspection-records` | Customer-provided labeling and packaging inspection records | catalog |
 | `regulatory-report-records` | Customer-provided records of reports to regulatory authorities | catalog |
-| `security-risk-assessment` | Customer-provided cybersecurity risk assessment covering risks, controls, residual risk, and the rationale for each risk decision | catalog |
+| `security-risk-assessment` | or it is a customer-provided document | catalog |
 | `service-records` | Customer-provided device servicing records | catalog |
 | `software-description` | Customer-provided software function, input, output, and platform description | catalog |
 | `software-design` | Customer-provided software design specification | catalog |

@@ -35,10 +35,13 @@ sets.
 - The `soup-list` output SHALL name `quoin soup report`. The
   `security-risk-records` output SHALL name the `spec-objects-security` module
   whose threat, risk, and control records the customer authors.
-- The postmarket vulnerability-management plan, the security risk assessment,
-  and the evidence for requirements FDA establishes by regulation under
-  `524B(b)(4)` SHALL be customer-provided documents; the toolchain has no
-  producer for them.
+- The postmarket vulnerability-management plan and the evidence for
+  requirements FDA establishes by regulation under `524B(b)(4)` SHALL be
+  customer-provided documents; the toolchain has no producer for them.
+- The `security-risk-assessment` output SHALL name `dossier generate --doc
+  cybersecurity-risk-assessment`, which renders it from the customer's
+  `spec-objects-security` risk and control records, and SHALL accept a
+  customer-provided document in its place.
 - The catalog check SHALL compare names, kinds, and descriptions across every
   US set and fail on a conflicting declaration.
 
