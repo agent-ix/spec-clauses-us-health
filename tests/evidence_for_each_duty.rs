@@ -56,17 +56,18 @@ fn expected_outputs(set: &Value, id: &str) -> Vec<String> {
 #[test]
 #[trace("FR-012-AC-13")]
 fn clearinghouse_isolation_binds_only_a_clearinghouse_in_a_larger_organization() {
-    for role in [
-        "hipaa_role=covered_entity",
-        "hipaa_role=business_associate",
-    ] {
+    for role in ["hipaa_role=covered_entity", "hipaa_role=business_associate"] {
         for (answer, expected) in [
             (Some("clearinghouse_in_larger_organization=yes"), YES),
             (Some("clearinghouse_in_larger_organization=no"), NO),
             (None, OPEN),
         ] {
             let answers: Vec<&str> = [Some(role), answer].into_iter().flatten().collect();
-            assert_eq!(outcomes(HIPAA, &answers)[ISOLATION], expected, "{answers:?}");
+            assert_eq!(
+                outcomes(HIPAA, &answers)[ISOLATION],
+                expected,
+                "{answers:?}"
+            );
         }
     }
 }

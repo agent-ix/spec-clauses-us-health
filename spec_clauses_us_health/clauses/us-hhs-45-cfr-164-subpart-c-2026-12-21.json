@@ -21,6 +21,18 @@
         "covered_entity",
         "business_associate"
       ]
+    },
+    "clearinghouse_in_larger_organization": {
+      "values": [
+        "yes",
+        "no"
+      ]
+    },
+    "business_associate_arrangement": {
+      "values": [
+        "contract",
+        "other_arrangement"
+      ]
     }
   },
   "outputCatalog": {
@@ -54,9 +66,41 @@
       "kind": "record",
       "description": "Access-control records for the ePHI system: `spec-objects-security` `security.role`, `security.permission`, `security.auth_flow`, `security.mfa_method`, `security.password_policy` and `security.session_config` records the customer authors, or customer-supplied evidence; the clause set defines no producer.",
       "producers": ["customer-artifact"]
+    },
+    "security-measure-review-records": {
+      "kind": "record",
+      "description": "Customer-provided records of each review of the security measures: what was reviewed, what was modified, and the documentation updated.",
+      "producers": ["customer-artifact"]
+    },
+    "security-evaluation-report": {
+      "kind": "document",
+      "description": "Customer-provided report of the periodic technical and nontechnical evaluation: how far the security policies and procedures meet the Security Rule.",
+      "producers": ["customer-artifact"]
+    },
+    "business-associate-contract": {
+      "kind": "document",
+      "description": "Customer-provided business associate contract or other arrangement.",
+      "producers": ["customer-artifact"]
     }
   },
   "clauses": [
+    {
+      "id": "164.306(e)",
+      "force": "mandatory",
+      "title": "Maintenance of security measures",
+      "text": "Review the security measures implemented under the Security Rule and modify them as needed, so that the protection of electronic protected health information stays reasonable and appropriate, and update their documentation as § 164.316(b)(2)(iii) requires.",
+      "subjects": [
+        "electronic-protected-health-information"
+      ],
+      "obligatedActors": [],
+      "approvalRoles": [],
+      "styles": {
+        "implementation": "required"
+      },
+      "expectedOutputs": [
+        "security-measure-review-records"
+      ]
+    },
     {
       "id": "164.308(a)(1)(i)",
       "force": "mandatory",
@@ -271,7 +315,12 @@
       "expectedOutputs": [
         "ephi-access-control",
         "written-procedure"
-      ]
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "clearinghouse_in_larger_organization",
+        "value": "yes"
+      }
     },
     {
       "id": "164.308(a)(4)(ii)(B)",
@@ -556,8 +605,7 @@
         "implementation": "required"
       },
       "expectedOutputs": [
-        "security-controls",
-        "security-risk-records"
+        "security-evaluation-report"
       ]
     },
     {
@@ -574,7 +622,7 @@
         "implementation": "required"
       },
       "expectedOutputs": [
-        "written-procedure"
+        "business-associate-contract"
       ]
     },
     {
@@ -591,7 +639,7 @@
         "implementation": "required"
       },
       "expectedOutputs": [
-        "written-procedure"
+        "business-associate-contract"
       ]
     },
     {
@@ -1036,7 +1084,7 @@
         "implementation": "required"
       },
       "expectedOutputs": [
-        "written-procedure"
+        "business-associate-contract"
       ]
     },
     {
@@ -1053,7 +1101,7 @@
         "implementation": "required"
       },
       "expectedOutputs": [
-        "written-procedure"
+        "business-associate-contract"
       ]
     },
     {
@@ -1070,12 +1118,22 @@
         "implementation": "required"
       },
       "expectedOutputs": [
-        "written-procedure"
+        "business-associate-contract"
       ],
       "applicability": {
-        "op": "eq",
-        "dimension": "hipaa_role",
-        "value": "covered_entity"
+        "op": "all",
+        "terms": [
+          {
+            "op": "eq",
+            "dimension": "hipaa_role",
+            "value": "covered_entity"
+          },
+          {
+            "op": "eq",
+            "dimension": "business_associate_arrangement",
+            "value": "other_arrangement"
+          }
+        ]
       }
     },
     {
@@ -1092,7 +1150,7 @@
         "implementation": "required"
       },
       "expectedOutputs": [
-        "written-procedure"
+        "business-associate-contract"
       ],
       "applicability": {
         "op": "eq",
