@@ -13,6 +13,7 @@ autobenches = false
 
 [dev-dependencies]
 serde_json = "1"
+agent-ix-clause-pack-test-support = { git = "https://github.com/agent-ix/spec-objects-security", rev = "315f942a69d4fe7aa331e62d1c797962165a8df6" }
 
 [[test]]
 name = "clauses"
