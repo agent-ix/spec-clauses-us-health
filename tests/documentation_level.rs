@@ -204,12 +204,7 @@ fn quoin_refuses_the_profile_and_writes_nothing() {
     let work = scratch("quoin-refuses");
     repository(&work, "basic", "basic");
     let quoin = root().join("tools/node_modules/.bin/quoin");
-    let output = run(
-        Command::new(&quoin).arg("dossier"),
-        &work,
-        "generate",
-        &[],
-    );
+    let output = run(Command::new(&quoin).arg("dossier"), &work, "generate", &[]);
     let said = format!(
         "{}{}",
         String::from_utf8_lossy(&output.stdout),

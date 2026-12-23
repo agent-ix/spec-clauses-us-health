@@ -160,7 +160,9 @@ fn only_the_parts_no_document_renders_stay_client_items() {
 fn no_section_asks_for_what_a_document_renders() {
     for id in ["524B(a)", "524B(b)(2)", "524B(b)(2)(A)", "524B(b)(2)(B)"] {
         let sections = sections();
-        let (documents, _) = sections.get(id).unwrap_or_else(|| panic!("no section {id}"));
+        let (documents, _) = sections
+            .get(id)
+            .unwrap_or_else(|| panic!("no section {id}"));
         assert!(
             documents
                 .iter()
