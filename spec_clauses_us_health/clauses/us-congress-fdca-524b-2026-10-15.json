@@ -32,15 +32,16 @@
   "outputCatalog": {
     "security-risk-records": {
       "kind": "record",
-      "description": "`spec-objects-security` threat, risk, and control records."
+      "description": "`spec-objects-security` threat, risk, and control records. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
     },
     "soup-list": {
       "kind": "record",
-      "description": "Software of unknown provenance (SOUP) report produced by `quoin soup report`."
+      "description": "Software of unknown provenance (SOUP) report produced by `quoin soup report`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet."
     },
     "vulnerability-management-plan": {
       "kind": "document",
-      "description": "Customer-provided postmarket vulnerability monitoring, patching, and coordinated vulnerability disclosure plan; no toolchain producer."
+      "description": "Customer-provided postmarket vulnerability monitoring, patching, and coordinated vulnerability disclosure plan; no toolchain producer.",
+      "producers": ["customer-artifact"]
     },
     "vulnerability-assessment": {
       "kind": "record",
@@ -54,7 +55,8 @@
     },
     "additional-cybersecurity-requirement-records": {
       "kind": "document",
-      "description": "Customer-provided evidence of compliance with cybersecurity requirements FDA establishes by regulation under 524B(b)(4); no toolchain producer."
+      "description": "Customer-provided evidence of compliance with cybersecurity requirements FDA establishes by regulation under 524B(b)(4); no toolchain producer.",
+      "producers": ["customer-artifact"]
     }
   },
   "clauses": [

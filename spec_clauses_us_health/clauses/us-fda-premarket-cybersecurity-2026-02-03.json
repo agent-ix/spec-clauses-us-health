@@ -26,11 +26,12 @@
   "outputCatalog": {
     "threat-model": {
       "kind": "record",
-      "description": "Product threat model and trust-boundary analysis, produced by `quoin dossier generate --doc threat-model` from `spec-objects-security` threat model records."
+      "description": "Product threat model and trust-boundary analysis, generated from `spec-objects-security` threat model records. No accepted evidence: only the document generated from those records proves this, and this set names no evidence record kind for it yet."
     },
     "security-risk-assessment": {
       "kind": "document",
-      "description": "Customer-provided cybersecurity risk assessment covering risks, controls, residual risk, and the rationale for each risk decision; no toolchain producer."
+      "description": "Customer-provided cybersecurity risk assessment covering risks, controls, residual risk, and the rationale for each risk decision; no toolchain producer.",
+      "producers": ["customer-artifact"]
     },
     "sbom": {
       "kind": "record",
@@ -44,7 +45,7 @@
     },
     "security-architecture-views": {
       "kind": "record",
-      "description": "Security-relevant data-flow findings reported by `quire relations --flow` over `spec-objects-security` trust boundaries; the architecture views document itself is customer-provided."
+      "description": "Security-relevant data-flow findings reported by `quire relations --flow` over `spec-objects-security` trust boundaries; the architecture views document itself is customer-provided. No accepted evidence: the customer's document alone does not show the result of the data-flow check, and this set names no evidence record kind for that result yet."
     },
     "cybersecurity-test-results": {
       "kind": "record",
@@ -53,7 +54,8 @@
     },
     "vulnerability-management-plan": {
       "kind": "document",
-      "description": "Customer-provided postmarket vulnerability monitoring, patching, and coordinated vulnerability disclosure plan; no toolchain producer."
+      "description": "Customer-provided postmarket vulnerability monitoring, patching, and coordinated vulnerability disclosure plan; no toolchain producer.",
+      "producers": ["customer-artifact"]
     }
   },
   "clauses": [

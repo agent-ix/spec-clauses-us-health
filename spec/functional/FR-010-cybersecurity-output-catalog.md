@@ -18,8 +18,9 @@ sets.
 
 - The US catalog SHALL contain the cybersecurity output rows in
   [the master specification](../spec.md), each naming a producer command that
-  exists in the installed toolchain or identifying the output as
-  customer-provided with no toolchain producer.
+  exists in the installed toolchain, naming the module whose records the output
+  comes from, or identifying the output as customer-provided with no toolchain
+  producer.
 - The two new sets SHALL declare the kind and description from the shared
   catalog for every output they use.
 - The SBOM SHALL use a dedicated `sbom` output so lifecycle fields are explicit
@@ -28,9 +29,9 @@ sets.
 - The `sbom` output SHALL name `quoin evidence record --adapter sbom` and
   `quoin soup report` for the component lifecycle fields. The customer runs the
   SBOM generator.
-- The `threat-model` output SHALL name `quoin dossier generate --doc
-  threat-model`; the `cybersecurity-test-results` output SHALL name the
-  `sarif`, `osv-scanner`, `cargo-deny`, and `junit` evidence adapters.
+- The `threat-model` output SHALL name the `spec-objects-security` threat model
+  records it is generated from; the `cybersecurity-test-results` output SHALL
+  name the `sarif`, `osv-scanner`, `cargo-deny`, and `junit` evidence adapters.
 - The `soup-list` output SHALL name `quoin soup report`. The
   `security-risk-records` output SHALL name the `spec-objects-security` module
   whose threat, risk, and control records the customer authors.
