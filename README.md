@@ -340,9 +340,11 @@ larger organization. The third affects only a covered entity, at
 164.314(a)(2)(i) and (ii): answer `other_arrangement` when it relies on an
 arrangement that meets 164.504(e)(3) in place of a contract, and evaluate once
 for each kind you have. Such an arrangement is a memorandum of understanding or
-other law between governmental entities, or, for an associate that acts under a
+other law between governmental entities; for an associate that acts under a
 legal mandate, a good-faith attempt to obtain the assurances and, if it fails,
-a record of the attempt and the reasons.
+a record of the attempt and the reasons; or, when you disclose only a limited
+data set for health care operations, a data use agreement with the associate
+(164.504(e)(3)(iv)).
 Required and addressable implementation specifications are handled separately;
 an addressable one can be met directly, by an alternative measure, or by a
 recorded decision that it is not reasonable and appropriate.
@@ -549,10 +551,9 @@ force or its style. Every clause was compared with the regulation.
 
 - **Evidence checks are shallow.** `quoin discharge` shows a clause as
   compliant when a direct fact with evidence references and an attestation is
-  recorded. In a test run on the current release, a reference to a file that does not exist was
-  accepted the same way. Check that each evidence reference points to the
-  intended file and that the file exists; the matrix does not check the
-  referenced file.
+  recorded. A reference that is a file path, or that names a record that is not
+  in the evidence store, is refused. Nothing reads the content of the evidence: check that each reference
+  points to the intended record.
 - **Your documents prove little by themselves.** An output that lists
   `customer-artifact` under `producers` accepts a document you supply, recorded
   with `quoin evidence record-customer-artifact`. The record shows who supplied
@@ -578,16 +579,10 @@ There is no Python.
 ```bash
 make modules        # npm ci in tools/: the pinned Quire CLI and modules
 make test           # cargo test
+make test-package   # the profiles and the matrix with the installed programs
 make publish-check  # quire publish-check on the module
 make lint           # cargo fmt --check, clippy
 make pack           # npm pack --dry-run
-```
-
-The tests of FR-022-AC-7 and FR-022-AC-8 need a Dossier build after 0.2.0 and
-do not run by default. To run them, set `DOSSIER_BIN` to that program:
-
-```bash
-DOSSIER_BIN=/path/to/dossier cargo test --test documentation_level -- --include-ignored
 ```
 
 The main test suites: `clauses` evaluates each case in
@@ -609,3 +604,15 @@ compare each clause with the source and record the result in
 `tests/comparison/`. CI (`.github/workflows/ci.yml`) runs
 the same targets and is dispatched manually; the release workflow runs
 `make publish-check` before publishing.
+
+`regulation_text`, `sources` and `crosswalk` compare the sets with the stored
+text of the regulations and with the NIST workbook rows.
+[`tests/fixtures/ecfr/README.md`](tests/fixtures/ecfr/README.md) says how to move
+a set to a later date. [`spec/spec.md`](spec/spec.md#verification) lists the
+other suites.
+
+`make test-package` installs the module and prints the requirements matrix and
+the trace matrix from recorded evidence, and checks the documentation level
+against the decision record (FR-022-AC-7 and AC-8). Set `PACKAGE_CONSUMER`, `QUOIN` and
+`QUIRE` to the three programs. The person who releases the module runs it before
+the tag; CI does not run it.

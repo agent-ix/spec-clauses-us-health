@@ -63,6 +63,7 @@ through Dossier's evaluation, never by the profile.
 | FR-022-AC-11 | The `VI.G.enhanced` section names `configuration-management-plan` and only the `software-maintenance-plan` item; the `VII.C.2` section holds that clause alone, names `cybersecurity-risk-assessment` and only the `cybersecurity-processes` item. | Test |
 | FR-022-AC-12 | The four 524B sections above name `cybersecurity-risk-assessment`, and no section has a `clientProvided` item `development-practices`, `configuration-management-plan`, `security-risk-assessment` or `security-risk-records`. | Test |
 | FR-022-AC-13 | Quoin 0.46.0 refuses the shipped profile, naming a section and a document kind it does not have, and writes nothing. | Test |
+| FR-022-AC-14 | Every section holds exactly the clauses, documents and client-provided items of the reviewed list `tests/fixtures/submission-documents.tsv`; a section that loses or changes a document is refused. | Test |
 
 ## Dependencies
 

@@ -86,7 +86,9 @@ result, and what was corrected or remains open.
   governmental entities it has to accomplish their objectives
   (§ 164.504(e)(3)(i)), and for an associate that acts under a legal mandate the
   covered entity has to attempt the assurances in good faith and document a
-  failure (§ 164.504(e)(3)(ii)). § 164.314(a)(2)(ii) covers both.
+  failure (§ 164.504(e)(3)(ii)), and a limited data set disclosed for health
+  care operations needs a data use agreement (§ 164.504(e)(3)(iv)).
+  § 164.314(a)(2)(ii) covers all three.
   One evaluation describes one arrangement.
 - § 164.310(d)(2)(iii) SHALL list `hardware-media-movement-records`, because the
   paragraph asks for a record of movements.

@@ -66,7 +66,7 @@ infer missing relationships, or claim regulatory compliance.
 | FR-023-AC-3 | Validation selects exactly StR criteria and their own binders; verification evidence is not presented as validation. | Test |
 | FR-023-AC-4 | Design transfer shows the supplied release snapshot as standalone evidence and explicitly leaves the design-output-to-release relationship unbound. | Test |
 | FR-023-AC-5 | `package.json` `files` and the npm staging payload include `trace-matrices/`, and cleanup restores a pre-existing `trace-matrices/` after an interrupted package stage without discarding it when its backup is missing. | Test |
-| FR-023-AC-6 | After installation, `fda-design-controls` is discoverable by the trace-matrix profile selector of `dossier generate` and renders through that command using the exact labels above. | Test |
+| FR-023-AC-6 | After installation, `fda-design-controls` is found by its name and renders through the package consumer's `generate` command, using the exact labels above. | Test |
 
 ## Dependencies
 

@@ -1,9 +1,9 @@
 //! The premarket profile checks the source profile's documentation level
 //! against the decision record (FR-022).
 //!
-//! The profile names documents that only a Dossier release after 0.2.0 renders.
-//! The behaviour tests run the `dossier` program named by `DOSSIER_BIN` and are
-//! ignored without it. The published Quoin pinned in `tools/package.json`
+//! The profile names documents that only a newer package consumer renders.
+//! `make test-package` runs the behaviour tests with the program that
+//! `PACKAGE_CONSUMER` names; `make test` ignores them. The published Quoin pinned in `tools/package.json`
 //! shows what an older program does with the profile.
 
 mod support;
@@ -73,13 +73,14 @@ fn run(program: &mut Command, work: &Path, command: &str, extra: &[&str]) -> Out
         .unwrap_or_else(|e| panic!("{command}: {e}"))
 }
 
-/// Run `dossier <command>` with the shipped profile and return its report.
+/// Run the package consumer's `<command>` with the shipped profile and return its report.
 fn dossier(work: &Path, command: &str, extra: &[&str]) -> Value {
-    let program = std::env::var_os("DOSSIER_BIN").expect("set DOSSIER_BIN to a dossier program");
+    let program = std::env::var_os("PACKAGE_CONSUMER")
+        .expect("set PACKAGE_CONSUMER; see `make test-package`");
     let output = run(&mut Command::new(program), work, command, extra);
     serde_json::from_slice(&output.stdout).unwrap_or_else(|e| {
         panic!(
-            "dossier {command}: {e}: {}{}",
+            "{command}: {e}: {}{}",
             String::from_utf8_lossy(&output.stdout),
             String::from_utf8_lossy(&output.stderr)
         )
@@ -179,7 +180,10 @@ fn the_profile_maps_documentation_level_to_its_decision_record() {
 
 /// Implements: FR-022-AC-7.
 #[test]
-#[ignore = "requires DOSSIER_BIN, a Dossier build after 0.2.0"]
+#[cfg_attr(
+    not(feature = "package-consumer"),
+    ignore = "needs PACKAGE_CONSUMER; run make test-package"
+)]
 fn a_documentation_level_that_differs_from_the_decision_is_flagged() {
     let expected = vec![(
         "context_decision_mismatch".to_owned(),
@@ -195,7 +199,10 @@ fn a_documentation_level_that_differs_from_the_decision_is_flagged() {
 
 /// Implements: FR-022-AC-8.
 #[test]
-#[ignore = "requires DOSSIER_BIN, a Dossier build after 0.2.0"]
+#[cfg_attr(
+    not(feature = "package-consumer"),
+    ignore = "needs PACKAGE_CONSUMER; run make test-package"
+)]
 fn a_documentation_level_that_matches_the_decision_is_not_flagged() {
     for gaps in gaps_of_every_command("level-matches", "enhanced", "enhanced") {
         assert_eq!(gaps, Vec::new());
