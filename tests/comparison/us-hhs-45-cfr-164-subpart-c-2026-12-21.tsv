@@ -1,0 +1,69 @@
+# set: us-hhs/45-cfr-164-subpart-c@2026-12-21
+# source: https://www.ecfr.gov/api/versioner/v1/full/2026-12-21/title-45.xml?part=164&subpart=C
+# compared: 2026-12-22, each clause once, by an AI agent; the text of Subpart C is the same in the 2026-11-12 snapshot
+# not clauses: 164.302 (who must comply), 164.304 (definitions), 164.306 (general rules), 164.314(b) (group health plans), 164.318 (compliance dates)
+# 164.306(d)(3), the assessment and documentation of an addressable specification, is covered by FR-012; 164.306(e), the maintenance of security measures, has no clause of its own
+clause_id	subject	style	bound	procedures	duty_words	result	note
+164.308(a)(1)(i)	Policies against security violations	required	covered entity and business associate	yes	security violations	corrected	Named the reduction of risks, which is 164.308(a)(1)(ii)(B).
+164.308(a)(1)(ii)(A)	Assessment of risks and vulnerabilities	required	covered entity and business associate	no	assessment of risks	unchanged	-
+164.308(a)(1)(ii)(B)	Reduction of identified risks	required	covered entity and business associate	no	reduce identified risks	unchanged	-
+164.308(a)(1)(ii)(C)	Sanctions for workforce members	required	covered entity and business associate	no	sanctions	unchanged	-
+164.308(a)(1)(ii)(D)	Regular review of system activity	required	covered entity and business associate	yes	review records of information-system activity	corrected	The text and the expected outputs named no procedure.
+164.308(a)(2)	Named security official	required	covered entity and business associate	no	security official	unchanged	-
+164.308(a)(3)(i)	Appropriate access for the workforce	required	covered entity and business associate	yes	workforce members have appropriate access	unchanged	-
+164.308(a)(3)(ii)(A)	Authorization and supervision of the workforce	addressable	covered entity and business associate	yes	supervise workforce members	corrected	Left out supervision and the places where the information can be reached.
+164.308(a)(3)(ii)(B)	Clearance of workforce members	addressable	covered entity and business associate	yes	procedures to decide whether; workforce member	corrected	Named authorization and supervision, which is 164.308(a)(3)(ii)(A).
+164.308(a)(3)(ii)(C)	End of workforce access	addressable	covered entity and business associate	yes	employment or other arrangement ends	corrected	Left out that a clearance decision also ends access.
+164.308(a)(4)(i)	Rules for authorizing access	required	covered entity and business associate	yes	procedures for authorizing access	corrected	The expected outputs named no procedure.
+164.308(a)(4)(ii)(A)	Separation of a clearinghouse from its larger organization	required	clearinghouse in a larger organization	yes	clearinghouse; larger organization	open	Binds only a health care clearinghouse that is part of a larger organization; the set has no input for that and binds it for everyone. The text and the expected outputs named no procedure.
+164.308(a)(4)(ii)(B)	Granting of access	addressable	covered entity and business associate	yes	for granting access	unchanged	-
+164.308(a)(4)(ii)(C)	Setup and change of access rights	addressable	covered entity and business associate	yes	modify users’ access rights	unchanged	-
+164.308(a)(5)(i)	Security training for the whole workforce	required	covered entity and business associate	no	awareness and training program	unchanged	-
+164.308(a)(5)(ii)(A)	Regular reminders about security	addressable	covered entity and business associate	no	security reminders	unchanged	-
+164.308(a)(5)(ii)(B)	Defense against malicious software	addressable	covered entity and business associate	yes	malicious software	corrected	The text and the expected outputs named no procedure.
+164.308(a)(5)(ii)(C)	Watch over log-in attempts	addressable	covered entity and business associate	yes	log-in attempts	corrected	The text and the expected outputs named no procedure.
+164.308(a)(5)(ii)(D)	Handling of passwords	addressable	covered entity and business associate	yes	protecting passwords	corrected	Left out the protection of passwords.
+164.308(a)(6)(i)	Policies for security incidents	required	covered entity and business associate	yes	procedures for dealing with security incidents	corrected	Carried the text of 164.308(a)(6)(ii).
+164.308(a)(6)(ii)	Response to security incidents	required	covered entity and business associate	no	harmful effects; document each incident	corrected	Carried the text of 164.308(a)(6)(i). Its expected outputs were activity logs and a procedure; the source asks for the response and its documentation.
+164.308(a)(7)(i)	Policies for emergencies	required	covered entity and business associate	yes	emergencies that damage systems	unchanged	-
+164.308(a)(7)(ii)(A)	Backup copies of information	required	covered entity and business associate	yes	retrievable exact copies	corrected	The text and the expected outputs named no procedure.
+164.308(a)(7)(ii)(B)	Recovery of lost data	required	covered entity and business associate	yes	restore lost data	corrected	The text and the expected outputs named no procedure.
+164.308(a)(7)(ii)(C)	Critical work during an emergency	required	covered entity and business associate	yes	critical business processes	corrected	The text and the expected outputs named no procedure.
+164.308(a)(7)(ii)(D)	Tests of contingency plans	addressable	covered entity and business associate	yes	test contingency plans	corrected	Named emergency procedures, which can be read as 164.312(a)(2)(ii).
+164.308(a)(7)(ii)(E)	Criticality of applications and data	addressable	covered entity and business associate	no	how critical specific applications and data are	corrected	Left out data and the purpose for the contingency plan.
+164.308(a)(8)	Periodic evaluation of security	required	covered entity and business associate	no	evaluate periodically	corrected	Left out the measure of the evaluation: how far policies and procedures meet the rule.
+164.308(b)	Assurances from business associates and subcontractors	required	covered entity and business associate	no	obtain satisfactory assurances	corrected	Covers (b)(1) for a covered entity and (b)(2) for a business associate; the text left out (b)(2).
+164.308(b)(3)	Written contract for the assurances	required	covered entity and business associate	no	written contract	unchanged	-
+164.310(a)(1)	Physical access to systems and facilities	required	covered entity and business associate	yes	limit physical access	corrected	Left out the information systems. The text and the expected outputs named no procedure.
+164.310(a)(2)(i)	Facility access during recovery	addressable	covered entity and business associate	yes	facility access that support restoration	unchanged	-
+164.310(a)(2)(ii)	Protection of the facility and its equipment	addressable	covered entity and business associate	yes	facility security plans	unchanged	-
+164.310(a)(2)(iii)	Facility access by role	addressable	covered entity and business associate	yes	person’s role or function	corrected	Left out visitors and access to software for testing and revision.
+164.310(a)(2)(iv)	Records of facility repairs	addressable	covered entity and business associate	yes	repairs and modifications	unchanged	-
+164.310(b)	Use of workstations	required	covered entity and business associate	yes	workstation use	unchanged	-
+164.310(c)	Physical protection of workstations	required	covered entity and business associate	no	physical safeguards for workstations	unchanged	-
+164.310(d)(1)	Movement of hardware and media	required	covered entity and business associate	yes	receipt, removal, and movement	corrected	Left out hardware. The expected outputs named no procedure.
+164.310(d)(2)(i)	Disposal of information and media	required	covered entity and business associate	yes	dispose of	unchanged	-
+164.310(d)(2)(ii)	Erasure before media are used again	required	covered entity and business associate	yes	before reuse	unchanged	-
+164.310(d)(2)(iii)	Tracking of hardware and media	addressable	covered entity and business associate	no	records of hardware and electronic media movements	unchanged	-
+164.310(d)(2)(iv)	Copy before equipment is moved	addressable	covered entity and business associate	no	before moving equipment	corrected	Left out that the copy is exact and made when needed.
+164.312(a)(1)	Technical limits on access	required	covered entity and business associate	yes	authorized persons or software programs	corrected	The expected outputs named no procedure.
+164.312(a)(2)(i)	Unique identity for each user	required	covered entity and business associate	no	unique name or number	unchanged	-
+164.312(a)(2)(ii)	Access to information in an emergency	required	covered entity and business associate	yes	procedures for obtaining necessary	unchanged	-
+164.312(a)(2)(iii)	End of inactive sessions	addressable	covered entity and business associate	no	period of inactivity	unchanged	-
+164.312(a)(2)(iv)	Encrypting and decrypting information	addressable	covered entity and business associate	no	encrypt and decrypt	unchanged	-
+164.312(b)	Recording and examining system activity	required	covered entity and business associate	no	record and examine activity	unchanged	-
+164.312(c)(1)	Protection from alteration and destruction	required	covered entity and business associate	yes	that protect; improper alteration or destruction	corrected	The expected outputs named no procedure.
+164.312(c)(2)	Confirmation that information is unaltered	addressable	covered entity and business associate	no	electronic mechanisms to confirm	unchanged	-
+164.312(d)	Identity check before access	required	covered entity and business associate	yes	who or what it claims to be	corrected	The text and the expected outputs named no procedure.
+164.312(e)(1)	Protection of information in transmission	required	covered entity and business associate	no	transmitted over communications networks	unchanged	-
+164.312(e)(2)(i)	Detection of changes to transmitted information	addressable	covered entity and business associate	no	improper changes	corrected	Left out detection and that the duty lasts until disposal.
+164.312(e)(2)(ii)	Encryption of transmitted information	addressable	covered entity and business associate	no	mechanism to encrypt	unchanged	-
+164.314(a)(1)	Content rules for business associate contracts	required	covered entity and business associate	no	contract or other arrangement meets the requirements	corrected	Named safeguards; the source refers to the content rules of 164.314(a)(2).
+164.314(a)(2)(i)	What a business associate must promise	required	covered entity and business associate	no	reports security incidents to the covered entity	corrected	Left out breaches of unsecured information.
+164.314(a)(2)(ii)	Other arrangement of a covered entity	required	covered entity	no	may use another arrangement	open	The source offers this as an alternative to a contract; the set binds it for every covered entity.
+164.314(a)(2)(iii)	Contracts with subcontractors	required	business associate	no	between a business associate and its subcontractors	unchanged	-
+164.316(a)	Policies and procedures for the whole rule	required	covered entity and business associate	yes	reasonable and appropriate policies and procedures	unchanged	-
+164.316(b)(1)	Written policies and records	required	covered entity and business associate	yes	maintain written policies	unchanged	-
+164.316(b)(2)(i)	Six-year retention of documentation	required	covered entity and business associate	no	six years	unchanged	-
+164.316(b)(2)(ii)	Documentation for those who need it	required	covered entity and business associate	no	make documentation available	unchanged	-
+164.316(b)(2)(iii)	Review and update of documentation	required	covered entity and business associate	no	update documentation	unchanged	-
