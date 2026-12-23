@@ -50,39 +50,45 @@
   "outputCatalog": {
     "software-requirements": {
       "kind": "record",
-      "description": "Requirements authored with the `spec-artifacts-iso` StR, FR, and NFR archetypes."
+      "description": "Requirements authored with the `spec-artifacts-iso` StR, FR, and NFR archetypes. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
     },
     "release-record": {
       "kind": "record",
-      "description": "Release evidence snapshot produced by `quoin release snapshot`."
+      "description": "Release evidence snapshot produced by `quoin release snapshot`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet."
     },
     "device-identification-record": {
       "kind": "record",
-      "description": "Customer-provided device identity and UDI assignment records; no toolchain producer."
+      "description": "Customer-provided device identity and UDI assignment records; no toolchain producer.",
+      "producers": ["customer-artifact"]
     },
     "written-procedure": {
       "kind": "procedure",
-      "description": "Customer-owned written procedure."
+      "description": "Customer-owned written procedure.",
+      "producers": ["customer-artifact"]
     },
     "traceability-records": {
       "kind": "record",
-      "description": "Customer-provided traceability procedures and device or batch records; no toolchain producer."
+      "description": "Customer-provided traceability procedures and device or batch records; no toolchain producer.",
+      "producers": ["customer-artifact"]
     },
     "complaint-records": {
       "kind": "record",
-      "description": "Customer-provided complaint intake, evaluation, investigation, and response records; no toolchain producer."
+      "description": "Customer-provided complaint intake, evaluation, investigation, and response records; no toolchain producer.",
+      "producers": ["customer-artifact"]
     },
     "regulatory-report-records": {
       "kind": "record",
-      "description": "Customer-provided records of reports to regulatory authorities; no toolchain producer."
+      "description": "Customer-provided records of reports to regulatory authorities; no toolchain producer.",
+      "producers": ["customer-artifact"]
     },
     "advisory-notice-records": {
       "kind": "record",
-      "description": "Customer-provided records of advisory notices and related actions; no toolchain producer."
+      "description": "Customer-provided records of advisory notices and related actions; no toolchain producer.",
+      "producers": ["customer-artifact"]
     },
     "software-architecture": {
       "kind": "record",
-      "description": "`spec-objects-architecture` `part`, `port`, `connection`, and `allocation` artifacts; ADR artifacts from `spec-artifacts-process`."
+      "description": "`spec-objects-architecture` `part`, `port`, `connection`, and `allocation` artifacts; ADR artifacts from `spec-artifacts-process`. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
     },
     "verification-records": {
       "kind": "record",
@@ -91,15 +97,17 @@
     },
     "risk-management-records": {
       "kind": "record",
-      "description": "`spec-objects-safety` `hazard` and `failure_mode` artifacts; `quoin risk-summary`."
+      "description": "`spec-objects-safety` `hazard` and `failure_mode` artifacts; `quoin risk-summary`. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
     },
     "service-records": {
       "kind": "record",
-      "description": "Customer-provided device servicing records; no toolchain producer."
+      "description": "Customer-provided device servicing records; no toolchain producer.",
+      "producers": ["customer-artifact"]
     },
     "labeling-inspection-records": {
       "kind": "record",
-      "description": "Customer-provided labeling and packaging inspection records; no toolchain producer."
+      "description": "Customer-provided labeling and packaging inspection records; no toolchain producer.",
+      "producers": ["customer-artifact"]
     }
   },
   "clauses": [

@@ -26,27 +26,29 @@
   "outputCatalog": {
     "security-controls": {
       "kind": "record",
-      "description": "`security.control` records; the clause set does not define a producer."
+      "description": "`security.control` records; the clause set does not define a producer. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
     },
     "security-risk-records": {
       "kind": "record",
-      "description": "`spec-objects-security` threat, risk, and control records."
+      "description": "`spec-objects-security` threat, risk, and control records. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
     },
     "written-procedure": {
       "kind": "procedure",
-      "description": "Customer-owned written procedure."
+      "description": "Customer-owned written procedure.",
+      "producers": ["customer-artifact"]
     },
     "audit-logging": {
       "kind": "record",
-      "description": "`security.audit_event` records and associated retention evidence."
+      "description": "`security.audit_event` records and associated retention evidence. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
     },
     "health-data-flows": {
       "kind": "record",
-      "description": "Health-data flow projection produced by `quire relations --health-data-flows` from the declared architecture model."
+      "description": "Health-data flow projection produced by `quire relations --health-data-flows` from the declared architecture model. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet."
     },
     "ephi-access-control": {
       "kind": "record",
-      "description": "Access-control records for the ePHI system: `spec-objects-security` `security.role`, `security.permission`, `security.auth_flow`, `security.mfa_method`, `security.password_policy` and `security.session_config` records the customer authors, or customer-supplied evidence; the clause set defines no producer."
+      "description": "Access-control records for the ePHI system: `spec-objects-security` `security.role`, `security.permission`, `security.auth_flow`, `security.mfa_method`, `security.password_policy` and `security.session_config` records the customer authors, or customer-supplied evidence; the clause set defines no producer.",
+      "producers": ["customer-artifact"]
     }
   },
   "clauses": [

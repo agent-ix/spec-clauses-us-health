@@ -429,31 +429,31 @@ does not claim cross-repository enforcement.
 
 | Name | Kind | Description |
 |---|---|---|
-| `audit-trail` | `record` | Git history and signed-approval history produced by the `approval-trail` capability for the record. |
-| `signed-record` | `record` | Signed commits and tags verified by the `signature-verify` capability. |
-| `signer-registry` | `record` | Allowed-signers mapping from signing key to named person, read by the `approval-trail` capability. |
-| `signature-meaning` | `record` | The `Signed-off-meaning:` trailer verified by the `approval-verify` capability. |
+| `audit-trail` | `record` | Git history and signed-approval history produced by the `approval-trail` capability for the record. No accepted evidence: only a check of the signatures or approvals proves this, and this set names no evidence record kind for it yet. |
+| `signed-record` | `record` | Signed commits and tags verified by the `signature-verify` capability. No accepted evidence: only a check of the signatures or approvals proves this, and this set names no evidence record kind for it yet. |
+| `signer-registry` | `record` | Allowed-signers mapping from signing key to named person, read by the `approval-trail` capability. No accepted evidence: only a check of the signatures or approvals proves this, and this set names no evidence record kind for it yet. |
+| `signature-meaning` | `record` | The `Signed-off-meaning:` trailer verified by the `approval-verify` capability. No accepted evidence: only a check of the signatures or approvals proves this, and this set names no evidence record kind for it yet. |
 | `fda-certification-record` | `record` | Evidence that the electronic-signature certification was submitted to FDA. |
-| `approval-trail` | `record` | Signed approval history for a record produced by the `approval-trail` capability. |
+| `approval-trail` | `record` | Signed approval history for a record produced by the `approval-trail` capability. No accepted evidence: only a check of the signatures or approvals proves this, and this set names no evidence record kind for it yet. |
 | `access-control` | `record` | Repository permission and branch-rule settings. |
 | `system-validation` | `record` | Validation evidence for the toolchain's intended use. |
 | `written-procedure` | `procedure` | Customer-owned written procedure. |
 | `training-record` | `procedure` | Customer-owned training record. |
-| `risk-management-records` | `record` | `spec-objects-safety` `hazard` and `failure_mode` artifacts; `quoin risk-summary`. |
-| `software-requirements` | `record` | Requirements authored with the `spec-artifacts-iso` StR, FR, and NFR archetypes. |
-| `software-architecture` | `record` | `spec-objects-architecture` `part`, `port`, `connection`, and `allocation` artifacts; ADR artifacts from `spec-artifacts-process`. |
+| `risk-management-records` | `record` | `spec-objects-safety` `hazard` and `failure_mode` artifacts; `quoin risk-summary`. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet. |
+| `software-requirements` | `record` | Requirements authored with the `spec-artifacts-iso` StR, FR, and NFR archetypes. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet. |
+| `software-architecture` | `record` | `spec-objects-architecture` `part`, `port`, `connection`, and `allocation` artifacts; ADR artifacts from `spec-artifacts-process`. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet. |
 | `verification-records` | `record` | `quire matrix` / `quoin matrix` results and `quoin evidence record`. |
-| `soup-list` | `record` | Software of unknown provenance (SOUP) report produced by `quoin soup report`. |
-| `security-risk-records` | `record` | `spec-objects-security` threat, risk, and control records. |
-| `anomaly-list` | `record` | Unresolved anomalies reported by `quoin anomaly report`. |
-| `release-record` | `record` | Release evidence snapshot produced by `quoin release snapshot`. |
-| `audit-logging` | `record` | `security.audit_event` records and associated retention evidence. |
-| `security-controls` | `record` | `security.control` records; the clause set does not define a producer. |
-| `health-data-flows` | `record` | Health-data flow projection produced by `quire relations --health-data-flows` from the declared architecture model. |
+| `soup-list` | `record` | Software of unknown provenance (SOUP) report produced by `quoin soup report`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet. |
+| `security-risk-records` | `record` | `spec-objects-security` threat, risk, and control records. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet. |
+| `anomaly-list` | `record` | Unresolved anomalies reported by `quoin anomaly report`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet. |
+| `release-record` | `record` | Release evidence snapshot produced by `quoin release snapshot`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet. |
+| `audit-logging` | `record` | `security.audit_event` records and associated retention evidence. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet. |
+| `security-controls` | `record` | `security.control` records; the clause set does not define a producer. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet. |
+| `health-data-flows` | `record` | Health-data flow projection produced by `quire relations --health-data-flows` from the declared architecture model. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet. |
 | `ephi-access-control` | `record` | Access-control records for the ePHI system: `spec-objects-security` `security.role`, `security.permission`, `security.auth_flow`, `security.mfa_method`, `security.password_policy` and `security.session_config` records the customer authors, or customer-supplied evidence; the clause set defines no producer. |
-| `threat-model` | `record` | Product threat model and trust-boundary analysis, produced by `quoin dossier generate --doc threat-model` from `spec-objects-security` threat model records. |
+| `threat-model` | `record` | Product threat model and trust-boundary analysis, produced by `quoin dossier generate --doc threat-model` from `spec-objects-security` threat model records. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet. |
 | `security-risk-assessment` | `document` | Customer-provided cybersecurity risk assessment covering risks, controls, residual risk, and the rationale for each risk decision; no toolchain producer. |
-| `security-architecture-views` | `record` | Security-relevant data-flow findings reported by `quire relations --flow` over `spec-objects-security` trust boundaries; the architecture views document itself is customer-provided. |
+| `security-architecture-views` | `record` | Security-relevant data-flow findings reported by `quire relations --flow` over `spec-objects-security` trust boundaries; the architecture views document itself is customer-provided. No accepted evidence: the customer's document alone does not show the result of the data-flow check, and this set names no evidence record kind for that result yet. |
 | `vulnerability-assessment` | `record` | Unresolved anomalies reported by `quoin anomaly report` and vulnerability findings recorded with `quoin evidence record --adapter osv-scanner`; the assessment of each is authored by a person. |
 | `cybersecurity-test-results` | `record` | Security test runs recorded with `quoin evidence record` using the `sarif`, `osv-scanner`, `cargo-deny`, or `junit` adapter; dynamic and penetration test results are customer-supplied. |
 | `vulnerability-management-plan` | `document` | Customer-provided postmarket vulnerability monitoring, patching, and coordinated vulnerability disclosure plan; no toolchain producer. |
@@ -479,8 +479,11 @@ member lists the retained kinds quoin FR-211 resolves an `evidenceRefs` entry
 to: `run` for a run record, `scan` for a finding-shaped scan record. The kind
 follows the record the adapter writes: the `sbom` and `junit` adapters write
 run records, and the `sarif`, `osv-scanner` and `cargo-deny` adapters write
-scan records. No output of this repository is satisfied by a mock-inspection,
-analysis-report, scenario, experiment or operational record.
+scan records. `customer-artifact` is the record of a document that the customer
+supplies. No output of this repository is satisfied by a mock-inspection,
+analysis-report, scenario, experiment or operational record. An output without
+`producers` states the reason in its description after `No accepted evidence:`
+([FR-005](./functional/FR-005-pack-wide-output-catalog.md)).
 
 | Name | Producers | Evidence |
 |---|---|---|
@@ -488,6 +491,26 @@ analysis-report, scenario, experiment or operational record.
 | `sbom` | `run` | `quoin evidence record --adapter sbom` run record. |
 | `vulnerability-assessment` | `scan` | `quoin evidence record --adapter osv-scanner` scan record. |
 | `cybersecurity-test-results` | `run`, `scan` | `junit` run records and `sarif`, `osv-scanner` or `cargo-deny` scan records. |
+| `fda-certification-record` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
+| `access-control` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
+| `system-validation` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
+| `written-procedure` | `customer-artifact` | Procedure or record that the customer owns and supplies; no command makes it. |
+| `training-record` | `customer-artifact` | Procedure or record that the customer owns and supplies; no command makes it. |
+| `ephi-access-control` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
+| `security-risk-assessment` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
+| `vulnerability-management-plan` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
+| `additional-cybersecurity-requirement-records` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
+| `device-identification-record` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
+| `traceability-records` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
+| `complaint-records` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
+| `regulatory-report-records` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
+| `advisory-notice-records` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
+| `service-records` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
+| `labeling-inspection-records` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
+| `documentation-level-decision` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
+| `software-description` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
+| `software-design` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
+| `configuration-management-plan` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
 
 ### Customer-Owned Obligations
 
