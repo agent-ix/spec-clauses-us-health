@@ -542,15 +542,15 @@ analysis-report, scenario, experiment or operational record. An output without
 
 ### Customer-Owned Obligations
 
-For the Part 11 M1 table, a non-addressable clause is customer-owned when every
+A non-addressable clause of any set is customer-owned when every
 expected output has kind `procedure`, as specified by
 [FR-006](./functional/FR-006-customer-owned-obligations.md). Addressable
 clauses are excluded even when all expected outputs have kind `procedure`.
 The customer discharges a listed clause using a `disposition` fact whose
 decision is `delegated`, rationale is non-empty, and `approvalRef` names the
 customer's acceptance. A `direct` fact is not accepted for this case. The pack
-toolchain does not claim or generate a procedure output. The M1
-customer-owned clause table is:
+toolchain does not claim or generate a procedure output. The customer-owned
+clause table is:
 
 | Clause ID | Expected outputs |
 |---|---|
@@ -558,8 +558,15 @@ customer-owned clause table is:
 | `11.10(j)` | `written-procedure` |
 | `11.300(b)` | `written-procedure` |
 | `11.300(c)` | `written-procedure` |
+| `VI.G` | `written-procedure` |
+| `164.308(a)(1)(ii)(C)` | `written-procedure` |
+| `164.316(a)` | `written-procedure` |
+| `164.316(b)(1)` | `written-procedure` |
+| `164.316(b)(2)(i)` | `written-procedure` |
+| `164.316(b)(2)(ii)` | `written-procedure` |
+| `164.316(b)(2)(iii)` | `written-procedure` |
 
-This table contains exactly the non-addressable Part 11 M1 clauses whose
+This table contains exactly the non-addressable clauses of the six sets whose
 expected outputs are all kind `procedure`. No customer-owned flag or other
 field is added to the clause-set schema.
 
@@ -661,7 +668,7 @@ through the Quire CLI pinned in `tools/package.json`:
   rights and public sources (FR-002-AC-1, NFR-001-AC-2, NFR-001-M-1), the output
   catalog (FR-005-AC-1 to AC-4, FR-010-AC-1 to AC-3), the producer mapping
   (FR-018), the documentation levels (FR-015-AC-4) and the customer-owned
-  clauses of Part 11 (FR-006-AC-1).
+  clauses (FR-006-AC-1).
 
 `make test-package` runs three more suites with the package consumer, Quoin and
 Quire (FR-027). The person who releases the module runs it before the tag:
@@ -672,15 +679,17 @@ Quire (FR-027). The person who releases the module runs it before the tag:
 - `documentation_level`: the checks of FR-022-AC-7 and AC-8, which `make test`
   ignores.
 
-These criteria have no automated test. Each needs a discharge run over
-`tests/corpus/` that records a fact for every clause it names, and no suite makes
-that run: the signed-corpus tests (FR-007-AC-2 to AC-7) and the corpus facts and
-matrices (FR-006-AC-2 and AC-3, FR-012-AC-4, FR-019-AC-2, FR-020-AC-5,
-FR-021-AC-2). `tests/corpus/` keeps the evidence for them.
+These criteria have no automated test, and no suite makes the discharge runs
+over `tests/corpus/` that they describe: the signing, verification and
+temporary-store steps of the signed-corpus tests (FR-007-AC-2 to AC-7), the
+corpus facts and their matrices (FR-006-AC-2 and AC-3, FR-012-AC-4,
+FR-019-AC-2, FR-020-AC-5) and the matrix without a `health-data-flows` fact
+(FR-021-AC-2). `tests/corpus/` keeps the evidence for them.
 
-FR-020-AC-2, the Compliant row of `524B(b)(3)`, is not run until PLAT-2920: its
-test in `discharge` is ignored, because the package consumer cannot read the run
-that current Quoin records.
+FR-020-AC-2, the Compliant row of `524B(b)(3)`, and the `compliant` half of
+FR-027-AC-1, a clause covered by a recorded run, are not run until PLAT-2920:
+their test in `discharge` is ignored, because the package consumer cannot read
+the run that current Quoin records.
 
 ## References
 

@@ -39,7 +39,7 @@ which decisions the engine accepts for other callers.
 
 | ID | Criteria | Verification |
 |----|----------|--------------|
-| FR-006-AC-1 | Every non-addressable Part 11 clause whose expected outputs are all kind `procedure` appears in the customer-owned table, and no addressable clause appears even if all outputs are `procedure`; the M1 IDs are 11.10(i), 11.10(j), 11.300(b), and 11.300(c). | Test |
+| FR-006-AC-1 | Every non-addressable clause whose expected outputs are all kind `procedure` appears in the customer-owned table, and no addressable clause appears even if all outputs are `procedure`; the M1 IDs are 11.10(i), 11.10(j), 11.300(b), and 11.300(c). | Test |
 | FR-006-AC-2 | For every discharged non-addressable customer-owned clause, the reference-corpus fact has decision `delegated`, a non-empty rationale, and an `approvalRef` that resolves to a synthetic customer-acceptance record naming a person. `quoin evidence record-discharge` records that fact, and the RMM preserves the delegated decision, rationale, and `approvalRef`. | Test |
 | FR-006-AC-3 | The reference-corpus facts contain no `direct` fact or evidence reference claiming a procedure was produced by the toolchain for a non-addressable customer-owned clause. | Test |
 

@@ -15,7 +15,6 @@ use serde_json::{Value, json};
 use support::{clause_set, clause_set_files, package, root};
 
 const SPEC: &str = "spec/spec.md";
-const PART_11: &str = "us-fda/21-cfr-11";
 
 /// The page each set's source is published on.
 const PUBLIC_SOURCES: [(&str, &str); 6] = [
@@ -424,15 +423,12 @@ fn the_documentation_levels_are_basic_below_enhanced() {
     );
 }
 
-#[test]
-#[trace("FR-006-AC-1")]
-fn the_customer_owned_table_lists_the_part_11_procedure_clauses() {
-    let (_, set) = clause_set(PART_11);
-    let procedures: Vec<(String, Vec<String>)> = set["clauses"]
-        .as_array()
-        .expect("clauses")
-        .iter()
-        .filter_map(|clause| {
+/// The non-addressable clauses of every set whose expected outputs are all
+/// procedures, with those outputs.
+fn procedure_clauses() -> BTreeMap<String, Vec<String>> {
+    let mut found = BTreeMap::new();
+    for (_, set) in sets() {
+        for clause in set["clauses"].as_array().expect("clauses") {
             let outputs: Vec<String> = clause["expectedOutputs"]
                 .as_array()
                 .expect("outputs")
@@ -442,20 +438,30 @@ fn the_customer_owned_table_lists_the_part_11_procedure_clauses() {
             let procedures = outputs
                 .iter()
                 .all(|name| set["outputCatalog"][name.as_str()]["kind"] == "procedure");
-            (clause["styles"]["implementation"] != "addressable" && procedures)
-                .then(|| (clause["id"].as_str().expect("id").to_owned(), outputs))
-        })
-        .collect();
+            if clause["styles"]["implementation"] != "addressable" && procedures {
+                let id = clause["id"].as_str().expect("id").to_owned();
+                assert!(found.insert(id, outputs).is_none(), "a clause ID twice");
+            }
+        }
+    }
+    found
+}
+
+#[test]
+#[trace("FR-006-AC-1")]
+fn the_customer_owned_table_lists_the_procedure_clauses_of_every_set() {
     let spec = read(SPEC);
-    let listed: Vec<(String, Vec<String>)> = rows(&spec, "### Customer-Owned Obligations")
-        .into_iter()
+    let table = rows(&spec, "### Customer-Owned Obligations");
+    let listed: BTreeMap<String, Vec<String>> = table
+        .iter()
         .map(|row| {
-            let (id, outputs) = (row[0], row[1]);
-            let outputs = codes(outputs).map(str::to_owned).collect();
-            (code(id).to_owned(), outputs)
+            let outputs = codes(row[1]).map(str::to_owned).collect();
+            (code(row[0]).to_owned(), outputs)
         })
         .collect();
-    assert_eq!(listed, procedures);
-    let ids: Vec<&str> = listed.iter().map(|(id, _)| id.as_str()).collect();
-    assert_eq!(ids, ["11.10(i)", "11.10(j)", "11.300(b)", "11.300(c)"]);
+    assert_eq!(listed.len(), table.len(), "a clause has two rows");
+    assert_eq!(listed, procedure_clauses());
+    for id in ["11.10(i)", "11.10(j)", "11.300(b)", "11.300(c)"] {
+        assert!(listed.contains_key(id), "{id}");
+    }
 }
