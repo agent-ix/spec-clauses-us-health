@@ -2,14 +2,13 @@
 //! none does yet. Only the reviewed customer documents accept a document that
 //! the customer supplies.
 
+mod catalog;
 mod support;
 
 use std::collections::{BTreeMap, BTreeSet};
-use std::fs;
 
+use catalog::{Entry, cells, code, pack_entries, read, set_entries, table};
 use ix_trace_rs::trace;
-use serde_json::Value;
-use support::{clause_set_files, package, root};
 
 /// The retained kinds an output may name: the closed list of quoin FR-211 for
 /// the record families of the evidence store.
@@ -31,17 +30,10 @@ const REASON: &str = "No accepted evidence: ";
 /// The words with which a catalog description names who supplies an output.
 const SUPPLIED_BY: [&str; 3] = ["customer-supplied", "customer-provided", "customer-owned"];
 
-/// The place name of the entries that `spec.md` declares for the whole pack.
-const PACK_CATALOG: &str = "spec.md";
-
-/// One output as a clause set or `spec.md` declares it.
-#[derive(Clone)]
-struct Entry {
-    place: String,
-    name: String,
-    kind: String,
-    description: String,
-    producers: Vec<String>,
+fn all_entries() -> Vec<Entry> {
+    let mut entries = pack_entries();
+    entries.extend(set_entries());
+    entries
 }
 
 /// One row of the Customer Documents table in FR-005.
@@ -50,102 +42,6 @@ struct CustomerDocument {
     name: String,
     pack_text: String,
     place: String,
-}
-
-fn read(path: &str) -> String {
-    fs::read_to_string(root().join(path)).unwrap_or_else(|error| panic!("{path}: {error}"))
-}
-
-/// The trimmed cells of a Markdown table line.
-fn cells(line: &str) -> Option<Vec<&str>> {
-    let row = line.trim().strip_prefix('|')?.strip_suffix('|')?;
-    Some(row.split('|').map(str::trim).collect())
-}
-
-/// A table cell without its code marks.
-fn code(cell: &str) -> &str {
-    cell.trim_matches('`')
-}
-
-/// The rows of the three-column table under `heading`, without its header.
-fn table<'a>(text: &'a str, heading: &str) -> Vec<[&'a str; 3]> {
-    let rows: Vec<[&str; 3]> = text
-        .lines()
-        .skip_while(|line| *line != heading)
-        .skip(1)
-        .take_while(|line| !line.starts_with('#'))
-        .filter_map(cells)
-        .skip(2)
-        .map(|row| {
-            row.try_into()
-                .unwrap_or_else(|row| panic!("{heading}: not three cells: {row:?}"))
-        })
-        .collect();
-    assert!(!rows.is_empty(), "{heading}: no table");
-    rows
-}
-
-/// The outputs each clause set declares, among them every expected output.
-fn set_entries() -> Vec<Entry> {
-    let mut entries = Vec::new();
-    for (file, _) in clause_set_files() {
-        let text = fs::read_to_string(package().join("clauses").join(&file)).expect("clause set");
-        let set: Value = serde_json::from_str(&text).expect("clause set JSON");
-        let catalog = set["outputCatalog"].as_object().expect("output catalog");
-        for clause in set["clauses"].as_array().expect("clauses") {
-            for output in clause["expectedOutputs"].as_array().expect("outputs") {
-                let name = output.as_str().expect("output name");
-                assert!(catalog.contains_key(name), "{file}: {name} is undeclared");
-            }
-        }
-        for (name, entry) in catalog {
-            let text = |field: &str| entry[field].as_str().expect(field).to_owned();
-            entries.push(Entry {
-                place: file.clone(),
-                name: name.clone(),
-                kind: text("kind"),
-                description: text("description"),
-                producers: entry["producers"]
-                    .as_array()
-                    .into_iter()
-                    .flatten()
-                    .map(|kind| kind.as_str().expect("producer kind").to_owned())
-                    .collect(),
-            });
-        }
-    }
-    assert!(!entries.is_empty(), "no outputs");
-    entries
-}
-
-/// The outputs `spec.md` declares, whether or not a clause set uses them.
-fn pack_entries() -> Vec<Entry> {
-    let spec = read("spec/spec.md");
-    let mut producers: BTreeMap<&str, Vec<String>> = table(&spec, "### US Output Producers")
-        .into_iter()
-        .map(|[name, kinds, _]| {
-            let kinds = kinds.split(", ").map(|kind| code(kind).to_owned());
-            (code(name), kinds.collect())
-        })
-        .collect();
-    let entries = table(&spec, "### US Health-Law Output Catalog")
-        .into_iter()
-        .map(|[name, kind, description]| Entry {
-            place: PACK_CATALOG.to_owned(),
-            name: code(name).to_owned(),
-            kind: code(kind).to_owned(),
-            description: description.to_owned(),
-            producers: producers.remove(code(name)).unwrap_or_default(),
-        })
-        .collect();
-    assert!(producers.is_empty(), "not in the catalog: {producers:?}");
-    entries
-}
-
-fn all_entries() -> Vec<Entry> {
-    let mut entries = pack_entries();
-    entries.extend(set_entries());
-    entries
 }
 
 fn customer_documents() -> Vec<CustomerDocument> {

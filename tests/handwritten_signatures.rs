@@ -42,7 +42,7 @@ const SIGNED_BY_HAND: [&str; 3] = [
 ];
 
 #[test]
-#[trace("FR-004-AC-1", "FR-004-AC-8")]
+#[trace("FR-004-AC-8")]
 fn the_rules_on_electronic_signatures_do_not_bind_without_one() {
     for context in [&NO_ELECTRONIC_SIGNATURE[..], &SIGNED_BY_HAND[..]] {
         let outcomes = outcomes(context);
@@ -79,5 +79,27 @@ fn a_signature_by_hand_binds_its_own_three_clauses() {
         let electronic = id.trim_end_matches("-handwritten");
         assert_eq!(signed[electronic], "not_binding", "{electronic}");
         assert_eq!(not_stated[electronic], "not_binding", "{electronic}");
+    }
+}
+
+#[test]
+#[trace("FR-004-AC-1")]
+fn without_any_signature_only_the_closed_system_controls_bind() {
+    let outcomes = outcomes(&[
+        "system_type=closed",
+        "electronic_signatures=not_used",
+        "handwritten_signatures_on_electronic_records=not_used",
+    ]);
+    let controls: Vec<String> = ('a'..='k').map(|p| format!("11.10({p})")).collect();
+    for id in &controls {
+        assert_eq!(outcomes[id], "binding", "{id}");
+    }
+    let others: Vec<_> = outcomes
+        .iter()
+        .filter(|(id, _)| !controls.contains(id))
+        .collect();
+    assert_eq!(others.len(), 17);
+    for (id, outcome) in others {
+        assert_eq!(outcome, "not_binding", "{id}");
     }
 }

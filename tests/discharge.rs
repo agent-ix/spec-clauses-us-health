@@ -37,7 +37,8 @@ struct Scenario {
     covered: &'static str,
     evidence: Evidence,
     uncovered: &'static str,
-    not_applicable: &'static str,
+    /// A clause that does not bind in this context, where there is one.
+    not_applicable: Option<&'static str>,
 }
 
 /// The kind of evidence that covers the clause.
@@ -56,7 +57,7 @@ const SCENARIOS: [Scenario; 6] = [
         covered: "11.10(d)",
         evidence: Evidence::CustomerRecord,
         uncovered: "11.10(b)",
-        not_applicable: "11.30",
+        not_applicable: Some("11.30"),
     },
     Scenario {
         set: "us-fda/21-cfr-820",
@@ -64,18 +65,18 @@ const SCENARIOS: [Scenario; 6] = [
         covered: "820.35(a)",
         evidence: Evidence::CustomerRecord,
         uncovered: "820.35(c)",
-        not_applicable: "820.35(b)",
+        not_applicable: Some("820.35(b)"),
     },
     Scenario {
         set: "us-congress/fdca-524b",
         context: &[
             "cyber_device=yes",
-            "additional_cybersecurity_regulation=none_issued",
+            "additional_cybersecurity_regulation=issued",
         ],
-        covered: "524B(b)(3)",
-        evidence: Evidence::BillOfMaterials,
+        covered: "524B(b)(4)",
+        evidence: Evidence::CustomerRecord,
         uncovered: "524B(b)(1)",
-        not_applicable: "524B(b)(4)",
+        not_applicable: None,
     },
     Scenario {
         set: "us-fda/premarket-cybersecurity",
@@ -83,7 +84,7 @@ const SCENARIOS: [Scenario; 6] = [
         covered: "V.A.2",
         evidence: Evidence::CustomerRecord,
         uncovered: "V.A.4",
-        not_applicable: "VII.C.3",
+        not_applicable: Some("VII.C.3"),
     },
     Scenario {
         set: "us-fda/premarket-device-software",
@@ -91,7 +92,7 @@ const SCENARIOS: [Scenario; 6] = [
         covered: "VI.A",
         evidence: Evidence::CustomerRecord,
         uncovered: "VI.C",
-        not_applicable: "VI.F.enhanced",
+        not_applicable: Some("VI.F.enhanced"),
     },
     Scenario {
         set: "us-hhs/45-cfr-164-subpart-c",
@@ -99,9 +100,22 @@ const SCENARIOS: [Scenario; 6] = [
         covered: "164.312(a)(2)(i)",
         evidence: Evidence::CustomerRecord,
         uncovered: "164.312(b)",
-        not_applicable: "164.314(a)(2)(iii)",
+        not_applicable: Some("164.314(a)(2)(iii)"),
     },
 ];
+
+/// Section 524B as it stands today, with the software bill of materials.
+const RECORDED_RUN: Scenario = Scenario {
+    set: "us-congress/fdca-524b",
+    context: &[
+        "cyber_device=yes",
+        "additional_cybersecurity_regulation=none_issued",
+    ],
+    covered: "524B(b)(3)",
+    evidence: Evidence::BillOfMaterials,
+    uncovered: "524B(b)(1)",
+    not_applicable: Some("524B(b)(4)"),
+};
 
 const HIPAA: &Scenario = &SCENARIOS[5];
 
@@ -329,7 +343,9 @@ fn assert_matrix(name: &str, scenario: &Scenario) {
 
     let outcomes = outcomes(scenario);
     assert_eq!(outcomes[scenario.uncovered], "binding");
-    assert_eq!(outcomes[scenario.not_applicable], "not_binding");
+    if let Some(clause) = scenario.not_applicable {
+        assert_eq!(outcomes[clause], "not_binding");
+    }
     let expected: BTreeMap<&str, &str> = outcomes
         .iter()
         .map(|(clause, outcome)| {
@@ -362,25 +378,37 @@ fn assert_matrix(name: &str, scenario: &Scenario) {
 }
 
 #[test]
-#[trace("FR-027-AC-1", "FR-019-AC-3", "FR-020-AC-2", "FR-020-AC-3")]
+#[trace("FR-027-AC-1", "FR-019-AC-3", "FR-020-AC-3")]
 fn the_matrix_of_each_set_shows_only_the_recorded_evidence() {
-    let documented = SCENARIOS
-        .iter()
-        .filter(|scenario| matches!(scenario.evidence, Evidence::CustomerRecord));
-    assert_eq!(documented.clone().count(), 5);
-    for (index, scenario) in documented.enumerate() {
+    for (index, scenario) in SCENARIOS.iter().enumerate() {
         assert_matrix(&format!("matrix-{index}"), scenario);
+    }
+}
+
+/// Without a further regulation from FDA, § 524B(b)(4) is not asked for, and the
+/// other six duties stay open until something is recorded.
+#[test]
+#[trace("FR-020-AC-3")]
+fn section_524b_b4_does_not_apply_without_a_regulation() {
+    let assessment = Assessment::new("no-regulation", &RECORDED_RUN);
+    let rows = assessment.matrix();
+    assert_eq!(rows.len(), 7);
+    for found in &rows {
+        let expected = if found["clauseId"] == "524B(b)(4)" {
+            "not_applicable"
+        } else {
+            "undischarged"
+        };
+        assert_eq!(found["compliance"], expected, "{found}");
     }
 }
 
 /// Section 524B, where the evidence is a recorded bill of materials.
 #[test]
-#[trace("FR-027-AC-1", "FR-020-AC-2", "FR-020-AC-3")]
+#[trace("FR-027-AC-1", "FR-020-AC-2")]
 #[ignore = "PLAT-2920: the package consumer cannot read a run that current Quoin records"]
 fn the_matrix_shows_a_recorded_run_as_compliant() {
-    let scenario = &SCENARIOS[2];
-    assert!(matches!(scenario.evidence, Evidence::BillOfMaterials));
-    assert_matrix("matrix-run", scenario);
+    assert_matrix("matrix-run", &RECORDED_RUN);
 }
 
 /// An addressable specification may be answered by a decision; without one it
@@ -476,7 +504,7 @@ fn one_document_does_not_cover_a_clause_that_asks_for_two() {
 /// The customer answers for a written procedure: a document alone does not
 /// cover the clause, a delegated decision does.
 #[test]
-#[trace("FR-027-AC-5", "FR-006-AC-2")]
+#[trace("FR-027-AC-5")]
 fn a_written_procedure_needs_a_delegated_decision() {
     const PROCEDURE: &str = "11.10(j)";
     let approval = fs::read_to_string(

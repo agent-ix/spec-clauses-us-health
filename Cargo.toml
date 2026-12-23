@@ -53,6 +53,10 @@ name = "documentation_level"
 path = "tests/documentation_level.rs"
 
 [[test]]
+name = "spec_tables"
+path = "tests/spec_tables.rs"
+
+[[test]]
 name = "evidence_for_each_duty"
 path = "tests/evidence_for_each_duty.rs"
 

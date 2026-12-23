@@ -200,6 +200,13 @@ fn style_errors(clauses: &[Clause], regulation: &Regulation) -> Vec<String> {
         .collect()
 }
 
+/// Whether the citation `id` is `above` or a paragraph below it. A plain prefix
+/// would put § 11.300 under § 11.30.
+fn within(id: &str, above: &str) -> bool {
+    id.strip_prefix(above)
+        .is_some_and(|rest| rest.is_empty() || rest.starts_with('('))
+}
+
 /// Why the quote of `row` does not stand at the paragraph `id` and only there.
 fn quote_error(row: &Row, id: &str, others: &[Row], regulation: &Regulation) -> Option<String> {
     if row.quote.split_whitespace().count() < 3 {
@@ -215,7 +222,7 @@ fn quote_error(row: &Row, id: &str, others: &[Row], regulation: &Regulation) -> 
     others
         .iter()
         .map(|other| paragraph_of(&other.id))
-        .filter(|other| !other.starts_with(id) && !id.starts_with(other))
+        .filter(|other| !within(other, id) && !within(id, other))
         .find(|other| regulation.text(other).contains(&row.quote))
         .map(|other| format!("{id}: the quote also stands in {other}"))
 }
@@ -350,7 +357,7 @@ fn a_quote_is_refused_at_any_other_paragraph() {
         for row in &rows {
             for other in rows
                 .iter()
-                .filter(|other| !paragraph_of(&row.id).starts_with(paragraph_of(&other.id)))
+                .filter(|other| !within(paragraph_of(&row.id), paragraph_of(&other.id)))
             {
                 assert!(
                     quote_error(row, &other.id, &rows, &regulation).is_some(),
@@ -361,6 +368,25 @@ fn a_quote_is_refused_at_any_other_paragraph() {
             }
         }
     }
+}
+
+/// § 11.30 has these words too, and its number begins that of § 11.300.
+#[test]
+#[trace("FR-026-AC-3")]
+fn a_quote_that_a_section_with_a_shorter_number_also_has_is_refused() {
+    const SHARED: &str = "and, as appropriate,";
+    let regulation = PART_11.regulation();
+    let mut rows = PART_11.rows();
+    let row = rows
+        .iter_mut()
+        .find(|row| row.id == "11.300(d)")
+        .expect("row");
+    SHARED.clone_into(&mut row.quote);
+    assert!(regulation.text("11.300(d)").contains(SHARED));
+    assert!(regulation.text("11.30").contains(SHARED));
+    let row = rows.iter().find(|row| row.id == "11.300(d)").expect("row");
+    let error = quote_error(row, &row.id, &rows, &regulation).expect("refused");
+    assert!(error.ends_with("also stands in 11.30"), "{error}");
 }
 
 #[test]

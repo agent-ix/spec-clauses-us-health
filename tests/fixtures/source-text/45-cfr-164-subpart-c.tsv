@@ -11,7 +11,7 @@ clause_id	quote	summary_words
 164.308(a)(3)(ii)(B)	determine that the access of a workforce member to electronic protected health information is appropriate	procedures; workforce; is appropriate
 164.308(a)(3)(ii)(C)	terminating access to electronic protected health information when the employment of, or other arrangement with, a workforce member ends	terminate access|end access; workforce member
 164.308(a)(4)(i)	Implement policies and procedures for authorizing access to electronic protected health information	policies and procedures for authorizing access
-164.308(a)(4)(ii)(A)	If a health care clearinghouse is part of a larger organization	clearinghouse; larger organization; unauthorized access
+164.308(a)(4)(ii)(A)	protect the electronic protected health information of the clearinghouse from unauthorized access by the larger organization	clearinghouse; larger organization; unauthorized access
 164.308(a)(4)(ii)(B)	policies and procedures for granting access to electronic protected health information	policies and procedures for granting access
 164.308(a)(4)(ii)(C)	establish, document, review, and modify a user's right of access	establish, document, review, and modify; access rights
 164.308(a)(5)(i)	Implement a security awareness and training program for all members of its workforce	security awareness and training program; management
@@ -55,7 +55,7 @@ clause_id	quote	summary_words
 164.312(e)(2)(i)	electronically transmitted electronic protected health information is not improperly modified without detection	improperly modified|improper changes; transmi
 164.312(e)(2)(ii)	Implement a mechanism to encrypt electronic protected health information whenever deemed appropriate.	mechanism to encrypt; appropriate; transmission
 164.314(a)(1)	The contract or other arrangement required by § 164.308(b)(3) must meet the requirements of paragraph (a)(2)(i), (a)(2)(ii), or (a)(2)(iii)	business associate contract; contracts and other arrangements|contract or other arrangement
-164.314(a)(2)(i)	The contract must provide that the business associate will	business associate; compl; subcontractors; report
+164.314(a)(2)(i)	Report to the covered entity any security incident of which it becomes aware	business associate; compl; subcontractors; report
 164.314(a)(2)(ii)	if it has another arrangement in place that meets the requirements of § 164.504(e)(3)	covered entity may use another arrangement
 164.314(a)(2)(iii)	apply to the contract or other arrangement between a business associate and a subcontractor	between a business associate and its subcontractors
 164.316(a)	Implement reasonable and appropriate policies and procedures to comply with the standards	reasonable and appropriate policies and procedures; comply

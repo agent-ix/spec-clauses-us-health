@@ -11,7 +11,7 @@ clause_id	quote	summary_words
 11.10(j)	written policies that hold individuals accountable and responsible for actions initiated under their electronic signatures	written policies; actions initiated under their electronic signatures
 11.10(k)	appropriate controls over systems documentation	system documentation; distribution
 11.30	additional measures such as document encryption and use of appropriate digital signature standards	open systems; encryption; digital-signature
-11.50(a)	The printed name of the signer	printed name; date and time; meaning of the signature; signed electronic record
+11.50(a)	information associated with the signing that clearly indicates all of the following	printed name; date and time; meaning of the signature; signed electronic record
 11.50(a)-handwritten	Signed electronic records shall contain information associated with the signing	handwritten signature; printed name; date and time; meaning of the signature
 11.50(b)	included as part of any human readable form of the electronic record	signature details; human-readable; displays or printouts
 11.50(b)-handwritten	shall be subject to the same controls as for electronic records	handwritten signature; record controls; human-readable; displays or printouts
