@@ -21,6 +21,24 @@ const KINDS: [&str; 6] = [
     "customer-artifact",
 ];
 
+/// The record types that an output may ask a typed record of the repository for.
+const RECORD_TYPES: [&str; 14] = [
+    "FR",
+    "NFR",
+    "StR",
+    "part",
+    "port",
+    "connection",
+    "allocation",
+    "ADR",
+    "hazard",
+    "failure_mode",
+    "threat",
+    "risk",
+    "control",
+    "audit_event",
+];
+
 /// The kind of a document that the customer supplies.
 const CUSTOMER_ARTIFACT: &str = "customer-artifact";
 
@@ -126,12 +144,19 @@ fn customer_document_errors(
     errors
 }
 
+fn known_kind(kind: &str) -> bool {
+    KINDS.contains(&kind)
+        || kind
+            .strip_prefix("repository-record:")
+            .is_some_and(|record_type| RECORD_TYPES.contains(&record_type))
+}
+
 /// The kinds that no evidence record can have.
 fn unknown_kinds(entries: &[Entry]) -> Vec<String> {
     entries
         .iter()
         .flat_map(|entry| entry.producers.iter().map(move |kind| (entry, kind)))
-        .filter(|(_, kind)| !KINDS.contains(&kind.as_str()))
+        .filter(|(_, kind)| !known_kind(kind))
         .map(|(entry, kind)| format!("{}: {}: {kind}", entry.place, entry.name))
         .collect()
 }
@@ -255,4 +280,12 @@ fn a_customer_document_needs_text_that_names_its_supplier() {
     let errors = customer_document_errors(&entries, &documents, &read("README.md"));
     assert_eq!(errors.len(), 1, "{errors:?}");
     assert!(errors[0].starts_with(name), "{errors:?}");
+}
+
+#[test]
+#[trace("FR-005-AC-5")]
+fn a_misspelled_record_type_is_refused() {
+    assert!(known_kind("repository-record:hazard"));
+    assert!(!known_kind("repository-record:hazards"));
+    assert!(!known_kind("repository-record:"));
 }

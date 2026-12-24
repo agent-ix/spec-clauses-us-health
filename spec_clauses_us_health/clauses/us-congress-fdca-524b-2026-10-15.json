@@ -32,7 +32,8 @@
   "outputCatalog": {
     "security-risk-records": {
       "kind": "record",
-      "description": "`spec-objects-security` threat, risk, and control records. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
+      "description": "`spec-objects-security` threat, risk, and control records.",
+      "producers": ["repository-record:threat", "repository-record:risk", "repository-record:control"]
     },
     "soup-list": {
       "kind": "record",

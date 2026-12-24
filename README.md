@@ -65,14 +65,15 @@ its own evidence.
 With an older version, one customer document can show these clauses as
 "Compliant" although evidence is missing:
 
-- 39 clauses that must stay open, because another of their outputs accepts
-  no evidence yet, for example `524B(b)(2)` of the FD&C Act;
-- 12 clauses that need several customer documents.
+- 5 clauses that must stay open, because another of their outputs accepts
+  no evidence yet, for example `11.300(a)` of Part 11;
+- 45 clauses that need more than that one record, such as a second customer
+  document or a typed record of your repository.
 
 An older version also shows 5 clauses as "Compliant" on a test run or a scan
 alone, and earlier versions of the pack have such clauses too. Four of them also
 expect a customer document, and one such document alone has the same effect:
-`524B(b)(1)`, `11.10(a)`, `VII.C.1` and `VII.C.2`. The last one is among the 39.
+`524B(b)(1)`, `11.10(a)`, `VII.C.1` and `VII.C.2`. The last one is among the 5.
 
 Do not update the pack before you use a release with the rule. The git command
 below installs the current default branch. To stay on the last release, name its
@@ -626,9 +627,17 @@ force or its style. Every clause was compared with the regulation.
   the intended record.
 - **Some outputs accept no evidence yet.** Their description says why after
   `No accepted evidence:`. A clause that expects such an output stays open
-  unless you record a disposition for it. The most common cause is typed
-  records in the evaluated repository, such as requirements, architecture and
-  risk records: no evidence record kind covers them yet.
+  unless you record a disposition for it. The most common causes are the output
+  of a command and the check of a signature or approval.
+- **Typed records of your repository need a newer program.** An output that
+  lists `repository-record:<type>` under `producers` accepts a record of that
+  type, such as a requirement or a risk, cited in `evidenceRefs` as
+  `repository-record://<commit>/<path>#sha256:<digest>`: the full commit id, the
+  path from the root of the repository and the SHA-256 of the file. The record
+  states `type: <type>`, and `object: <type>` too when its type has a data
+  schema. A clause that rests on it prints as `Attested, not judged`: nothing
+  judges what the record says. No release of the program that records discharge
+  facts reads such a record yet, and an earlier one leaves the clause open.
   An older program version can show such a clause as "Compliant": see
   [Before you install or update](#before-you-install-or-update).
 

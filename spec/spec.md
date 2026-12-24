@@ -294,7 +294,7 @@ control uses `ephi-access-control` and audit controls use `audit-logging`.
 Physical-access clause § 164.310(a)(2)(iii) uses `security-controls` and
 `written-procedure`, and encryption clause § 164.312(a)(2)(iv) uses
 `security-controls` only, rather than an access-control record. `security-controls` denotes
-customer control records and has no producer specified by this clause set.
+customer control records, cited as `repository-record:control`.
 `health-data-flows` is produced by `quire relations --health-data-flows` from
 the declared architecture model. The table specifies
 the required clause and output design.
@@ -464,17 +464,17 @@ does not claim cross-repository enforcement.
 | `security-evaluation-report` | `document` | Customer-provided report of the periodic technical and nontechnical evaluation: how far the security policies and procedures meet the Security Rule. |
 | `hardware-media-movement-records` | `record` | Customer-provided records of the movements of hardware and electronic media, and of the person responsible for each. |
 | `business-associate-contract` | `document` | Customer-provided business associate contract or other arrangement. |
-| `risk-management-records` | `record` | `spec-objects-safety` `hazard` and `failure_mode` artifacts; the package consumer's `risk-summary`. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet. |
-| `software-requirements` | `record` | Requirements authored with the `spec-artifacts-iso` StR, FR, and NFR archetypes. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet. |
-| `software-architecture` | `record` | `spec-objects-architecture` `part`, `port`, `connection`, and `allocation` artifacts; ADR artifacts from `spec-artifacts-process`. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet. |
+| `risk-management-records` | `record` | `spec-objects-safety` `hazard` and `failure_mode` artifacts; the package consumer's `risk-summary`. |
+| `software-requirements` | `record` | Requirements authored with the `spec-artifacts-iso` StR, FR, and NFR archetypes. |
+| `software-architecture` | `record` | `spec-objects-architecture` `part`, `port`, `connection`, and `allocation` artifacts; ADR artifacts from `spec-artifacts-process`. |
 | `verification-records` | `record` | `quire matrix` / `quoin matrix` results and `quoin evidence record`. |
 | `soup-list` | `record` | Software of unknown provenance (SOUP) report produced by the package consumer's `soup report`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet. |
-| `security-risk-records` | `record` | `spec-objects-security` threat, risk, and control records. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet. |
+| `security-risk-records` | `record` | `spec-objects-security` threat, risk, and control records. |
 | `anomaly-list` | `record` | Unresolved anomalies reported by the package consumer's `anomaly report`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet. |
 | `release-record` | `record` | Release evidence snapshot produced by the package consumer's `release snapshot`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet. |
-| `audit-logging` | `record` | `security.audit_event` records and associated retention evidence. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet. |
+| `audit-logging` | `record` | `security.audit_event` records and associated retention evidence. |
 | `security-incident-records` | `record` | Customer-provided records of security incidents: what happened, the response, the harm reduced, and the outcome; no toolchain producer. |
-| `security-controls` | `record` | `security.control` records; the clause set does not define a producer. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet. |
+| `security-controls` | `record` | `security.control` records. |
 | `health-data-flows` | `record` | Health-data flow projection produced by `quire relations --health-data-flows` from the declared architecture model. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet. |
 | `ephi-access-control` | `record` | Access-control records for the ePHI system: `spec-objects-security` `security.role`, `security.permission`, `security.auth_flow`, `security.mfa_method`, `security.password_policy` and `security.session_config` records the customer authors, or customer-supplied evidence; the clause set defines no producer. |
 | `threat-model` | `record` | Product threat model and trust-boundary analysis, generated from `spec-objects-security` threat model records. No accepted evidence: only the document generated from those records proves this, and this set names no evidence record kind for it yet. |
@@ -507,7 +507,8 @@ to: `run` for a run record, `scan` for a finding-shaped scan record. The kind
 follows the record the adapter writes: the `sbom` and `junit` adapters write
 run records, and the `sarif`, `osv-scanner` and `cargo-deny` adapters write
 scan records. `customer-artifact` is the record of a document that the customer
-supplies. No output of this repository is satisfied by a mock-inspection,
+supplies. `repository-record:<type>` is a typed record of the repository, with
+the `type` that the record states. No output of this repository is satisfied by a mock-inspection,
 analysis-report, scenario, experiment or operational record. An output without
 `producers` states the reason in its description after `No accepted evidence:`
 ([FR-005](./functional/FR-005-pack-wide-output-catalog.md)).
@@ -545,6 +546,12 @@ analysis-report, scenario, experiment or operational record. An output without
 | `software-description` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
 | `software-design` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
 | `configuration-management-plan` | `customer-artifact` | `customer-artifact` stands for the document the customer supplies; the package consumer's `generate --doc configuration-management-plan` also renders the configuration management plan from the customer's record. The customer always supplies the maintenance plan. |
+| `risk-management-records` | `repository-record:hazard`, `repository-record:failure_mode` | A typed record of the repository, cited at its commit; its content is not judged. |
+| `software-requirements` | `repository-record:FR`, `repository-record:NFR`, `repository-record:StR` | A typed record of the repository, cited at its commit; its content is not judged. |
+| `software-architecture` | `repository-record:part`, `repository-record:port`, `repository-record:connection`, `repository-record:allocation`, `repository-record:ADR` | A typed record of the repository, cited at its commit; its content is not judged. |
+| `security-risk-records` | `repository-record:threat`, `repository-record:risk`, `repository-record:control` | A typed record of the repository, cited at its commit; its content is not judged. |
+| `audit-logging` | `repository-record:audit_event` | A typed record of the repository, cited at its commit; its content is not judged. |
+| `security-controls` | `repository-record:control` | A typed record of the repository, cited at its commit; its content is not judged. |
 
 ### Customer-Owned Obligations
 
