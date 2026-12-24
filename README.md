@@ -629,17 +629,21 @@ force or its style. Every clause was compared with the regulation.
   `No accepted evidence:`. A clause that expects such an output stays open
   unless you record a disposition for it. The most common causes are the output
   of a command and the check of a signature or approval.
+  An older program version can show such a clause as "Compliant": see
+  [Before you install or update](#before-you-install-or-update).
 - **Typed records of your repository need a newer program.** An output that
   lists `repository-record:<type>` under `producers` accepts a record of that
   type, such as a requirement or a risk, cited in `evidenceRefs` as
   `repository-record://<commit>/<path>#sha256:<digest>`: the full commit id, the
   path from the root of the repository and the SHA-256 of the file. The record
-  states `type: <type>`, and `object: <type>` too when its type has a data
-  schema. A clause that rests on it prints as `Attested, not judged`: nothing
-  judges what the record says. No release of the program that records discharge
-  facts reads such a record yet, and an earlier one leaves the clause open.
-  An older program version can show such a clause as "Compliant": see
-  [Before you install or update](#before-you-install-or-update).
+  states `type: <type>`. An `FR`, `NFR`, `StR` or `ADR` record states no
+  `object`; a record of any other type states `object: <type>` too. A clause
+  that rests on it prints as `Attested, not judged`: nothing judges what the
+  record says. No release of the program that records discharge facts reads such
+  a record yet, so the record closes no clause there. A program version without
+  the rule in [Before you install or update](#before-you-install-or-update) can
+  still show the clause as "Compliant" on another record, such as a customer
+  document.
 
 ## Development
 
