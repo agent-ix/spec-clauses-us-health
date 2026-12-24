@@ -1,4 +1,13 @@
-# CPRT test fixture
+# Test fixtures
+
+- `ecfr/`: the text of the regulations, with its own README.
+- `source-text/`: a quote beside each clause of the regulation sets, with its own
+  README.
+- `sources.tsv`: the reviewed source of every set.
+- `submission-documents.tsv`: the reviewed documents of every section of the FDA
+  submission profile.
+
+## CPRT rows
 
 `cprt-hipaa-nist-relationships.csv` contains only NIST workbook identifiers,
 worksheet names, and one-based row numbers. It contains no control descriptions

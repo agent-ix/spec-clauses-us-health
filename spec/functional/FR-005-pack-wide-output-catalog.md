@@ -24,8 +24,69 @@ outside this requirement's enforceable scope.
   the "US Output Producers" table in [the master specification](../spec.md)
   names, with the retained kinds that table gives. Quoin resolves an
   `evidenceRefs` entry against this list (quoin FR-211). This module uses only
-  the family kinds `run`, `scan`, `mock-inspection`, `analysis-report` and
-  `scenario`; it names no experiment or operational `subject.kind`.
+  the family kinds `run`, `scan`, `mock-inspection`, `analysis-report`,
+  `scenario` and `customer-artifact`; it names no experiment or operational
+  `subject.kind`.
+- Every expected output of a clause needs its own evidence, so each catalog
+  entry SHALL either list `producers` or end its description with a sentence
+  that starts with `No accepted evidence:` and states the reason.
+- An output SHALL list `customer-artifact` only where the text of this pack
+  already says that the customer supplies or owns the document and no command
+  makes it. The effect on a clause's discharge SHALL NOT be a reason for the
+  decision.
+- Typed records in the evaluated repository, the output of a command, and
+  evidence of electronic signatures or approvals SHALL NOT list `customer-artifact`. A pointer
+  to a document would bypass the check that proves them. No command checks a
+  handwritten signature, so its evidence is a customer document.
+- `customer-artifact` shows that a named person supplied a described document
+  and said where it is kept. It does not show that the content is adequate or
+  unchanged.
+- A `procedure` output MAY list `customer-artifact`. The entry matters only for
+  a clause that also expects a record or a document; a clause whose outputs are
+  all procedures stays under [FR-006](./FR-006-customer-owned-obligations.md).
+- An output whose text accepts typed records, or a document a command renders
+  from them, or customer-supplied evidence, as `ephi-access-control` and
+  `security-risk-assessment` do, SHALL list `customer-artifact` for the
+  customer-supplied form only; its typed records close no clause until an
+  evidence record kind covers them.
+- An output SHALL list `customer-artifact` exactly when the Customer Documents
+  table names it. A change to that table is a decision that a reviewer checks
+  against the quoted text.
+
+### Customer Documents
+
+"Pack text" quotes the words that name who supplies the output. "Where" says
+where they stand: `catalog` is the description in the US Health-Law Output
+Catalog; `README, You supply` is that column of the tables in `README.md`.
+
+| Output | Pack text | Where |
+|---|---|---|
+| `handwritten-signature-records` | Customer-provided evidence of how each handwritten signature executed to an electronic record shows its details and is linked to its record | catalog |
+| `security-measure-review-records` | Customer-provided records of each review of the security measures | catalog |
+| `security-evaluation-report` | Customer-provided report of the periodic technical and nontechnical evaluation | catalog |
+| `hardware-media-movement-records` | Customer-provided records of the movements of hardware and electronic media | catalog |
+| `business-associate-contract` | Customer-provided business associate contract or other arrangement | catalog |
+| `access-control` | Access-control settings | README, You supply |
+| `additional-cybersecurity-requirement-records` | Customer-provided evidence of compliance with cybersecurity requirements FDA establishes by regulation under 524B(b)(4) | catalog |
+| `advisory-notice-records` | Customer-provided records of advisory notices and related actions | catalog |
+| `complaint-records` | Customer-provided complaint intake, evaluation, investigation, and response records | catalog |
+| `configuration-management-plan` | the maintenance plan is always a customer-provided document | catalog |
+| `device-identification-record` | Customer-provided device identity and UDI assignment records | catalog |
+| `documentation-level-decision` | Customer-provided statement of the chosen documentation level (basic or enhanced) and the reasons for the choice | catalog |
+| `ephi-access-control` | customer-supplied evidence | catalog |
+| `fda-certification-record` | Evidence that the certification was submitted to FDA | README, You supply |
+| `labeling-inspection-records` | Customer-provided labeling and packaging inspection records | catalog |
+| `regulatory-report-records` | Customer-provided records of reports to regulatory authorities | catalog |
+| `security-incident-records` | Customer-provided records of security incidents: what happened, the response, the harm reduced, and the outcome | catalog |
+| `security-risk-assessment` | or it is a customer-provided document | catalog |
+| `service-records` | Customer-provided device servicing records | catalog |
+| `software-description` | Customer-provided software function, input, output, and platform description | catalog |
+| `software-design` | Customer-provided software design specification | catalog |
+| `system-validation` | System validation evidence | README, You supply |
+| `traceability-records` | Customer-provided traceability procedures and device or batch records | catalog |
+| `training-record` | Customer-owned training record | catalog |
+| `vulnerability-management-plan` | Customer-provided postmarket vulnerability monitoring, patching, and coordinated vulnerability disclosure plan | catalog |
+| `written-procedure` | Customer-owned written procedure | catalog |
 
 ## Acceptance Criteria
 
@@ -35,8 +96,10 @@ outside this requirement's enforceable scope.
 | FR-005-AC-2 | A test over every US set in this repository fails when two declarations of one output name differ in kind or description. | Test |
 | FR-005-AC-3 | A fixture US set that reuses a catalog name with its declared kind and description passes the catalog test. | Test |
 | FR-005-AC-4 | The module schema defines no pack-level output catalog field. | Test |
-| FR-005-AC-5 | Every kind in the US Output Producers table is one of `run`, `scan`, `mock-inspection`, `analysis-report`, `scenario`. | Test |
+| FR-005-AC-5 | Every kind in the US Output Producers table and in the `producers` of every set is one of `run`, `scan`, `mock-inspection`, `analysis-report`, `scenario`, `customer-artifact`; a misspelled kind fails even when the table and the sets agree on it. | Test |
 | FR-005-AC-6 | Each set's catalog entry for an output in the "US Output Producers" table carries the `producers` that table lists. | Test |
+| FR-005-AC-7 | Every expected output of every clause, and every catalog entry in `spec/spec.md` whether or not a set uses it, lists at least one producer or states a reason after `No accepted evidence:`; no entry does both. | Test |
+| FR-005-AC-8 | The outputs that list `customer-artifact` in the sets or in `spec/spec.md` are exactly those of the Customer Documents table, and each quoted text stands where the row says; a copy of the data that adds the kind to any other output fails. | Test |
 
 ## Dependencies
 

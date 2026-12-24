@@ -180,7 +180,7 @@ fn fdca_profile_maps_each_expected_output_to_evidence() {
         (
             "524B(a)",
             &[
-                "documents: [threat-model, risk-management, soup]",
+                "documents: [threat-model, risk-management, cybersecurity-risk-assessment, soup]",
                 "id: 524b-premarket-cybersecurity-information",
             ][..],
         ),
@@ -194,22 +194,20 @@ fn fdca_profile_maps_each_expected_output_to_evidence() {
         (
             "524B(b)(2)",
             &[
-                "documents: [vulnerability-management-plan, risk-management]",
-                "id: security-risk-records",
+                "documents: [vulnerability-management-plan, risk-management, cybersecurity-risk-assessment]",
+                "id: cybersecurity-processes",
             ][..],
         ),
         (
             "524B(b)(2)(A)",
             &[
-                "documents: [vulnerability-management-plan, risk-management]",
-                "id: security-risk-records",
+                "documents: [vulnerability-management-plan, risk-management, cybersecurity-risk-assessment]",
             ][..],
         ),
         (
             "524B(b)(2)(B)",
             &[
-                "documents: [vulnerability-management-plan, risk-management, anomalies]",
-                "id: security-risk-records",
+                "documents: [vulnerability-management-plan, risk-management, cybersecurity-risk-assessment, anomalies]",
             ][..],
         ),
         ("524B(b)(3)", &["documents: [soup]", "id: sbom"][..]),

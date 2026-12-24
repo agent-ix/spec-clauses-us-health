@@ -13,8 +13,8 @@ relationships:
 ## Description
 
 The module SHALL ship `trace-matrices/fda-design-controls.yaml`, a
-`trace-matrix-profile-v1` artifact consumed by the Quoin/Dossier trace-matrix
-profile selector. It SHALL name the existing requirement, design-element,
+`trace-matrix-profile-v1` artifact consumed by the trace-matrix profile
+selector of Quoin and the package consumer. It SHALL name the existing requirement, design-element,
 criterion, review, and release inputs using FDA design-controls vocabulary.
 The profile is data for rendering a trace view; it does not create records,
 infer missing relationships, or claim regulatory compliance.
@@ -41,7 +41,7 @@ infer missing relationships, or claim regulatory compliance.
 - The role sources SHALL select stakeholder requirements (`StR`), functional
   and non-functional requirements (`FR`, `NFR`), matrix design elements,
   matrix criteria, review records, and the release snapshot supplied to the
-  dossier run.
+  package consumer run.
 - The relationship selectors SHALL preserve the authored direction and names
   for `satisfies` / `satisfied_by` and `reviews` / `reviewed_by`. Design
   elements SHALL come from the existing matrix design-element associations,
@@ -66,7 +66,7 @@ infer missing relationships, or claim regulatory compliance.
 | FR-023-AC-3 | Validation selects exactly StR criteria and their own binders; verification evidence is not presented as validation. | Test |
 | FR-023-AC-4 | Design transfer shows the supplied release snapshot as standalone evidence and explicitly leaves the design-output-to-release relationship unbound. | Test |
 | FR-023-AC-5 | `package.json` `files` and the npm staging payload include `trace-matrices/`, and cleanup restores a pre-existing `trace-matrices/` after an interrupted package stage without discarding it when its backup is missing. | Test |
-| FR-023-AC-6 | After installation, `fda-design-controls` is discoverable by Quoin's trace-matrix profile selector and renders through `quoin dossier generate` using the exact labels above. | Test |
+| FR-023-AC-6 | After installation, `fda-design-controls` is found by its name and renders through the package consumer's `generate` command, using the exact labels above. | Test |
 
 ## Dependencies
 

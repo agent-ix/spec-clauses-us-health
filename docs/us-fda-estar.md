@@ -1,11 +1,11 @@
 ---
 title: Fill the eSTAR software attachment slots
 type: how-to
-description: Export each dossier document and attach it to its slot in FDA's eSTAR form.
+description: Export each generated document and attach it to its slot in FDA's eSTAR form.
 ---
 # Fill the eSTAR software attachment slots
 
-Export each dossier document to its own file and attach it to its slot in the
+Export each generated document to its own file and attach it to its slot in the
 Software, Cybersecurity and Interoperability part of FDA's eSTAR form.
 
 The map is for eSTAR version 7.1, dated 2026-09-21. The
@@ -20,7 +20,8 @@ been tried in a real submission.
 
 Run the commands in your project repository with:
 
-- Dossier 0.2.0 or later, and this module installed.
+- The package consumer, version 0.2.0 or later, and this module installed. Set
+  `PACKAGE_CONSUMER` to the path of that program.
 - Quire CLI 0.58.0.
 - Pandoc, Typst and `engineering-assurance` on `PATH`, for export.
 - `mmdr`, which renders the diagram in the `architecture` document.
@@ -31,7 +32,7 @@ Run the commands in your project repository with:
 
    ```sh
    mkdir -p build estar
-   dossier profile evaluate > build/applicability.json
+   "$PACKAGE_CONSUMER" profile evaluate > build/applicability.json
    quire clauses evaluate --json \
      --module "${IX_HOME:-$HOME/.ix}/filament/modules/spec_clauses_us_health" \
      --authority us-congress --set fdca-524b --version 2026-10-15 \
@@ -43,7 +44,7 @@ Run the commands in your project repository with:
    ```sh
    options=(--applicability build/applicability.json --version 1.0.0
      --soup-binding build/soup-binding.json --as-of 2026-12-22T00:00:00Z)
-   dossier generate --submission us-fda-estar-software "${options[@]}"
+   "$PACKAGE_CONSUMER" generate --submission us-fda-estar-software "${options[@]}"
    ```
 
 3. Read the gap list in `dossier/DOS-PKG.md`.
@@ -51,32 +52,33 @@ Run the commands in your project repository with:
 
    ```sh
    git add dossier
-   git commit -m "Dossier documents"
+   git commit -m "Generated documents"
    ```
 
 5. Export each document to its own file, with the options you generated with.
    Repeat for each `--doc` value in the tables.
 
    ```sh
-   dossier export --doc srs "${options[@]}" --to pdf --output estar/DOS-SRS.pdf
+   "$PACKAGE_CONSUMER" export --doc srs "${options[@]}" --to pdf --output estar/SRS.pdf
    ```
 
 6. Attach each file to its slot, and add the items you supply.
 
 The `release-record` document also needs two files. Pass a committed file from
-`dossier release snapshot` as `--snapshot`, and the result of
+the package consumer's `release snapshot` as `--snapshot`, and the result of
 `engineering-assurance release-verify` as `--release-verify`. Add both to
 `options` in step 2. Without them it holds no release, evidence or version
 history.
 
 A command exits 1 when a document has gaps, and still writes the file.
-`dossier export --submission` writes one file that holds every document. Use it
-to read the package, and attach the single-document files to eSTAR.
+The package consumer's `export --submission` writes one file that holds every
+document. Use it to read the package, and attach the single-document files to eSTAR.
 
 ## Result
 
 You have one file for each exported document in `estar/`, attached to its slot.
-`DOS-PKG` lists each slot, its documents and what is still missing.
+The package summary, `dossier/DOS-PKG.md`, lists each slot, its documents and
+what is still missing.
 
 ## Software slots
 
@@ -95,7 +97,7 @@ The software slots appear here in the order of the form.
 | Version / Revision Level History | `release-record` | Table of all tested versions |
 | Unresolved Software Anomalies | `anomalies` | Description, root cause, discovery, evaluation |
 
-Dossier 0.2.0 has no document for the life cycle slot, so you supply it.
+Package consumer 0.2.0 has no document for the life cycle slot, so you supply it.
 
 ## Cybersecurity and interoperability slots
 
@@ -119,7 +121,7 @@ The remaining slots follow in the order of the form.
 | Cybersecurity Management Plan | `vulnerability-management-plan` | Plan elements the document lacks |
 | Interoperability, one per electronic interface | None | Risk assessment and test evidence |
 
-Dossier 0.2.0 has no document for the risk assessment slot, so you supply it.
+Package consumer 0.2.0 has no document for the risk assessment slot, so you supply it.
 
 The form shows the two Uncontrolled Risk slots only for a change to an
 authorized device that leaves its cybersecurity unaffected. For such a change it
@@ -174,7 +176,7 @@ slot in this part of the form either.
 
 ## Gaps that stay in the package
 
-Some `DOS-PKG` gaps remain after you have supplied everything:
+Some gaps in the package summary remain after you have supplied everything:
 
 - 524B(a), for every cyber device. Check it against the cybersecurity slots
   together.
@@ -183,5 +185,5 @@ Some `DOS-PKG` gaps remain after you have supplied everything:
   no clause and always show as applying.
 - The two Uncontrolled Risk slots for a new device. The package does not read
   your answers in the form, so ignore slots the form does not show.
-- Items you supply, which stay unconfirmed. Dossier reads a confirmation only
-  from the profile.
+- Items you supply, which stay unconfirmed. The package consumer reads a
+  confirmation only from the profile.

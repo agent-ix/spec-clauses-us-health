@@ -1,12 +1,13 @@
 # The software, cybersecurity and interoperability attachment slots of FDA's
-# eSTAR template, in the order of the form, laid out over the dossier documents.
+# eSTAR template, in the order of the form, laid out over the generated documents.
 # One section per slot. Template: "For non-In Vitro Diagnostic Medical Devices
 # Version 7.1 (2026-09-21)"; the IVD template of the same version and date has
 # the same slots. Check the map again when FDA publishes a new version.
 #
-# Read by `dossier generate|check|export --submission us-fda-estar-software`
-# (Dossier 0.2.0). Short slot titles and clause ids only. How to fill the
-# slots, and the clauses that have no slot: docs/us-fda-estar.md.
+# Read by the `generate`, `check` and `export` commands of the package consumer
+# (0.2.0) with `--submission us-fda-estar-software`. Short slot titles and
+# clause ids only. How to fill the slots, and the clauses that have no slot:
+# docs/us-fda-estar.md.
 schemaVersion: submission-profile-v1
 name: us-fda-estar-software
 title: FDA eSTAR software and cybersecurity attachments
@@ -14,7 +15,7 @@ bundleId: FDA-ESTAR-SW
 description: >-
   The software, cybersecurity and interoperability attachment slots of FDA's
   eSTAR premarket template, version 7.1, one section per slot. Each section
-  lists the dossier documents that answer the slot and what the manufacturer
+  lists the generated documents that answer the slot and what the manufacturer
   supplies.
 contextDecisions:
   - dimension: documentation_level

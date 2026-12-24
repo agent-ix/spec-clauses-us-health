@@ -1,15 +1,18 @@
 //! The premarket profile checks the source profile's documentation level
 //! against the decision record (FR-022).
 //!
-//! The tests run the published Quoin pinned in `tools/package.json` over the
-//! shipped profile.
+//! The profile names documents that only a newer package consumer renders.
+//! `make test-package` runs the behaviour tests with the program that
+//! `PACKAGE_CONSUMER` names; `make test` ignores them. The published Quoin pinned in `tools/package.json`
+//! shows what an older program does with the profile.
 
 mod support;
 
 use std::fs;
 use std::path::Path;
-use std::process::Command;
+use std::process::{Command, Output};
 
+use ix_trace_rs::trace;
 use serde_json::{Value, json};
 use support::{module_args, package, quire, root, scratch};
 
@@ -56,23 +59,29 @@ fn repository(work: &Path, context: &str, decided: &str) {
     fs::create_dir_all(work.join("spec")).expect("spec dir");
 }
 
-/// Run `quoin dossier <command>` with the shipped profile and return its report.
-fn dossier(work: &Path, command: &str, extra: &[&str]) -> Value {
-    let quoin = root().join("tools/node_modules/.bin/quoin");
-    let output = Command::new(&quoin)
+/// Run `program <command>` over the repository with the shipped profile.
+fn run(program: &mut Command, work: &Path, command: &str, extra: &[&str]) -> Output {
+    program
         .env("IX_HOME", work.join("ix-home"))
         .current_dir(work)
-        .args(["dossier", command, "--scope", "."])
+        .args([command, "--scope", "."])
         .args(module_args())
         .args(["--submission", "us-fda-premarket-software"])
         .args(["--applicability", "evaluation.json", "--version", "1.0"])
         .args(extra)
         .arg("--json")
         .output()
-        .unwrap_or_else(|e| panic!("{}: {e}; run `make modules`", quoin.display()));
+        .unwrap_or_else(|e| panic!("{command}: {e}"))
+}
+
+/// Run the package consumer's `<command>` with the shipped profile and return its report.
+fn consumer(work: &Path, command: &str, extra: &[&str]) -> Value {
+    let program = std::env::var_os("PACKAGE_CONSUMER")
+        .expect("set PACKAGE_CONSUMER; see `make test-package`");
+    let output = run(&mut Command::new(program), work, command, extra);
     serde_json::from_slice(&output.stdout).unwrap_or_else(|e| {
         panic!(
-            "quoin dossier {command}: {e}: {}{}",
+            "{command}: {e}: {}{}",
             String::from_utf8_lossy(&output.stdout),
             String::from_utf8_lossy(&output.stderr)
         )
@@ -123,15 +132,19 @@ fn gaps_of_every_command(
 ) -> [Vec<(String, String, String)>; 3] {
     let work = scratch(name);
     repository(&work, context, decided);
-    let generated = dossier(&work, "generate", &[]);
-    let checked = dossier(&work, "check", &[]);
+    // The package reports the repository state of each client item, so the
+    // records are committed before the first document is written.
     git(&work, &["init", "-q"]);
+    git(&work, &["add", "-A"]);
+    git(&work, &["commit", "-qm", "records"]);
+    let generated = consumer(&work, "generate", &[]);
+    let checked = consumer(&work, "check", &[]);
     git(&work, &["add", "dossier"]);
-    git(&work, &["commit", "-qm", "dossier"]);
+    git(&work, &["commit", "-qm", "generated documents"]);
     // Export compares the committed documents and reports their gaps before
     // it hands them to Quire, so the report does not depend on the converter.
     let quire = quire();
-    let exported = dossier(
+    let exported = consumer(
         &work,
         "export",
         &[
@@ -152,7 +165,7 @@ fn gaps_of_every_command(
     gaps
 }
 
-/// Implements: FR-022-AC-6, FR-025-AC-6.
+/// Implements: FR-022-AC-6, FR-028-AC-6.
 #[test]
 fn the_profile_maps_documentation_level_to_its_decision_record() {
     for profile in [PROFILE, ESTAR_PROFILE] {
@@ -170,6 +183,10 @@ fn the_profile_maps_documentation_level_to_its_decision_record() {
 
 /// Implements: FR-022-AC-7.
 #[test]
+#[cfg_attr(
+    not(feature = "package-consumer"),
+    ignore = "needs PACKAGE_CONSUMER; run make test-package"
+)]
 fn a_documentation_level_that_differs_from_the_decision_is_flagged() {
     let expected = vec![(
         "context_decision_mismatch".to_owned(),
@@ -185,8 +202,31 @@ fn a_documentation_level_that_differs_from_the_decision_is_flagged() {
 
 /// Implements: FR-022-AC-8.
 #[test]
+#[cfg_attr(
+    not(feature = "package-consumer"),
+    ignore = "needs PACKAGE_CONSUMER; run make test-package"
+)]
 fn a_documentation_level_that_matches_the_decision_is_not_flagged() {
     for gaps in gaps_of_every_command("level-matches", "enhanced", "enhanced") {
         assert_eq!(gaps, Vec::new());
     }
+}
+
+#[test]
+#[trace("FR-022-AC-13")]
+fn quoin_refuses_the_profile_and_writes_nothing() {
+    let work = scratch("quoin-refuses");
+    repository(&work, "basic", "basic");
+    let quoin = root().join("tools/node_modules/.bin/quoin");
+    let output = run(Command::new(&quoin).arg("dossier"), &work, "generate", &[]);
+    let said = format!(
+        "{}{}",
+        String::from_utf8_lossy(&output.stdout),
+        String::from_utf8_lossy(&output.stderr)
+    );
+    assert_eq!(output.status.code(), Some(2), "{said}");
+    assert!(said.contains("VI.G"), "{said}");
+    assert!(said.contains("lifecycle-practices"), "{said}");
+    assert!(!work.join("dossier/DOS-PKG.md").exists(), "{said}");
+    fs::remove_dir_all(work).expect("remove scratch");
 }

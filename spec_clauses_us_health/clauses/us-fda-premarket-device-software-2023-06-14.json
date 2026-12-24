@@ -24,35 +24,40 @@
   "outputCatalog": {
     "risk-management-records": {
       "kind": "record",
-      "description": "`spec-objects-safety` `hazard` and `failure_mode` artifacts; `quoin risk-summary`."
+      "description": "`spec-objects-safety` `hazard` and `failure_mode` artifacts; `quoin risk-summary`. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
     },
     "documentation-level-decision": {
       "kind": "document",
-      "description": "Customer-provided statement of the chosen documentation level (basic or enhanced) and the reasons for the choice; a person decides the level and the toolchain never assigns it; no toolchain producer."
+      "description": "Customer-provided statement of the chosen documentation level (basic or enhanced) and the reasons for the choice; a person decides the level and the toolchain never assigns it; no toolchain producer.",
+      "producers": ["customer-artifact"]
     },
     "software-description": {
       "kind": "document",
-      "description": "Customer-provided software function, input, output, and platform description; no toolchain producer."
+      "description": "Customer-provided software function, input, output, and platform description; no toolchain producer.",
+      "producers": ["customer-artifact"]
     },
     "software-requirements": {
       "kind": "record",
-      "description": "Requirements authored with the `spec-artifacts-iso` StR, FR, and NFR archetypes."
+      "description": "Requirements authored with the `spec-artifacts-iso` StR, FR, and NFR archetypes. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
     },
     "software-architecture": {
       "kind": "record",
-      "description": "`spec-objects-architecture` `part`, `port`, `connection`, and `allocation` artifacts; ADR artifacts from `spec-artifacts-process`."
+      "description": "`spec-objects-architecture` `part`, `port`, `connection`, and `allocation` artifacts; ADR artifacts from `spec-artifacts-process`. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
     },
     "software-design": {
       "kind": "document",
-      "description": "Customer-provided software design specification; no toolchain producer."
+      "description": "Customer-provided software design specification; no toolchain producer.",
+      "producers": ["customer-artifact"]
     },
     "written-procedure": {
       "kind": "procedure",
-      "description": "Customer-owned written procedure."
+      "description": "Customer-owned written procedure.",
+      "producers": ["customer-artifact"]
     },
     "configuration-management-plan": {
       "kind": "document",
-      "description": "Customer-provided configuration-management and maintenance plan; no toolchain producer."
+      "description": "Configuration-management and maintenance plans: the package consumer's `generate --doc configuration-management-plan` renders the configuration management plan from the `configuration_management_plan` record the customer authors, or it is a customer-provided document; the maintenance plan is always a customer-provided document.",
+      "producers": ["customer-artifact"]
     },
     "verification-records": {
       "kind": "record",
@@ -61,11 +66,11 @@
     },
     "release-record": {
       "kind": "record",
-      "description": "Release evidence snapshot produced by `quoin release snapshot`."
+      "description": "Release evidence snapshot produced by `quoin release snapshot`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet."
     },
     "anomaly-list": {
       "kind": "record",
-      "description": "Unresolved anomalies reported by `quoin anomaly report`."
+      "description": "Unresolved anomalies reported by `quoin anomaly report`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet."
     }
   },
   "clauses": [

@@ -1,9 +1,9 @@
 # The software and cybersecurity documentation of an FDA premarket submission,
-# laid out section by section over the dossier documents Quoin generates.
+# laid out section by section over the documents the package consumer generates.
 #
-# Read by `quoin dossier generate|check|export --submission
-# us-fda-premarket-software` in Quoin 0.46.0 and by Dossier 0.1.0 or later
-# (FR-244 to FR-246). Quoin 0.47.0 and later has no dossier commands. Clause
+# Read by the package consumer's `generate|check|export --submission
+# us-fda-premarket-software` in its first release after 0.2.0 and later
+# (FR-244 to FR-246). Package consumer 0.2.0 and earlier and Quoin refuse it. Clause
 # ids only: the clause wording lives in the clause sets beside this file. Which
 # sections apply comes from the repository's source-profile context
 # (`documentation_level`, `cyber_device`), never from this file.
@@ -17,7 +17,7 @@ description: >-
   The software documentation FDA's June 2023 device-software guidance asks a
   premarket submission to include, at the basic or enhanced documentation
   level, followed by the cybersecurity documentation of FDA's premarket
-  cybersecurity guidance. Each section lists the dossier documents that answer
+  cybersecurity guidance. Each section lists the generated documents that answer
   it and anything the manufacturer supplies outside Quoin.
 contextDecisions:
   - dimension: documentation_level
@@ -66,22 +66,19 @@ sections:
     clauses:
       - set: {authority: us-fda, id: premarket-device-software, version: "2023-06-14"}
         ids: [VI.G]
-    clientProvided:
-      - id: development-practices
-        description: >-
-          A summary of the manufacturer's software lifecycle, configuration
-          management and maintenance practices, or a declaration of conformity
-          to a recognized consensus standard.
+    documents: [lifecycle-practices]
   - id: VI.G-enhanced
     title: Configuration management and maintenance plans (enhanced level)
     clauses:
       - set: {authority: us-fda, id: premarket-device-software, version: "2023-06-14"}
         ids: [VI.G.enhanced]
+    documents: [configuration-management-plan]
     clientProvided:
-      - id: configuration-management-plan
+      - id: software-maintenance-plan
         description: >-
-          The complete configuration management and maintenance plans, or a
-          declaration of conformity to a recognized consensus standard.
+          The complete software maintenance plan, or a declaration of conformity
+          to a recognized consensus standard. The configuration management plan
+          is the generated document; no maintenance plan is generated.
   - id: VI.H
     title: Software testing as part of verification and validation
     clauses:
@@ -113,16 +110,30 @@ sections:
         ids: [V.A.1]
     documents: [threat-model]
   - id: CYB-2
-    title: Cybersecurity risk assessment and processes
+    title: Cybersecurity risk assessment
     clauses:
       - set: {authority: us-fda, id: premarket-cybersecurity, version: "2026-02-03"}
-        ids: [V.A.2, VII.C.2]
-    documents: [threat-model, risk-management]
+        ids: [V.A.2]
+    documents: [threat-model, risk-management, cybersecurity-risk-assessment]
     clientProvided:
-      - id: security-risk-assessment
+      - id: risk-scoring-and-transfer
         description: >-
-          The manufacturer's cybersecurity risk assessment, with the rationale
-          for each risk decision.
+          The methods used to score risks before and after mitigation, the
+          criteria for accepting a risk, and the method for transferring
+          security risks into the safety risk assessment. The generated
+          assessment has the risks and controls and none of these three.
+  - id: CYB-2-processes
+    title: Cybersecurity processes
+    clauses:
+      - set: {authority: us-fda, id: premarket-cybersecurity, version: "2026-02-03"}
+        ids: [VII.C.2]
+    documents: [cybersecurity-risk-assessment]
+    clientProvided:
+      - id: cybersecurity-processes
+        description: >-
+          The description of the processes used to design, develop and maintain
+          cybersecurity for the device and related systems. The risks and
+          controls are in the generated assessment.
   - id: CYB-3
     title: Software bill of materials
     clauses:
@@ -158,7 +169,7 @@ sections:
     clauses:
       - set: {authority: us-congress, id: fdca-524b, version: "2026-10-15"}
         ids: [524B(a)]
-    documents: [threat-model, risk-management, soup]
+    documents: [threat-model, risk-management, cybersecurity-risk-assessment, soup]
     clientProvided:
       - id: 524b-premarket-cybersecurity-information
         description: >-
@@ -180,34 +191,24 @@ sections:
     clauses:
       - set: {authority: us-congress, id: fdca-524b, version: "2026-10-15"}
         ids: [524B(b)(2)]
-    documents: [vulnerability-management-plan, risk-management]
+    documents: [vulnerability-management-plan, risk-management, cybersecurity-risk-assessment]
     clientProvided:
-      - id: security-risk-records
+      - id: cybersecurity-processes
         description: >-
-          Security risk records for cybersecurity processes and procedures
-          that are not represented in the generated risk-management document.
+          The processes and procedures used to design, develop and maintain a
+          cybersecure device and related systems, beyond the postmarket plan.
   - id: 524B(b)(2)(A)
     title: Regular-cycle cybersecurity updates
     clauses:
       - set: {authority: us-congress, id: fdca-524b, version: "2026-10-15"}
         ids: [524B(b)(2)(A)]
-    documents: [vulnerability-management-plan, risk-management]
-    clientProvided:
-      - id: security-risk-records
-        description: >-
-          Security risk records supporting the manufacturer's regular-cycle
-          cybersecurity updates.
+    documents: [vulnerability-management-plan, risk-management, cybersecurity-risk-assessment]
   - id: 524B(b)(2)(B)
     title: Critical-vulnerability updates
     clauses:
       - set: {authority: us-congress, id: fdca-524b, version: "2026-10-15"}
         ids: [524B(b)(2)(B)]
-    documents: [vulnerability-management-plan, risk-management, anomalies]
-    clientProvided:
-      - id: security-risk-records
-        description: >-
-          Security risk records supporting the manufacturer's critical-
-          vulnerability updates.
+    documents: [vulnerability-management-plan, risk-management, cybersecurity-risk-assessment, anomalies]
   - id: 524B(b)(3)
     title: Software bill of materials
     clauses:

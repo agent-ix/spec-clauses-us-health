@@ -1,4 +1,4 @@
-//! The FDA premarket software submission profiles (FR-022, FR-025).
+//! The FDA premarket software submission profiles (FR-022, FR-028).
 //!
 //! A profile is YAML read by quoin (FR-244). This repository has no YAML
 //! parser, and the profiles keep to one shape on purpose: every clause list is
@@ -9,6 +9,8 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::Path;
 use std::process::Command;
+
+use ix_trace_rs::trace;
 
 const PROFILE: &str = "spec_clauses_us_health/submissions/us-fda-premarket-software.yaml";
 const ESTAR_PROFILE: &str = "spec_clauses_us_health/submissions/us-fda-estar-software.yaml";
@@ -96,6 +98,107 @@ fn declared(file: &str) -> Vec<String> {
         .iter()
         .map(|clause| clause["id"].as_str().expect("id").to_owned())
         .collect()
+}
+
+/// The generated documents and the client-provided item ids of each section.
+fn sections() -> BTreeMap<String, (Vec<String>, Vec<String>)> {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let text = fs::read_to_string(root.join(PROFILE)).expect("profile");
+    let mut sections: BTreeMap<String, (Vec<String>, Vec<String>)> = BTreeMap::new();
+    let mut section = None;
+    for line in text.lines() {
+        if let Some(id) = line.strip_prefix("  - id: ") {
+            section = Some(id.to_owned());
+            sections.insert(id.to_owned(), (Vec::new(), Vec::new()));
+            continue;
+        }
+        let Some((documents, items)) = section.as_ref().and_then(|id| sections.get_mut(id)) else {
+            continue;
+        };
+        if let Some(rest) = line.strip_prefix("    documents: [") {
+            let list = rest.strip_suffix(']').expect("a one-line document list");
+            documents.extend(list.split(',').map(|kind| kind.trim().to_owned()));
+        } else if let Some(id) = line.strip_prefix("      - id: ") {
+            items.push(id.to_owned());
+        }
+    }
+    sections
+}
+
+fn assert_section(id: &str, document: &str, items: &[&str]) {
+    let sections = sections();
+    let (documents, listed) = sections
+        .get(id)
+        .unwrap_or_else(|| panic!("no section {id}"));
+    assert!(
+        documents.iter().any(|kind| kind == document),
+        "section {id} must name the document {document}: {documents:?}"
+    );
+    assert_eq!(listed, items, "client-provided items of section {id}");
+}
+
+#[test]
+#[trace("FR-022-AC-10")]
+fn practices_and_risk_assessment_are_named_with_only_the_unrendered_parts() {
+    assert_section("VI.G", "lifecycle-practices", &[]);
+    assert_section(
+        "CYB-2",
+        "cybersecurity-risk-assessment",
+        &["risk-scoring-and-transfer"],
+    );
+}
+
+#[test]
+#[trace("FR-022-AC-11")]
+fn only_the_parts_no_document_renders_stay_client_items() {
+    assert_section(
+        "VI.G-enhanced",
+        "configuration-management-plan",
+        &["software-maintenance-plan"],
+    );
+    assert_section(
+        "CYB-2-processes",
+        "cybersecurity-risk-assessment",
+        &["cybersecurity-processes"],
+    );
+    let lists = clause_lists();
+    let processes: Vec<&Vec<String>> = lists
+        .iter()
+        .filter(|(section, ..)| section == "CYB-2-processes")
+        .map(|(.., ids)| ids)
+        .collect();
+    assert_eq!(processes, [&vec!["VII.C.2".to_owned()]]);
+}
+
+#[test]
+#[trace("FR-022-AC-12")]
+fn no_section_asks_for_what_a_document_renders() {
+    for id in ["524B(a)", "524B(b)(2)", "524B(b)(2)(A)", "524B(b)(2)(B)"] {
+        let sections = sections();
+        let (documents, _) = sections
+            .get(id)
+            .unwrap_or_else(|| panic!("no section {id}"));
+        assert!(
+            documents
+                .iter()
+                .any(|kind| kind == "cybersecurity-risk-assessment"),
+            "section {id}: {documents:?}"
+        );
+    }
+    for (section, (_, items)) in sections() {
+        for item in items {
+            assert!(
+                ![
+                    "development-practices",
+                    "configuration-management-plan",
+                    "security-risk-assessment",
+                    "security-risk-records",
+                ]
+                .contains(&item.as_str()),
+                "section {section} still asks for {item}"
+            );
+        }
+    }
 }
 
 #[test]
@@ -205,92 +308,6 @@ fn the_fda_profile_leaves_design_transfer_unbound() {
         text.contains("designTransfer:\n    label: Design transfer\n    source: release_snapshot")
     );
     assert!(!text.contains("to: designTransfer"));
-}
-
-#[test]
-/// Implements: FR-023-AC-6.
-#[ignore = "requires QUOIN_BIN from the Quoin FR-253 implementation worktree"]
-fn installed_fda_profile_renders_through_dossier_generate() {
-    let quoin = std::env::var_os("QUOIN_BIN").expect("set QUOIN_BIN to the tested Quoin binary");
-    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
-    let fixture = root.join("tests/fixtures/fda-trace-dossier");
-    let temporary =
-        std::env::temp_dir().join(format!("fda-profile-dossier-{}", std::process::id()));
-    if temporary.exists() {
-        fs::remove_dir_all(&temporary).unwrap();
-    }
-    fs::create_dir_all(&temporary).unwrap();
-    let installed_module = if let Some(module_root) = std::env::var_os("FDA_MODULE_ROOT") {
-        Path::new(&module_root).to_owned()
-    } else {
-        let module_root = temporary.join("installed-module");
-        fs::create_dir_all(module_root.join("trace-matrices")).unwrap();
-        fs::copy(
-            root.join("spec_clauses_us_health/manifest.yaml"),
-            module_root.join("manifest.yaml"),
-        )
-        .unwrap();
-        fs::copy(
-            root.join(TRACE_PROFILE),
-            module_root.join("trace-matrices/fda-design-controls.yaml"),
-        )
-        .unwrap();
-        module_root
-    };
-    let output = temporary.join("output");
-    let quoin_path = Path::new(&quoin);
-    let old_path = std::env::var_os("PATH").unwrap_or_default();
-    let path = format!(
-        "{}:{}",
-        quoin_path.parent().unwrap().display(),
-        old_path.to_string_lossy()
-    );
-    let result = Command::new(&quoin)
-        .args([
-            "dossier",
-            "generate",
-            "--scope",
-            fixture.join("scope").to_str().unwrap(),
-            "--module",
-            installed_module.to_str().unwrap(),
-            "--module",
-            fixture.join("requirements-module").to_str().unwrap(),
-            "--doc",
-            "trace-matrix",
-            "--trace-matrix-profile",
-            "fda-design-controls",
-            "--version",
-            "1",
-            "--out",
-            output.to_str().unwrap(),
-        ])
-        .env("PATH", path)
-        .output()
-        .unwrap();
-    assert!(
-        result.status.code().is_some_and(|code| code <= 1),
-        "Dossier generation failed with {:?}: {}{}",
-        result.status.code(),
-        String::from_utf8_lossy(&result.stdout),
-        String::from_utf8_lossy(&result.stderr)
-    );
-    let report = fs::read_to_string(output.join("DOS-TRACE.md")).unwrap();
-    for label in [
-        "## User need",
-        "## Design input",
-        "#### Design output",
-        "#### Verification",
-        "#### Design review",
-        "## Validation",
-        "## Design transfer",
-    ] {
-        assert!(report.contains(label), "Dossier output is missing {label}");
-    }
-    assert!(report.contains("### FR-1"));
-    assert!(report.contains("Trace: FR-1 --satisfies (SourceToTarget)--> StR-1"));
-    assert!(report.contains("no design-output-to-release relationship is recorded"));
-    assert!(report.contains("Review-1"));
-    fs::remove_dir_all(temporary).unwrap();
 }
 
 #[test]
@@ -639,8 +656,8 @@ const ESTAR_SLOTS: [(&str, &str, &str, &str); 25] = [
     ),
 ];
 
-/// The document kinds of Dossier 0.2.0 that the eSTAR profile may name.
-const DOSSIER_0_2_0_DOCUMENTS: [&str; 16] = [
+/// The document kinds of package consumer 0.2.0 that the eSTAR profile may name.
+const CONSUMER_0_2_0_DOCUMENTS: [&str; 16] = [
     "anomalies",
     "architecture",
     "device-description",
@@ -674,7 +691,7 @@ fn documents(profile: &str) -> Vec<String> {
 }
 
 #[test]
-/// Implements: FR-025-AC-1.
+/// Implements: FR-028-AC-1.
 fn the_estar_profile_lists_each_slot_once_in_form_order() {
     let text = read(ESTAR_PROFILE);
     let found: Vec<(String, String, String, String)> = text
@@ -711,7 +728,7 @@ fn the_estar_profile_lists_each_slot_once_in_form_order() {
 }
 
 #[test]
-/// Implements: FR-025-AC-2.
+/// Implements: FR-028-AC-2.
 fn the_estar_profile_names_only_declared_clauses() {
     let lists = clause_lists(ESTAR_PROFILE);
     let written = read(ESTAR_PROFILE).matches("ids: [").count();
@@ -736,7 +753,7 @@ fn the_estar_profile_names_only_declared_clauses() {
 }
 
 #[test]
-/// Implements: FR-025-AC-3.
+/// Implements: FR-028-AC-3.
 fn no_clause_of_the_fda_profile_is_lost_without_a_reason() {
     let named = |profile| -> BTreeSet<(String, String)> {
         clause_lists(profile)
@@ -768,13 +785,13 @@ fn no_clause_of_the_fda_profile_is_lost_without_a_reason() {
 }
 
 #[test]
-/// Implements: FR-025-AC-4.
-fn the_estar_profile_names_only_released_dossier_documents() {
+/// Implements: FR-028-AC-4.
+fn the_estar_profile_names_only_released_consumer_documents() {
     let how_to = read(ESTAR_HOW_TO);
     for kind in documents(ESTAR_PROFILE) {
         assert!(
-            DOSSIER_0_2_0_DOCUMENTS.contains(&kind.as_str()),
-            "Dossier 0.2.0 has no document {kind}"
+            CONSUMER_0_2_0_DOCUMENTS.contains(&kind.as_str()),
+            "package consumer 0.2.0 has no document {kind}"
         );
         assert!(
             how_to.contains(&format!("`{kind}`")),

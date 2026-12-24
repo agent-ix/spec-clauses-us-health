@@ -21,7 +21,8 @@ normalized to the installed 5.2.0 catalog.
   source record without inventing an ID.
 - The record set SHALL contain every workbook row whose reference element is
   within §§ 164.308, 164.310, 164.312, 164.314(a), or 164.316. It SHALL NOT
-  contain a § 164.314(b) relationship. Implementations SHALL NOT infer an
+  contain a § 164.314(b) relationship. The workbook rows do not reference
+  § 164.306(e), which therefore has no relationship. Implementations SHALL NOT infer an
   additional relation from wording or fan out a parent-level element to child
   clauses.
 - Each normalized target SHALL resolve in the installed
@@ -47,7 +48,7 @@ normalized to the installed 5.2.0 catalog.
 |---|---|---|
 | FR-013-AC-1 | The complete `(reference element, focal control)` pair set equals the in-scope workbook rows. Each record retains the exact worksheet and row locator and the workbook's focal-to-reference direction. | Test |
 | FR-013-AC-2 | Each included standard has at least one relationship; § 164.314(b) is absent. Every target resolves in the pinned NIST catalog. A fixture target `AC-999` fails with a diagnostic naming its crosswalk. | Test |
-| FR-013-AC-3 | Every relationship has the required `partial` or `informative` value and a non-blank original rationale; the designator scan finds none. The 14 source clauses with no exact relationship remain explicitly unmapped, and each changed target records the exact leading-zero normalization. | Test |
+| FR-013-AC-3 | Every relationship has the required `partial` or `informative` value and a non-blank original rationale; the designator scan finds none. The 15 source clauses with no exact relationship remain explicitly unmapped, and each changed target records the exact leading-zero normalization. | Test |
 
 ## Dependencies
 
@@ -99,6 +100,7 @@ provenance metadata, not an engine crosswalk or an RMM input.
 The following clause IDs have no exact source relationship in the published
 workbook and SHALL remain unmapped:
 
+- `164.306(e)`
 - `164.308(a)(1)(i)`
 - `164.308(a)(3)(i)`
 - `164.308(a)(4)(i)`

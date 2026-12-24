@@ -26,7 +26,9 @@ that a clause is satisfied.
   tables.
 - Every produced `record` output in either M2 set SHALL name the installed
   commands or module artifact types that produce it.
-- Each command a mapping row names SHALL exist in the installed CLI, and each
+- Each command a mapping row names SHALL exist in the installed CLI, except a
+  `generate` command of the package consumer, which SHALL come from the first package consumer release
+  after 0.2.0; the installed CLI does not hold it. Each
   `quoin dossier generate` document kind it names SHALL be a kind the installed
   `quoin` registers.
 - The mapping table SHALL identify an output with no producer as
@@ -37,6 +39,10 @@ that a clause is satisfied.
 - No mapping row or output description SHALL name a ticket as owner.
 - The `documentation-level-decision` output SHALL be a customer document, and
   no command SHALL assign or infer the documentation level.
+- The `configuration-management-plan` output SHALL name the package consumer's `generate
+  --doc configuration-management-plan`, which renders the configuration
+  management plan from the customer's records, and SHALL state that the
+  maintenance plan is a customer-provided document.
 - The mapping table is descriptive. No test or script SHALL generate evidence
   facts from an `outputCatalog` entry. A fact cites an artifact instance and
   carries a person's attestation under the discharge requirements.
@@ -46,7 +52,7 @@ that a clause is satisfied.
 | ID | Criteria | Verification |
 |---|---|---|
 | FR-018-AC-1 | The output mapping table contains each unique `(clause ID, output name)` pair in the normative M2 Part 820 and premarket tables exactly once, with no missing or extra pair. | Test |
-| FR-018-AC-2 | Each M2 output is in exactly one class: a produced `record`, a customer-provided `record`, a customer-provided `document`, or a customer-owned `procedure`; the mapping row of each of the last three states that no toolchain producer exists. | Test |
+| FR-018-AC-2 | Each M2 output is in exactly one class: a produced `record`, a customer-provided `record`, a customer-provided `document`, or a customer-owned `procedure`; the mapping row of each of the last three states that no toolchain producer exists, except a customer-provided `document` that a command renders in part, whose row names the command and the part it does not render. | Test |
 | FR-018-AC-4 | Each command a produced record's mapping row names exists in the installed CLI, and each named `quoin dossier generate` kind is registered by the installed `quoin`. | Test |
 | FR-018-AC-5 | No M2 mapping row or output description names a ticket as owner, and `documentation-level-decision` is a customer document. | Test |
 | FR-018-AC-3 | The output catalog definitions for names shared across the M2, Part 11, and other US sets have identical kind and description. | Test |

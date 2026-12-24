@@ -27,7 +27,7 @@ Plan completion: not assessed. All PLAT-1423 test criteria in FR-002, FR-003, FR
 
 ## Coverage
 
-`quire matrix --scope /tmp/plat1423-pr4 --strict --format json` exits 1: 32 criteria total, 21 tagged, 10 untagged, and 1 `method-without-symbol` (NFR-001-AC-3, an analysis method). Every PLAT-1423 criterion is tagged: FR-002-AC-1..3, FR-003-AC-1..5, FR-004-AC-1..6, and FR-007-AC-3. TC-005..017, TC-026, and TC-031 bind these criteria. `spec/tests.md` marks those corresponding test rows implemented.
+`quire matrix --scope <scratch export> --strict --format json` exits 1: 32 criteria total, 21 tagged, 10 untagged, and 1 `method-without-symbol` (NFR-001-AC-3, an analysis method). Every PLAT-1423 criterion is tagged: FR-002-AC-1..3, FR-003-AC-1..5, FR-004-AC-1..6, and FR-007-AC-3. TC-005..017, TC-026, and TC-031 bind these criteria. `spec/tests.md` marks those corresponding test rows implemented.
 
 The untagged criteria are already planned for separate work: FR-001-AC-1/3 (PLAT-1545), FR-006-AC-1..3 and FR-007-AC-1..2 (PLAT-1559), NFR-001-AC-1..2 and NFR-001-M-1 (PLAT-1549). No changed production behavior outside the clause-set data was found.
 
