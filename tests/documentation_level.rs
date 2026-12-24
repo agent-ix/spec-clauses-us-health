@@ -17,6 +17,7 @@ use serde_json::{Value, json};
 use support::{module_args, package, quire, root, scratch};
 
 const PROFILE: &str = "submissions/us-fda-premarket-software.yaml";
+const ESTAR_PROFILE: &str = "submissions/us-fda-estar-software.yaml";
 
 fn write(path: &Path, contents: &str) {
     fs::create_dir_all(path.parent().expect("parent")).expect("create dir");
@@ -164,18 +165,20 @@ fn gaps_of_every_command(
     gaps
 }
 
-/// Implements: FR-022-AC-6.
+/// Implements: FR-022-AC-6, FR-028-AC-6.
 #[test]
 fn the_profile_maps_documentation_level_to_its_decision_record() {
-    let text = fs::read_to_string(package().join(PROFILE)).expect("profile");
-    assert!(
-        text.contains(
-            "\ncontextDecisions:\n  - dimension: documentation_level\n    \
-             document: documentation-level-decision\n    \
-             recordType: documentation_level_decision\n    field: level\nsections:\n"
-        ),
-        "the profile does not map documentation_level"
-    );
+    for profile in [PROFILE, ESTAR_PROFILE] {
+        let text = fs::read_to_string(package().join(profile)).expect("profile");
+        assert!(
+            text.contains(
+                "\ncontextDecisions:\n  - dimension: documentation_level\n    \
+                 document: documentation-level-decision\n    \
+                 recordType: documentation_level_decision\n    field: level\nsections:\n"
+            ),
+            "{profile} does not map documentation_level"
+        );
+    }
 }
 
 /// Implements: FR-022-AC-7.

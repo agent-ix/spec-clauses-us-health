@@ -602,6 +602,11 @@ view. It uses existing records and evidence and makes no compliance claim.
 [FR-025](./functional/FR-025-readme-example.md) keeps the README example
 runnable.
 
+A second FDA profile,
+[FR-028](./functional/FR-028-fda-estar-attachment-profile.md), follows the
+software, cybersecurity and interoperability attachment slots of FDA's eSTAR
+template, so each exported document has a slot.
+
 ### Upstream Contracts
 
 - `quire-rs` FR-073 and FR-083: clause-set model, validation, and publication
@@ -651,6 +656,9 @@ through the Quire CLI pinned in `tools/package.json`:
   guidance sets exactly once and nothing else, gives each enhanced-level clause
   a section of its own, names the generated documents that render the evidence in
   place of items the manufacturer supplies, and is in the npm package (FR-022).
+  The eSTAR profile holds the slot list in form order, names only declared
+  clauses and released package consumer documents, and loses no clause without a
+  stated reason (FR-028).
 - `spec`: `quire validate` accepts `spec/**/*.md` and the Markdown of
   `tests/corpus/`.
 - `submission_documents`: every section of the FDA submission profile holds the

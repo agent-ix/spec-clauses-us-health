@@ -1,11 +1,11 @@
-//! The FDA premarket software submission profile (FR-022).
+//! The FDA premarket software submission profiles (FR-022, FR-028).
 //!
-//! The profile is YAML read by quoin (FR-244). This repository has no YAML
-//! parser, and the profile keeps to one shape on purpose: every clause list is
+//! A profile is YAML read by quoin (FR-244). This repository has no YAML
+//! parser, and the profiles keep to one shape on purpose: every clause list is
 //! a one-line flow sequence `ids: [A, B]` directly under the line naming its
 //! set. The test reads that shape and fails on any line it does not expect.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::Path;
 use std::process::Command;
@@ -13,7 +13,14 @@ use std::process::Command;
 use ix_trace_rs::trace;
 
 const PROFILE: &str = "spec_clauses_us_health/submissions/us-fda-premarket-software.yaml";
+const ESTAR_PROFILE: &str = "spec_clauses_us_health/submissions/us-fda-estar-software.yaml";
+const ESTAR_HOW_TO: &str = "docs/us-fda-estar.md";
 const TRACE_PROFILE: &str = "spec_clauses_us_health/trace-matrices/fda-design-controls.yaml";
+
+const FDCA_524B: (&str, &str) = (
+    "fdca-524b",
+    "spec_clauses_us_health/clauses/us-congress-fdca-524b-2026-10-15.json",
+);
 
 const SETS: [(&str, &str); 2] = [
     (
@@ -26,10 +33,14 @@ const SETS: [(&str, &str); 2] = [
     ),
 ];
 
-/// (section id, authority, set id, version, clause ids) for every list.
-fn clause_lists() -> Vec<(String, String, String, String, Vec<String>)> {
+fn read(file: &str) -> String {
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
-    let text = fs::read_to_string(root.join(PROFILE)).expect("profile");
+    fs::read_to_string(root.join(file)).expect(file)
+}
+
+/// (section id, authority, set id, version, clause ids) for every list.
+fn clause_lists(profile: &str) -> Vec<(String, String, String, String, Vec<String>)> {
+    let text = read(profile);
     let mut lists = Vec::new();
     let mut section = None;
     let mut set = None;
@@ -150,7 +161,7 @@ fn only_the_parts_no_document_renders_stay_client_items() {
         "cybersecurity-risk-assessment",
         &["cybersecurity-processes"],
     );
-    let lists = clause_lists();
+    let lists = clause_lists(PROFILE);
     let processes: Vec<&Vec<String>> = lists
         .iter()
         .filter(|(section, ..)| section == "CYB-2-processes")
@@ -192,7 +203,7 @@ fn no_section_asks_for_what_a_document_renders() {
 
 #[test]
 fn every_clause_of_both_sets_is_in_exactly_one_section() {
-    let lists = clause_lists();
+    let lists = clause_lists(PROFILE);
     for (set, file) in SETS {
         let mut named: BTreeMap<String, usize> = BTreeMap::new();
         for (_, _, list_set, _, ids) in &lists {
@@ -218,7 +229,7 @@ fn every_clause_of_both_sets_is_in_exactly_one_section() {
 
 #[test]
 fn enhanced_clauses_have_sections_of_their_own() {
-    let lists = clause_lists();
+    let lists = clause_lists(PROFILE);
     for clause in ["VI.F.enhanced", "VI.G.enhanced", "VI.H.enhanced"] {
         let (section, _, _, _, ids) = lists
             .iter()
@@ -488,4 +499,303 @@ fn the_npm_package_ships_its_module_profiles() {
     assert!(stage.contains(
         r#"const payload = ["manifest.yaml", "clauses", "submissions", "trace-matrices"];"#
     ));
+}
+
+/// The eSTAR 7.1 attachment slots shown to an FDA submission, in form order:
+/// (section id, title, documents, client-provided item ids).
+const ESTAR_SLOTS: [(&str, &str, &str, &str); 25] = [
+    (
+        "SW-DOC-LEVEL",
+        "Documentation Level Evaluation",
+        "documentation-level-decision",
+        "",
+    ),
+    (
+        "SW-DESCRIPTION",
+        "Software/Firmware Description",
+        "software-description, device-description",
+        "software-description-details",
+    ),
+    (
+        "SW-RISK-FILE",
+        "Risk Management File (including Hazard Analysis)",
+        "risk-management-plan, risk-management",
+        "risk-management-report",
+    ),
+    (
+        "SW-SRS",
+        "Software Requirements Specifications (SRS)",
+        "srs, trace-matrix",
+        "",
+    ),
+    (
+        "SW-ARCHITECTURE",
+        "System and Software Architecture Design (SAD) Chart",
+        "architecture",
+        "data-flow-and-users",
+    ),
+    (
+        "SW-SDS",
+        "Software Design Specifications (SDS)",
+        "software-design-specification",
+        "software-design-details",
+    ),
+    (
+        "SW-LIFE-CYCLE",
+        "Software Life Cycle Process Description / Development, Configuration Management and Maintenance Practices",
+        "",
+        "development-practices",
+    ),
+    (
+        "SW-TESTING",
+        "Software Testing as Part of Verification and Validation",
+        "verification-report",
+        "test-protocols-and-reports",
+    ),
+    (
+        "SW-VERSION-HISTORY",
+        "Software Version / Revision Level History",
+        "release-record",
+        "tested-version-history",
+    ),
+    (
+        "SW-ANOMALIES",
+        "Unresolved Software Anomalies",
+        "anomalies",
+        "anomaly-analysis",
+    ),
+    (
+        "CS-RISK-REPORT",
+        "Cybersecurity, Risk Management - Report",
+        "",
+        "security-risk-management-report",
+    ),
+    (
+        "CS-THREAT-MODEL",
+        "Cybersecurity, Risk Management - Threat Model",
+        "threat-model",
+        "threat-methodology-rationale",
+    ),
+    (
+        "CS-RISK-ASSESSMENT",
+        "Cybersecurity, Risk Management - Cybersecurity Risk Assessment",
+        "",
+        "security-risk-assessment",
+    ),
+    (
+        "CS-SBOM",
+        "Cybersecurity, Risk Management - Software Bill of Materials (SBOM)",
+        "",
+        "sbom",
+    ),
+    (
+        "CS-SUPPORT",
+        "Cybersecurity, Risk Management - Software Level of Support and End-of-Support Date",
+        "soup",
+        "support-justification",
+    ),
+    (
+        "CS-VULNERABILITY-ASSESSMENT",
+        "Cybersecurity, Risk Management - Safety and Security Assessment of Component Vulnerabilities",
+        "",
+        "vulnerability-assessment",
+    ),
+    (
+        "CS-UNCONTROLLED-CURRENT",
+        "Cybersecurity, Vulnerabilities with Uncontrolled Risk - Current",
+        "",
+        "critical-vulnerability-statement",
+    ),
+    (
+        "CS-UNCONTROLLED-REMEDIATED",
+        "Cybersecurity, Vulnerabilities with Uncontrolled Risk - Remediated",
+        "",
+        "remediation-statement",
+    ),
+    (
+        "CS-ANOMALIES",
+        "Cybersecurity, Assessment of Unresolved Anomalies",
+        "anomalies",
+        "anomaly-security-assessment",
+    ),
+    (
+        "CS-METRICS",
+        "Cybersecurity, Cybersecurity Metrics",
+        "",
+        "cybersecurity-metrics",
+    ),
+    (
+        "CS-CONTROLS",
+        "Cybersecurity, Cybersecurity Controls",
+        "security-controls",
+        "security-control-categories",
+    ),
+    (
+        "CS-ARCHITECTURE-VIEWS",
+        "Cybersecurity, Architecture Views",
+        "",
+        "security-architecture-views",
+    ),
+    (
+        "CS-TESTING",
+        "Cybersecurity, Cybersecurity Testing",
+        "verification-report",
+        "security-test-reports",
+    ),
+    (
+        "CS-MANAGEMENT-PLAN",
+        "Cybersecurity, Cybersecurity Management Plan",
+        "vulnerability-management-plan",
+        "management-plan-elements",
+    ),
+    (
+        "IOP-INTERFACE",
+        "Interoperability, Risk Assessment / Verification and Validation",
+        "",
+        "interoperability-assessment",
+    ),
+];
+
+/// The document kinds of package consumer 0.2.0 that the eSTAR profile may name.
+const CONSUMER_0_2_0_DOCUMENTS: [&str; 16] = [
+    "anomalies",
+    "architecture",
+    "device-description",
+    "documentation-level-decision",
+    "release-record",
+    "risk-management",
+    "risk-management-plan",
+    "security-controls",
+    "software-description",
+    "software-design-specification",
+    "soup",
+    "srs",
+    "threat-model",
+    "trace-matrix",
+    "verification-report",
+    "vulnerability-management-plan",
+];
+
+/// The kinds named by the `documents: [..]` lines of a profile.
+fn documents(profile: &str) -> Vec<String> {
+    read(profile)
+        .lines()
+        .filter_map(|line| line.trim().strip_prefix("documents: ["))
+        .flat_map(|rest| {
+            rest.strip_suffix(']')
+                .expect("documents is a one-line flow sequence")
+                .split(',')
+                .map(|kind| kind.trim().to_owned())
+        })
+        .collect()
+}
+
+#[test]
+/// Implements: FR-028-AC-1.
+fn the_estar_profile_lists_each_slot_once_in_form_order() {
+    let text = read(ESTAR_PROFILE);
+    let found: Vec<(String, String, String, String)> = text
+        .split("\n  - id: ")
+        .skip(1)
+        .map(|section| {
+            let line = |prefix| {
+                section
+                    .lines()
+                    .filter_map(move |line| line.strip_prefix(prefix))
+            };
+            let id = section.lines().next().expect("section id");
+            let title = line("    title: ").next().expect("title");
+            let documents = line("    documents: [")
+                .next()
+                .map_or("", |rest| rest.trim_end_matches(']'));
+            let items: Vec<&str> = line("      - id: ").collect();
+            (
+                id.to_owned(),
+                title.to_owned(),
+                documents.to_owned(),
+                items.join(", "),
+            )
+        })
+        .collect();
+    let expected: Vec<(String, String, String, String)> = ESTAR_SLOTS
+        .iter()
+        .map(|&(id, title, documents, items)| {
+            (id.into(), title.into(), documents.into(), items.into())
+        })
+        .collect();
+    // The expected list has no repeated id, so equality also proves unique ids.
+    assert_eq!(found, expected);
+}
+
+#[test]
+/// Implements: FR-028-AC-2.
+fn the_estar_profile_names_only_declared_clauses() {
+    let lists = clause_lists(ESTAR_PROFILE);
+    let written = read(ESTAR_PROFILE).matches("ids: [").count();
+    assert_eq!(lists.len(), written, "every clause list was read");
+    for (section, authority, list_set, version, ids) in &lists {
+        let (_, file) = SETS
+            .iter()
+            .chain([&FDCA_524B])
+            .find(|(set, _)| set == list_set)
+            .unwrap_or_else(|| panic!("{section} names unknown set {list_set}"));
+        let set: serde_json::Value = serde_json::from_str(&read(file)).expect("json");
+        assert_eq!(
+            [authority, list_set, version].map(String::as_str),
+            ["authority", "id", "version"].map(|key| set[key].as_str().expect(key)),
+            "{section} names a set that is not shipped"
+        );
+        let declared = declared(file);
+        for id in ids {
+            assert!(declared.contains(id), "{list_set} does not declare {id}");
+        }
+    }
+}
+
+#[test]
+/// Implements: FR-028-AC-3.
+fn no_clause_of_the_fda_profile_is_lost_without_a_reason() {
+    let named = |profile| -> BTreeSet<(String, String)> {
+        clause_lists(profile)
+            .into_iter()
+            .flat_map(|(_, _, set, _, ids)| ids.into_iter().map(move |id| (set.clone(), id)))
+            .collect()
+    };
+    let estar = named(ESTAR_PROFILE);
+    // Rows of the how-to's table: | clause | `authority/set` | reason |
+    let without_slot: BTreeSet<(String, String)> = read(ESTAR_HOW_TO)
+        .split("## Clauses without a slot")
+        .nth(1)
+        .expect("how-to section")
+        .lines()
+        .filter_map(|line| {
+            let cells: Vec<&str> = line.split('|').map(str::trim).collect();
+            let set = cells
+                .get(2)?
+                .strip_prefix('`')?
+                .strip_suffix('`')?
+                .rsplit('/')
+                .next()?;
+            assert!(!cells[3].is_empty(), "{} has no reason", cells[1]);
+            Some((set.to_owned(), cells[1].to_owned()))
+        })
+        .collect();
+    let lost: BTreeSet<_> = named(PROFILE).difference(&estar).cloned().collect();
+    assert_eq!(lost, without_slot);
+}
+
+#[test]
+/// Implements: FR-028-AC-4.
+fn the_estar_profile_names_only_released_consumer_documents() {
+    let how_to = read(ESTAR_HOW_TO);
+    for kind in documents(ESTAR_PROFILE) {
+        assert!(
+            CONSUMER_0_2_0_DOCUMENTS.contains(&kind.as_str()),
+            "package consumer 0.2.0 has no document {kind}"
+        );
+        assert!(
+            how_to.contains(&format!("`{kind}`")),
+            "the how-to gives {kind} no slot"
+        );
+    }
 }
