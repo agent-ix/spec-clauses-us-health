@@ -406,7 +406,6 @@ fn section_524b_b4_does_not_apply_without_a_regulation() {
 /// Section 524B, where the evidence is a recorded bill of materials.
 #[test]
 #[trace("FR-027-AC-1", "FR-020-AC-2")]
-#[ignore = "PLAT-2920: the package consumer cannot read a run that current Quoin records"]
 fn the_matrix_shows_a_recorded_run_as_compliant() {
     assert_matrix("matrix-run", &RECORDED_RUN);
 }

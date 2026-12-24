@@ -696,11 +696,6 @@ corpus facts and their matrices (FR-006-AC-2 and AC-3, FR-012-AC-4,
 FR-019-AC-2, FR-020-AC-5) and the matrix without a `health-data-flows` fact
 (FR-021-AC-2). `tests/corpus/` keeps the evidence for them.
 
-FR-020-AC-2, the Compliant row of `524B(b)(3)`, and the `compliant` half of
-FR-027-AC-1, a clause covered by a recorded run, are not run until PLAT-2920:
-their test in `discharge` is ignored, because the package consumer cannot read
-the run that current Quoin records.
-
 ## References
 
 - Electronic Code of Federal Regulations, 21 CFR Part 11, Title 21 up to date
