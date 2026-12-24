@@ -161,7 +161,7 @@ fn only_the_parts_no_document_renders_stay_client_items() {
         "cybersecurity-risk-assessment",
         &["cybersecurity-processes"],
     );
-    let lists = clause_lists();
+    let lists = clause_lists(PROFILE);
     let processes: Vec<&Vec<String>> = lists
         .iter()
         .filter(|(section, ..)| section == "CYB-2-processes")
