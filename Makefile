@@ -49,7 +49,7 @@ test-package:
 	$(QUIRE) --version
 	PACKAGE_CONSUMER="$(abspath $(PACKAGE_CONSUMER))" QUOIN="$(abspath $(QUOIN))" QUIRE="$(abspath $(QUIRE))" \
 		$(CARGO) test --locked $(CARGO_TEST_FLAGS) --features package-consumer \
-		--test discharge --test trace_matrix --test documentation_level -- $(TEST_FLAGS)
+		--test discharge --test trace_matrix --test documentation_level --test readme_example -- $(TEST_FLAGS)
 
 .PHONY: publish-check
 publish-check:

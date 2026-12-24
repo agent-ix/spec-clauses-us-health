@@ -13,9 +13,11 @@ shown after a block must be what the block prints.
 
 ## Behavior
 
-- The command blocks of the "Install" and "Use it" sections SHALL run, in the
-  order of the page, in one shell in an empty git repository with an empty home
-  directory.
+- The command blocks of the "Use it" section SHALL run, in the order of the
+  page, in one shell in an empty git repository with an empty home directory and
+  this module installed.
+- Each command block that installs the module from GitHub SHALL run by itself,
+  with an empty home directory, and leave the module installed.
 - The text block that follows a command block SHALL be exactly what that block
   prints. A block without one SHALL print nothing that the page shows.
 - The test SHALL name every command block of the page it does not run, with the
