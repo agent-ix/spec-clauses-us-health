@@ -93,12 +93,15 @@ fn qmsr_profile_maps_each_clause_once_without_asserting_applicability() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
     let text = fs::read_to_string(root.join(path)).expect("QMSR profile");
     assert_exactly_once(
-        section_clause_ids(path, "us-fda", "21-cfr-820", "2026-11-12"),
-        declared_ids("spec_clauses_us_health/clauses/us-fda-21-cfr-820-2026-11-12.json"),
+        section_clause_ids(path, "us-fda", "21-cfr-820", "2026-12-22"),
+        declared_ids("spec_clauses_us_health/clauses/us-fda-21-cfr-820-2026-12-22.json"),
         "QMSR",
     );
     for (section, mappings) in [
-        ("820.10(a)", &["documents: [srs, release-record]"][..]),
+        (
+            "820.10(a)",
+            &["id: quality-management-system-documentation"][..],
+        ),
         ("820.10(b)(1)", &["id: device-identification-record"][..]),
         (
             "820.10(b)(2)",

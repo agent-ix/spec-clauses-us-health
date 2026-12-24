@@ -1,7 +1,7 @@
 set	versions	title	identifier	url
 us-congress/fdca-524b	2026-10-15	FD&C Act section 524B, Ensuring cybersecurity of devices	21 U.S.C. § 360n-2	https://uscode.house.gov/us/usc/119-124/t21/s360n-2/
 us-fda/21-cfr-11	2026-11-12, 2026-12-21	21 CFR Part 11 Electronic Records; Electronic Signatures	21 CFR Part 11	https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-11
-us-fda/21-cfr-820	2026-11-12, 2026-12-21	21 CFR Part 820 Quality Management System Regulation	21 CFR Part 820, Title 21 up to date as of <version>	https://www.ecfr.gov/current/title-21/chapter-I/subchapter-H/part-820
+us-fda/21-cfr-820	2026-11-12, 2026-12-21, 2026-12-22	21 CFR Part 820 Quality Management System Regulation	21 CFR Part 820, Title 21 up to date as of <version>	https://www.ecfr.gov/current/title-21/chapter-I/subchapter-H/part-820
 us-fda/premarket-cybersecurity	2026-02-03	Cybersecurity in Medical Devices: Quality Management System Considerations and Content of Premarket Submissions	FDA Guidance for Industry and FDA Staff, issued <version>	https://www.fda.gov/media/119933/download
 us-fda/premarket-device-software	2023-06-14	Content of Premarket Submissions for Device Software Functions	FDA Guidance for Industry and FDA Staff, issued <version>	https://www.fda.gov/regulatory-information/search-fda-guidance-documents/content-premarket-submissions-device-software-functions
 us-hhs/45-cfr-164-subpart-c	2026-11-12, 2026-12-21	45 CFR Part 164 Subpart C, Security Standards for the Protection of Electronic Protected Health Information	45 CFR Part 164 Subpart C	https://www.ecfr.gov/on/<version>/title-45/subtitle-A/subchapter-C/part-164/subpart-C

@@ -3,7 +3,7 @@
   "authority": "us-fda",
   "id": "21-cfr-820",
   "title": "21 CFR Part 820 Quality Management System Regulation",
-  "version": "2026-11-12",
+  "version": "2026-12-22",
   "rights": {
     "structure": "citation_only",
     "text": "original",
@@ -12,7 +12,7 @@
   },
   "source": {
     "title": "21 CFR Part 820 Quality Management System Regulation",
-    "identifier": "21 CFR Part 820, Title 21 up to date as of 2026-11-12",
+    "identifier": "21 CFR Part 820, Title 21 up to date as of 2026-12-22",
     "officialUrl": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-H/part-820"
   },
   "classificationDimensions": {
@@ -48,13 +48,18 @@
     }
   },
   "outputCatalog": {
+    "quality-management-system-documentation": {
+      "kind": "document",
+      "description": "Customer-provided documentation of the manufacturer's quality management system; no toolchain producer.",
+      "producers": ["customer-artifact"]
+    },
     "software-requirements": {
       "kind": "record",
       "description": "Requirements authored with the `spec-artifacts-iso` StR, FR, and NFR archetypes. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
     },
     "release-record": {
       "kind": "record",
-      "description": "Release evidence snapshot produced by `quoin release snapshot`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet."
+      "description": "Release evidence snapshot produced by the package consumer's `release snapshot`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet."
     },
     "device-identification-record": {
       "kind": "record",
@@ -97,7 +102,7 @@
     },
     "risk-management-records": {
       "kind": "record",
-      "description": "`spec-objects-safety` `hazard` and `failure_mode` artifacts; `quoin risk-summary`. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
+      "description": "`spec-objects-safety` `hazard` and `failure_mode` artifacts; the package consumer's `risk-summary`. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
     },
     "service-records": {
       "kind": "record",
@@ -115,7 +120,7 @@
       "id": "820.10(a)",
       "force": "mandatory",
       "title": "820.10(a) Quality management system documentation",
-      "text": "This provision is part of a regulation that incorporates requirements by reference; consult the cited public source for the full requirements.",
+      "text": "A manufacturer subject to Part 820 must document a quality management system that complies with the applicable requirements of ISO 13485, which the regulation incorporates by reference, and with the other applicable requirements of Part 820.",
       "subjects": [
         "quality-system"
       ],
@@ -123,15 +128,14 @@
       "approvalRoles": [],
       "styles": {},
       "expectedOutputs": [
-        "software-requirements",
-        "release-record"
+        "quality-management-system-documentation"
       ]
     },
     {
       "id": "820.10(b)(1)",
       "force": "mandatory",
       "title": "820.10(b)(1) Device identification",
-      "text": "This provision is part of a regulation that incorporates requirements by reference; consult the cited public source for the full requirements.",
+      "text": "A manufacturer must document a system that gives each medical device a unique device identification as 21 CFR Part 830 requires, to comply with ISO 13485 Clause 7.5.8.",
       "subjects": [
         "device-identification"
       ],
@@ -146,7 +150,7 @@
       "id": "820.10(b)(2)",
       "force": "mandatory",
       "title": "820.10(b)(2) Device traceability",
-      "text": "This provision is part of a regulation that incorporates requirements by reference; consult the cited public source for the full requirements.",
+      "text": "Where 21 CFR Part 821 applies, a manufacturer must document traceability procedures as that part requires, to comply with ISO 13485 Clause 7.5.9.1.",
       "subjects": [
         "traceability"
       ],
@@ -167,7 +171,7 @@
       "id": "820.10(b)(3)",
       "force": "mandatory",
       "title": "820.10(b)(3) Complaint reporting",
-      "text": "This provision is part of a regulation that incorporates requirements by reference; consult the cited public source for the full requirements.",
+      "text": "A manufacturer must notify FDA of each complaint that meets the reporting criteria of 21 CFR Part 803, to comply with ISO 13485 Clause 8.2.3.",
       "subjects": [
         "complaints",
         "regulatory-reporting"
@@ -184,7 +188,7 @@
       "id": "820.10(b)(4)",
       "force": "mandatory",
       "title": "820.10(b)(4) Advisory notices",
-      "text": "This provision is part of a regulation that incorporates requirements by reference; consult the cited public source for the full requirements.",
+      "text": "A manufacturer must handle advisory notices as 21 CFR Part 806 requires, to comply with ISO 13485 Clauses 7.2.3, 8.2.3 and 8.3.3.",
       "subjects": [
         "advisory-notices"
       ],
@@ -205,7 +209,7 @@
       "id": "820.10(c)",
       "force": "mandatory",
       "title": "820.10(c) Design and development",
-      "text": "This provision is part of a regulation that incorporates requirements by reference; consult the cited public source for the full requirements.",
+      "text": "A manufacturer of a class II or class III device, or of a class I device that is automated with computer software or listed in Table 1 to 820.10(c)(2), must meet the design and development requirements of ISO 13485 Clause 7.3 and its subclauses.",
       "subjects": [
         "design-development",
         "quality-system"
@@ -229,7 +233,7 @@
       "id": "820.10(d)",
       "force": "mandatory",
       "title": "820.10(d) Life-support device traceability",
-      "text": "This provision is part of a regulation that incorporates requirements by reference; consult the cited public source for the full requirements.",
+      "text": "A manufacturer of a device that supports or sustains life, and whose failure during proper use as labeled can reasonably be expected to cause significant injury, must meet the traceability requirements for implantable devices in ISO 13485 Clause 7.5.9.2.",
       "subjects": [
         "life-support-devices"
       ],
@@ -249,7 +253,7 @@
       "id": "820.35(a)",
       "force": "mandatory",
       "title": "820.35(a) Complaint records",
-      "text": "This provision is part of a regulation that incorporates requirements by reference; consult the cited public source for the full requirements.",
+      "text": "A manufacturer must keep records of the review, evaluation and investigation of each complaint that a device, its labeling or its packaging may have failed a specification, and must record why a similar complaint needed no new investigation. For a complaint that is reportable under Part 803, that must be investigated or that was investigated, it must record the device name, date received, device identifiers, complainant's name, address and phone number, nature and details, any correction or corrective action, and any reply.",
       "subjects": [
         "complaints",
         "records"
@@ -265,7 +269,7 @@
       "id": "820.35(b)",
       "force": "mandatory",
       "title": "820.35(b) Servicing records",
-      "text": "This provision is part of a regulation that incorporates requirements by reference; consult the cited public source for the full requirements.",
+      "text": "A manufacturer must record at least this for each servicing activity: the device serviced, its device identifiers, the date of service, who serviced it, the service performed, and any test and inspection data.",
       "subjects": [
         "servicing",
         "records"
@@ -286,7 +290,7 @@
       "id": "820.35(c)",
       "force": "mandatory",
       "title": "820.35(c) Device identification records",
-      "text": "This provision is part of a regulation that incorporates requirements by reference; consult the cited public source for the full requirements.",
+      "text": "A manufacturer must record the unique device identification of each medical device or batch of medical devices.",
       "subjects": [
         "device-identification",
         "records"
@@ -302,7 +306,7 @@
       "id": "820.45(a)",
       "force": "mandatory",
       "title": "820.45(a) Labeling and packaging controls",
-      "text": "This provision is part of a regulation that incorporates requirements by reference; consult the cited public source for the full requirements.",
+      "text": "A manufacturer must keep documented procedures that describe in detail how labeling and packaging are kept intact, inspected, stored and handled. Where applicable, it must examine them for accuracy before release or storage, including the device identifiers, expiration date, storage and handling instructions and any further processing instructions.",
       "subjects": [
         "labeling",
         "packaging"
@@ -319,7 +323,7 @@
       "id": "820.45(b)",
       "force": "mandatory",
       "title": "820.45(b) Labeling and packaging release",
-      "text": "This provision is part of a regulation that incorporates requirements by reference; consult the cited public source for the full requirements.",
+      "text": "A manufacturer must document the release of labeling for use, in the way ISO 13485 Clause 4.2.5 requires for records.",
       "subjects": [
         "labeling",
         "packaging",
@@ -336,7 +340,7 @@
       "id": "820.45(c)",
       "force": "mandatory",
       "title": "820.45(c) Labeling inspection records",
-      "text": "This provision is part of a regulation that incorporates requirements by reference; consult the cited public source for the full requirements.",
+      "text": "A manufacturer must run labeling and packaging operations that prevent mix-ups, including inspecting labeling and packaging before use to confirm that every device has the ones its medical device file specifies, and must document the inspection results.",
       "subjects": [
         "labeling",
         "packaging"

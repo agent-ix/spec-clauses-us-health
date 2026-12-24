@@ -14,7 +14,7 @@ relationships:
 
 ## Description
 
-The M2 Part 820 set uses identity `us-fda/21-cfr-820@2026-11-12` and the eCFR
+The M2 Part 820 set uses identity `us-fda/21-cfr-820@2026-12-22` and the eCFR
 snapshot linked from `spec.md`. The normative table defines its clauses,
 applicability, outputs, and incorporated-by-reference boundary.
 
@@ -35,12 +35,16 @@ applicability, outputs, and incorporated-by-reference boundary.
   provisions, enforcement consequences, or a restatement of incorporated text.
 - Clause summaries SHALL use original concise wording.
 - Clause summaries SHALL NOT restate incorporated requirements.
+- Each clause summary SHALL say who has to do what under its paragraph of the
+  regulation. A summary that only points to the source states no duty.
+- The expected output of § 820.10(a), whose duty is to document a quality
+  management system, SHALL be `quality-management-system-documentation`.
 
 ## Acceptance Criteria
 
 | ID | Criteria | Verification |
 |---|---|---|
-| FR-014-AC-1 | The set identity is exactly `us-fda/21-cfr-820@2026-11-12`, and its source metadata identifies the official eCFR Part 820 URL and the public-law source basis. | Test |
+| FR-014-AC-1 | The set identity is exactly `us-fda/21-cfr-820@2026-12-22`, and its source metadata identifies the official eCFR Part 820 URL and the public-law source basis. | Test |
 | FR-014-AC-2 | The set contains exactly the clause IDs in the M2 Part 820 Clause Table, including the § 820.10 paragraphs, §§ 820.35(a)–(c), and §§ 820.45(a)–(c); it omits §§ 820.1, 820.3, 820.5, 820.7, 820.10(e), 820.35(d), and reserved provisions. | Test |
 | FR-014-AC-3 | Every listed clause has force `mandatory`, at least one expected output in its declared output catalog, and the incorporated-by-reference treatment stated in the table. | Test |
 | FR-014-AC-4 | Each listed clause's applicability expression exactly matches the table; a fixture with a changed, missing, or added expression fails and names the clause. | Test |

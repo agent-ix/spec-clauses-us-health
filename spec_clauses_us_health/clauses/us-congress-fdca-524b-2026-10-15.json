@@ -36,7 +36,7 @@
     },
     "soup-list": {
       "kind": "record",
-      "description": "Software of unknown provenance (SOUP) report produced by `quoin soup report`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet."
+      "description": "Software of unknown provenance (SOUP) report produced by the package consumer's `soup report`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet."
     },
     "vulnerability-management-plan": {
       "kind": "document",
@@ -45,12 +45,12 @@
     },
     "vulnerability-assessment": {
       "kind": "record",
-      "description": "Unresolved anomalies reported by `quoin anomaly report` and vulnerability findings recorded with `quoin evidence record --adapter osv-scanner`; the assessment of each is authored by a person.",
+      "description": "Unresolved anomalies reported by the package consumer's `anomaly report` and vulnerability findings recorded with `quoin evidence record --adapter osv-scanner`; the assessment of each is authored by a person.",
       "producers": ["scan"]
     },
     "sbom": {
       "kind": "record",
-      "description": "CycloneDX or SPDX SBOM recorded with `quoin evidence record --adapter sbom`, with component support status and end-of-support dates from `quoin soup report`. The customer generates the SBOM, for example with Syft run through the engineering-assurance `producer-execute` command.",
+      "description": "CycloneDX or SPDX SBOM recorded with `quoin evidence record --adapter sbom`, with component support status and end-of-support dates from the package consumer's `soup report`. The customer generates the SBOM, for example with Syft run through the engineering-assurance `producer-execute` command.",
       "producers": ["run"]
     },
     "additional-cybersecurity-requirement-records": {

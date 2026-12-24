@@ -10,8 +10,9 @@ the United States Government (17 U.S.C. 105):
 | `title-45-part-164-subpart-C.xml` | `https://www.ecfr.gov/api/versioner/v1/full/<date>/title-45.xml?part=164&subpart=C` |
 
 Fetched on 2026-12-22 for the dates 2026-11-12 and 2026-12-21. The answers for
-the two dates are the same, byte for byte, in all three files.
-`../sources.tsv` lists the two dates as the versions that the sets may carry.
+the two dates are the same, byte for byte, in all three files. Part 820 was
+fetched again on 2026-12-23 for the date 2026-12-22: the same bytes.
+`../sources.tsv` lists the dates as the versions that the sets may carry.
 
 To move a set to a later date, fetch its file for that date, store it here if it
 differs, read every changed paragraph against `../source-text/`, and add the date

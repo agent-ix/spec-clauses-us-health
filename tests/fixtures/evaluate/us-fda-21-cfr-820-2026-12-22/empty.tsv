@@ -1,6 +1,6 @@
-# set: us-fda/21-cfr-820@2026-11-12
+# set: us-fda/21-cfr-820@2026-12-22
 clause_id	force	outcome	expected_outputs	reason_codes
-820.10(a)	mandatory	binding	software-requirements,release-record	
+820.10(a)	mandatory	binding	quality-management-system-documentation	
 820.10(b)(1)	mandatory	binding	device-identification-record	
 820.10(b)(2)	mandatory	unresolved	written-procedure,traceability-records	missing_dimension
 820.10(b)(3)	mandatory	binding	complaint-records,regulatory-report-records	

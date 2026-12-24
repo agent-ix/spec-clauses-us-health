@@ -35,14 +35,14 @@ status for each shipped clause set and profile.
 | Clause set or profile | Source edition and date | Checked by | Date |
 | --- | --- | --- | --- |
 | Clause set `us-fda/21-cfr-11` | 21 CFR Part 11, eCFR snapshot dated 2026-12-21 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
-| Clause set `us-fda/21-cfr-820` | 21 CFR Part 820 (QMSR), eCFR snapshot dated 2026-11-12 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| Clause set `us-fda/21-cfr-820` | 21 CFR Part 820 (QMSR), eCFR snapshot dated 2026-12-22 | not independently verified; authored and reviewed by AI agents | 2026-12-23 |
 | Clause set `us-congress/fdca-524b` | FD&C Act § 524B, 21 U.S.C. § 360n-2, source snapshot dated 2026-10-15 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | Clause set `us-fda/premarket-cybersecurity` | FDA, *Cybersecurity in Medical Devices: Quality Management System Considerations and Content of Premarket Submissions*, issued 2026-02-03 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
-| Clause set `us-fda/premarket-device-software` | FDA, *Content of Premarket Submissions for Device Software Functions*, issued 2023-06-14 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| Clause set `us-fda/premarket-device-software` | FDA, *Content of Premarket Submissions for Device Software Functions*, issued 2023-06-14 | not independently verified; authored and reviewed by AI agents | 2026-12-23 |
 | Clause set `us-hhs/45-cfr-164-subpart-c` | 45 CFR Part 164 Subpart C, eCFR snapshot dated 2026-12-21 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | Profile `fda-design-controls` | 21 CFR Part 820 (QMSR), eCFR snapshot dated 2026-11-12 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | Profile `us-fda-premarket-software` | FDA device-software guidance issued 2023-06-14; FDA medical-device cybersecurity guidance issued 2026-02-03; FD&C Act § 524B (21 U.S.C. § 360n-2), source snapshot dated 2026-10-15 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
-| Profile `us-fda-qmsr-design-release` | 21 CFR Part 820 (QMSR), eCFR snapshot dated 2026-11-12 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| Profile `us-fda-qmsr-design-release` | 21 CFR Part 820 (QMSR), eCFR snapshot dated 2026-12-22 | not independently verified; authored and reviewed by AI agents | 2026-12-23 |
 
 Each clause carries an identifier, a force (mandatory or recommended), an
 applicability rule over context you declare, and the named outputs that would
@@ -59,8 +59,8 @@ its own evidence.
 - **Quoin 0.46.0 and earlier do not apply it.** Their `quoin discharge`, and the
   matrix in the submission packages they generate, show a clause as "Compliant"
   when one record fits one of its outputs.
-- **Quoin 0.47.0 and later do not evaluate the matrix.** The program that took
-  this over applies the rule from the first release after 0.2.0.
+- **Quoin 0.47.0 and later do not evaluate the matrix.** The package consumer
+  evaluates it, and applies the rule from the first release after 0.2.0.
 
 With an older version, one customer document can show these clauses as
 "Compliant" although evidence is missing:
@@ -150,29 +150,35 @@ cargo install --git https://github.com/agent-ix/engineering-assurance \
 
 ## Use it
 
+The pack needs three programs: [Quoin](https://github.com/agent-ix/quoin) to
+install the module and record evidence, Quire to evaluate a clause set, and the
+package consumer to record discharge facts and render the matrix. This page is
+run against Quoin 0.53.0, Quire 0.58.0 and the package consumer at its first
+release after 0.2.0; 0.2.0 does not print the states shown here. It is not
+public: set `PACKAGE_CONSUMER` to the path of its program.
+
 1. Declare your context, for example `system_type=closed`. Applicability is
    computed from context you supply. The pack never guesses it, and a clause
    whose context is missing shows as unresolved.
 2. Evaluate a clause set to get a binding report with
    `quire clauses evaluate --module <installed module path> --authority <a> --set <s> --version <v> --json --context key=value`.
-3. Record your discharge facts with `quoin evidence record-discharge`. A fact is
-   either direct (evidence references plus an attestation) or a disposition.
-   A disposition has a `decision` (`delegated`, `accepted_risk` or
-   `temporary_exception`), an `owner`, a `rationale` and an `approvalRef`.
-   Every fact, direct or disposition, needs an `attestation` object
-   (`attestedBy`, `authority`, `attestedAt`, `expiresAt`). A
-   `temporary_exception` also needs `decisionExpiresAt`, no later than the
+3. Record your discharge facts with the package consumer's
+   `evidence record-discharge`. A fact is either direct (evidence references
+   plus an attestation) or a disposition. A disposition has a `decision`
+   (`delegated`, `accepted_risk` or `temporary_exception`), an `owner`, a
+   `rationale` and an `approvalRef`. Every fact, direct or disposition, needs an
+   `attestation` object (`attestedBy`, `authority`, `attestedAt`, `expiresAt`).
+   A `temporary_exception` also needs `decisionExpiresAt`, no later than the
    attestation's `expiresAt`.
-4. Render the matrix for every set with `quoin discharge --rmm --pack`.
-   `quoin discharge` exists in Quoin 0.46.0 and earlier only, and those
-   versions do not check every output: see
-   [Before you install or update](#before-you-install-or-update).
+4. Render the matrix with the package consumer's `discharge --rmm`:
+   `--binding binding.json` for the set you evaluated, or
+   `--pack spec_clauses_us_health` with `--context` for every set.
 
 ### Example
 
-This is a real run in an empty git repository with a throwaway home
-directory. It records evidence for one Part 11 clause, files a temporary
-exception for another and leaves the rest open. A direct fact cites a record in
+The blocks below run in order in one shell, in an empty git repository with the
+module installed. They record evidence for one Part 11 clause, file a temporary
+exception for another and leave the rest open. A direct fact cites a record in
 the evidence store by its `evidence://` reference; a file path is refused. Here
 the record is the access-control settings that a person at your organization
 wrote down, the only output 11.10(d) expects.
@@ -185,7 +191,9 @@ quire clauses evaluate --module $M --authority us-fda --set 21-cfr-11 \
   --context system_type=closed --context electronic_signatures=not_used \
   --context handwritten_signatures_on_electronic_records=not_used \
   > binding.json
+```
 
+```sh
 cat > access-settings.json <<'JSON'
 {"artifactId": "access-settings",
  "title": "Repository permission and branch-rule settings",
@@ -194,7 +202,13 @@ cat > access-settings.json <<'JSON'
 JSON
 
 quoin evidence record-customer-artifact --artifact access-settings.json
+```
 
+```text
+access-settings created ./spec/evidence/customer-artifacts/access-settings.json
+```
+
+```sh
 cat > facts.json <<'JSON'
 [{"kind": "direct", "clauseId": "11.10(d)",
   "evidenceRefs": ["evidence://customer-artifacts/access-settings"],
@@ -209,34 +223,64 @@ cat > facts.json <<'JSON'
                   "expiresAt": "2027-11-14T00:00:00Z"}}]
 JSON
 
-quoin evidence record-discharge --binding binding.json --facts facts.json
-
-quoin discharge --rmm --pack spec_clauses_us_health --repo . \
-  --as-of 2026-11-14T00:00:00Z \
-  --context system_type=closed --context electronic_signatures=not_used \
-  --context handwritten_signatures_on_electronic_records=not_used
+"$PACKAGE_CONSUMER" evidence record-discharge --binding binding.json --facts facts.json
 ```
 
-Trimmed output (the other sets' matrices and most rows are left out; the rest
-is verbatim, including the Markdown escaping):
+```text
+11.10(d) ./spec/evidence/discharge/us-fda/21-cfr-11/2026-12-21/11~2e10~28d~29.json
+11.10(c) ./spec/evidence/discharge/us-fda/21-cfr-11/2026-12-21/11~2e10~28c~29.json
+```
+
+```sh
+"$PACKAGE_CONSUMER" discharge --rmm --repo . --binding binding.json \
+  --as-of 2026-11-14T00:00:00Z
+```
 
 ```text
 # Requirements mapping matrix: us-fda/21-cfr-11@2026-12-21
 
+- Evaluated as of: 2026-11-14T00:00:00Z
+- State of the controls: no evidence run is recorded. A reassessment of a control is not counted.
+
 | Req# | Applicability | Compliance | Evidence | Tailoring Description | Tailoring Rationale |
 | --- | --- | --- | --- | --- | --- |
 | 11.10\(a\) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - |
+| 11.10\(b\) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - |
 | 11.10\(c\) | Applicable | Tailored | - | temporary\_exception \(approval evidence/approval.json\) | Audit trail export is delivered next quarter. |
-| 11.10\(d\) | Applicable | Compliant | evidence://customer-artifacts/access-settings | - | - |
+| 11.10\(d\) | Applicable | Attested, not judged | evidence://customer-artifacts/access-settings \(not judged: evidence://customer-artifacts/access-settings: the record exists, and its content is not judged\) | - | - |
+| 11.10\(e\) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - |
+| 11.10\(f\) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - |
+| 11.10\(g\) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - |
+| 11.10\(h\) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - |
+| 11.10\(i\) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - |
+| 11.10\(j\) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - |
+| 11.10\(k\) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - |
 | 11.30 | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
+| 11.50\(a\) | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
+| 11.50\(a\)-handwritten | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
+| 11.50\(b\) | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
+| 11.50\(b\)-handwritten | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
+| 11.70 | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
+| 11.70-handwritten | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
+| 11.100\(a\) | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
+| 11.100\(b\) | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
+| 11.100\(c\) | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
+| 11.200\(a\) | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
+| 11.200\(b\) | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
+| 11.300\(a\) | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
+| 11.300\(b\) | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
+| 11.300\(c\) | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
+| 11.300\(d\) | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
+| 11.300\(e\) | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
+
+
+## Related clauses
+
+Shown for reading; these links never count toward discharge.
+
+No related clauses
+
 ```
-
-The disposition renders as `Tailored`, with the decision and approval reference
-in the Tailoring Description column and the rationale in the Tailoring Rationale
-column.
-
-The same run lists the 524B clauses as `Unresolved` because the context did
-not declare `cyber_device`.
 
 ## What each clause set needs
 
@@ -248,7 +292,7 @@ fills these in.
 Some of what you supply has a shipped record type, and `quire validate`
 checks those records against its schema. The schema check does not judge
 content. The record types the US tables rely on are `soup_record` (read by
-`quoin soup report`), Anomaly documents (read by `quoin anomaly report`), and
+the package consumer's `soup report`), Anomaly documents (read by the package consumer's `anomaly report`), and
 the security records `control` (shown as `security.control`), `audit_event`,
 `role`, `permission` and the other security record types for access control.
 Requirements, architecture, threat, risk and hazard records have shipped types
@@ -298,9 +342,10 @@ design and development, life support, servicing).
 
 | Clauses | Tool produces | You supply | Limits |
 | --- | --- | --- | --- |
-| 820.10 quality system | Release snapshot (`quoin release snapshot`), verification records (`quire matrix`, `quoin evidence record`), risk summary (`quoin risk-summary`) | Requirements and architecture records, device identification, written procedures, traceability, complaint, report and advisory-notice records | Most records are yours |
+| 820.10(a) | Nothing | Documentation of your quality management system | No command checks it |
+| 820.10(b) to (d) | Verification records (`quire matrix`, `quoin evidence record`), risk summary (the package consumer's `risk-summary`) | Requirements and architecture records, device identification, written procedures, traceability, complaint, report and advisory-notice records | Most records are yours |
 | 820.35 | Nothing | Complaint, service and device-identification records | Entirely customer records |
-| 820.45 | Release snapshot (`quoin release snapshot`) | Written procedures, labeling inspection records | Procedures are yours |
+| 820.45 | Release snapshot (the package consumer's `release snapshot`) | Written procedures, labeling inspection records | Procedures are yours |
 
 ### FD&C Act section 524B
 
@@ -308,7 +353,7 @@ Context: `cyber_device`, `additional_cybersecurity_regulation`.
 
 | Clauses | Tool produces | You supply | Limits |
 | --- | --- | --- | --- |
-| All 524B clauses | Component report (`quoin soup report`), anomaly report (`quoin anomaly report`), recorded scanner and SBOM results (`quoin evidence record --adapter osv-scanner`, `--adapter sbom`) | Security risk records, the SBOM itself (for example generated with Syft through `producer-execute`), vulnerability-management plan, evidence for any additional requirements FDA issues by regulation | The assessment of each finding is written by a person |
+| All 524B clauses | Component report (the package consumer's `soup report`), anomaly report (the package consumer's `anomaly report`), recorded scanner and SBOM results (`quoin evidence record --adapter osv-scanner`, `--adapter sbom`) | Security risk records, the SBOM itself (for example generated with Syft through `producer-execute`), vulnerability-management plan, evidence for any additional requirements FDA issues by regulation | The assessment of each finding is written by a person |
 
 ### FDA premarket cybersecurity guidance
 
@@ -328,7 +373,7 @@ the tool never assigns it.
 
 | Clauses | Tool produces | You supply | Limits |
 | --- | --- | --- | --- |
-| VI.A to VI.J | Risk summary (`quoin risk-summary`), verification records (`quire matrix`, `quoin evidence record`), release snapshot (`quoin release snapshot`), anomaly list (`quoin anomaly report`), lifecycle practices (the package consumer's `generate --doc lifecycle-practices`), configuration management plan (the package consumer's `generate --doc configuration-management-plan`) | Documentation-level statement, software description, requirements, architecture, design, procedures, `lifecycle_practices` and `configuration_management_plan` records, software maintenance plan | Enhanced-level clauses apply only if you declare it |
+| VI.A to VI.J | Risk summary (the package consumer's `risk-summary`), verification records (`quire matrix`, `quoin evidence record`), release snapshot (the package consumer's `release snapshot`), anomaly list (the package consumer's `anomaly report`), lifecycle practices (the package consumer's `generate --doc lifecycle-practices`), configuration management plan (the package consumer's `generate --doc configuration-management-plan`) | Documentation-level statement, software description, requirements, architecture, design, procedures, `lifecycle_practices` and `configuration_management_plan` records, software maintenance plan | Enhanced-level clauses apply only if you declare it |
 
 ### HIPAA Security Rule
 
@@ -379,6 +424,24 @@ earlier and Quoin refuse it and write nothing: see
 Each new version of a clause set replaces the older one in the pack. Evaluate
 the set again, and compare the result with your last binding report. Profiles
 and scripts that name the older version must name the new one.
+
+### `us-fda/21-cfr-820@2026-12-22`
+
+Replaces 2026-11-12. The regulation did not change.
+
+- **Summaries.** All 13 clauses had one text that pointed to the source. Each
+  now says what a manufacturer must do. Check that your evidence does it.
+- **Quality system documentation.** 820.10(a) now expects
+  `quality-management-system-documentation`, a document that you supply, in
+  place of `software-requirements` and `release-record`. File the documentation
+  of your quality management system there.
+
+### `us-fda/premarket-device-software@2023-06-14`
+
+The version is the issue date of the guidance, so it did not change. `VI.G` and
+`VI.G.enhanced` now name the standard: a declaration of conformity is to the
+FDA-recognized version of IEC 62304 (ANSI/AAMI/IEC 62304). A declaration that
+names no standard does not meet the recommendation.
 
 ### `us-fda/21-cfr-11@2026-12-21`
 
@@ -526,23 +589,27 @@ force or its style. Every clause was compared with the regulation.
 - It never assigns risk scores, safety or security classes, documentation
   levels or acceptability. People accept risk, choose levels and approve.
 - It never decides compliance. A clause state is a report of the evidence you
-  recorded, as of the `--as-of` time you give. The matrix prints these states:
-  - **Compliant**: a direct fact is recorded and its attestation is current at
-    `--as-of`.
+  recorded, as of the `--as-of` time you give. The package consumer's matrix
+  prints these states:
+  - **Compliant**: a direct fact is current at `--as-of`, and every record it
+    cites has a good result that the program judged.
+  - **Attested, not judged**: a direct fact is current and rests on a record
+    whose content nothing judged, such as a document you supplied. Only the
+    person who attested the fact says that it proves the clause.
+  - **Needs disposition**: the cited evidence has findings that a person has to
+    decide.
   - **Tailored**: a disposition is recorded with an owner, rationale and
     approval reference, and its attestation is current.
-  - **Not compliant - undischarged: no discharge fact**: nothing is recorded
-    for the clause.
+  - **Not compliant - undischarged**: nothing closes the clause.
   - **Not compliant - attestation not current**: a fact exists but its
-    attestation has expired at `--as-of` (the matrix says "discharge fact is
-    expired"). A `temporary_exception` past its end date prints
-    **Not compliant - temporary exception expired**.
+    attestation has expired or is not yet valid. A `temporary_exception` past
+    its end date prints **Not compliant - temporary exception expired**.
   - **Undetermined**: a context value the clause depends on is not declared.
     The applicability column shows Unresolved.
   - **Not applicable**: the declared context excludes the clause.
 
-  "Not compliant" only means nothing current is recorded for that clause. It
-  is not a finding that you fail the regulation.
+  "Not compliant" only means nothing current closes that clause. It is not a
+  finding that you fail the regulation.
 - Customer-owned clauses, where every expected output is a procedure, need
   your own written procedures. The pack records that you own them, not that
   they exist or are adequate.
@@ -550,16 +617,13 @@ force or its style. Every clause was compared with the regulation.
 
 ## Known limits
 
-- **Evidence checks are shallow.** `quoin discharge` shows a clause as
-  compliant when a direct fact with evidence references and an attestation is
-  recorded. A reference that is a file path, or that names a record that is not
-  in the evidence store, is refused. Nothing reads the content of the evidence: check that each reference
-  points to the intended record.
 - **Your documents prove little by themselves.** An output that lists
   `customer-artifact` under `producers` accepts a document you supply, recorded
   with `quoin evidence record-customer-artifact`. The record shows who supplied
   the document, when, and where it is kept. It does not show that the content
-  is adequate or unchanged.
+  is adequate or unchanged, and nothing reads the document. A clause that rests
+  on it prints as `Attested, not judged`: check that each reference points to
+  the intended record.
 - **Some outputs accept no evidence yet.** Their description says why after
   `No accepted evidence:`. A clause that expects such an output stays open
   unless you record a disposition for it. The most common cause is typed
@@ -580,7 +644,7 @@ There is no Python.
 ```bash
 make modules        # npm ci in tools/: the pinned Quire CLI and modules
 make test           # cargo test
-make test-package   # the profiles and the matrix with the installed programs
+make test-package   # the profiles, the matrix and this page with the installed programs
 make publish-check  # quire publish-check on the module
 make lint           # cargo fmt --check, clippy
 make pack           # npm pack --dry-run
@@ -613,7 +677,8 @@ a set to a later date. [`spec/spec.md`](spec/spec.md#verification) lists the
 other suites.
 
 `make test-package` installs the module and prints the requirements matrix and
-the trace matrix from recorded evidence, and checks the documentation level
-against the decision record (FR-022-AC-7 and AC-8). Set `PACKAGE_CONSUMER`, `QUOIN` and
+the trace matrix from recorded evidence, checks the documentation level against
+the decision record (FR-022-AC-7 and AC-8), and runs the command blocks of this
+page (FR-025). Set `PACKAGE_CONSUMER`, `QUOIN` and
 `QUIRE` to the three programs. The person who releases the module runs it before
 the tag; CI does not run it.

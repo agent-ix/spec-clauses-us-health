@@ -13,11 +13,14 @@
 
 mod support;
 
+use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};
 
+use ix_trace_rs::trace;
 use support::{
-    Query, clause_set_files, copy_tree, evaluate, files, fixtures, package, publish_check, scratch,
+    Query, clause_set, clause_set_files, copy_tree, evaluate, files, fixtures, package,
+    publish_check, scratch,
 };
 
 struct Case {
@@ -147,4 +150,64 @@ fn each_invalid_case_raises_its_diagnostic() {
         let _ = fs::remove_dir_all(&module);
     }
     assert!(failures.is_empty(), "{}", failures.join("\n"));
+}
+
+/// The clauses of `set` whose text an earlier clause of the set also carries.
+fn repeated_texts(set: &serde_json::Value) -> Vec<String> {
+    let mut seen = BTreeMap::new();
+    let mut repeated = Vec::new();
+    for clause in set["clauses"].as_array().expect("clauses") {
+        let id = clause["id"].as_str().expect("id");
+        let text = clause["text"].as_str().expect("text").trim().to_lowercase();
+        match seen.get(&text) {
+            Some(first) => repeated.push(format!("{id} has the text of {first}")),
+            None => {
+                seen.insert(text, id);
+            }
+        }
+    }
+    repeated
+}
+
+#[test]
+#[trace("FR-026-AC-6")]
+fn no_two_clauses_of_a_set_carry_the_same_text() {
+    for (_, key) in clause_set_files() {
+        let (name, _) = key.split_once('@').expect("version");
+        let (_, set) = clause_set(name);
+        assert_eq!(repeated_texts(&set), Vec::<String>::new(), "{name}");
+
+        let mut copied = set.clone();
+        let text = copied["clauses"][0]["text"].clone();
+        copied["clauses"][1]["text"] = text;
+        assert_eq!(repeated_texts(&copied).len(), 1, "{name}");
+    }
+}
+
+#[test]
+#[trace("FR-015-AC-6")]
+fn the_development_practice_clauses_name_the_standard_of_the_guidance() {
+    let (_, set) = clause_set("us-fda/premarket-device-software");
+    let text = |id: &str| {
+        set["clauses"]
+            .as_array()
+            .expect("clauses")
+            .iter()
+            .find(|clause| clause["id"] == id)
+            .and_then(|clause| clause["text"].as_str())
+            .unwrap_or_else(|| panic!("no clause {id}"))
+    };
+    for (id, parts) in [
+        ("VI.G", "subclauses 5.1.1 to 5.1.3 and 5.1.6 to 5.1.9"),
+        ("VI.G.enhanced", "subclause 5.1,"),
+    ] {
+        for words in [
+            "FDA-recognized version of IEC 62304 (ANSI/AAMI/IEC 62304)",
+            parts,
+            "clause 6",
+            "clause 8",
+        ] {
+            assert!(text(id).contains(words), "{id}: no {words:?}");
+        }
+    }
 }

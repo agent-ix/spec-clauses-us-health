@@ -17,20 +17,11 @@ use regulation::Regulation;
 use serde_json::Value;
 use support::{clause_set_files, fixtures, package};
 
-/// Where a set states its duties. Every summary of Part 820 only points to the
-/// source, so its titles carry the subject.
-#[derive(Clone, Copy)]
-enum Stated {
-    Title,
-    Text,
-}
-
 struct Source {
     set: &'static str,
     file: &'static str,
     sections: &'static [&'static str],
     quotes: &'static str,
-    stated: Stated,
 }
 
 const PART_11: Source = Source {
@@ -40,7 +31,6 @@ const PART_11: Source = Source {
         "11.10", "11.30", "11.50", "11.70", "11.100", "11.200", "11.300",
     ],
     quotes: "21-cfr-11.tsv",
-    stated: Stated::Text,
 };
 
 const PART_820: Source = Source {
@@ -48,7 +38,6 @@ const PART_820: Source = Source {
     file: "title-21-part-820.xml",
     sections: &["820.10", "820.35", "820.45"],
     quotes: "21-cfr-820.tsv",
-    stated: Stated::Title,
 };
 
 const SECURITY_RULE: Source = Source {
@@ -59,7 +48,6 @@ const SECURITY_RULE: Source = Source {
         "164.306", "164.308", "164.310", "164.312", "164.314", "164.316",
     ],
     quotes: "45-cfr-164-subpart-c.tsv",
-    stated: Stated::Text,
 };
 
 /// Part 11 paragraphs that have a second clause, for handwritten signatures
@@ -76,7 +64,7 @@ const SOURCES: [&Source; 3] = [&PART_11, &PART_820, &SECURITY_RULE];
 #[derive(Clone)]
 struct Clause {
     id: String,
-    /// The title or the text, in lower case.
+    /// The text, in lower case.
     stated: String,
     style: Option<String>,
 }
@@ -110,17 +98,13 @@ impl Source {
             .unwrap_or_else(|| panic!("no clause set {}", self.set));
         let text = fs::read_to_string(package().join("clauses").join(file)).expect("clause set");
         let set: Value = serde_json::from_str(&text).expect("clause set JSON");
-        let field = match self.stated {
-            Stated::Title => "title",
-            Stated::Text => "text",
-        };
         set["clauses"]
             .as_array()
             .expect("clauses")
             .iter()
             .map(|clause| Clause {
                 id: clause["id"].as_str().expect("id").to_owned(),
-                stated: clause[field].as_str().expect(field).to_lowercase(),
+                stated: clause["text"].as_str().expect("text").to_lowercase(),
                 style: clause["styles"]["implementation"]
                     .as_str()
                     .map(str::to_owned),

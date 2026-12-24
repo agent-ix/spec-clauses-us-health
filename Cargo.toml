@@ -63,6 +63,7 @@ path = "tests/evidence_for_each_duty.rs"
 [[test]]
 name = "readme_example"
 path = "tests/readme_example.rs"
+required-features = ["package-consumer"]
 
 [[test]]
 name = "regulation_text"
@@ -92,4 +93,9 @@ required-features = ["package-consumer"]
 [[test]]
 name = "trace_matrix"
 path = "tests/trace_matrix.rs"
+required-features = ["package-consumer"]
+
+[[test]]
+name = "consumer_commands"
+path = "tests/consumer_commands.rs"
 required-features = ["package-consumer"]

@@ -16,7 +16,7 @@ relationships:
 
 The module SHALL ship `submissions/us-fda-qmsr-design-release.yaml`, a Quoin
 `submission-profile-v1` profile for QMSR quality-system, design, and release
-evidence. It maps every clause in `us-fda/21-cfr-820@2026-11-12` to
+evidence. It maps every clause in `us-fda/21-cfr-820@2026-12-22` to
 generated documents where available and otherwise to client-provided evidence.
 
 ## Behavior

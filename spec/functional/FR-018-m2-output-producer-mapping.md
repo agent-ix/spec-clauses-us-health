@@ -26,11 +26,15 @@ that a clause is satisfied.
   tables.
 - Every produced `record` output in either M2 set SHALL name the installed
   commands or module artifact types that produce it.
-- Each command a mapping row names SHALL exist in the installed CLI, except a
-  `generate` command of the package consumer, which SHALL come from the first package consumer release
-  after 0.2.0; the installed CLI does not hold it. Each
-  `quoin dossier generate` document kind it names SHALL be a kind the installed
-  `quoin` registers.
+- Each `quoin` or `quire` command a mapping row or output description names SHALL
+  exist in the installed CLI. A command of the package consumer SHALL be written
+  as "the package consumer's `<command>`"; it comes from the first package
+  consumer release after 0.2.0, and the installed CLI does not hold it. Each
+  command and each `generate` document kind of the package consumer SHALL be one
+  that the program registers.
+- A `quoin` command that an output description names SHALL be one that the current
+  Quoin release has: `matrix`, `module`, `evidence record` or
+  `evidence record-customer-artifact`.
 - The mapping table SHALL identify an output with no producer as
   customer-provided or customer-owned and SHALL NOT imply that the toolchain
   creates it. Its kind
@@ -53,7 +57,8 @@ that a clause is satisfied.
 |---|---|---|
 | FR-018-AC-1 | The output mapping table contains each unique `(clause ID, output name)` pair in the normative M2 Part 820 and premarket tables exactly once, with no missing or extra pair. | Test |
 | FR-018-AC-2 | Each M2 output is in exactly one class: a produced `record`, a customer-provided `record`, a customer-provided `document`, or a customer-owned `procedure`; the mapping row of each of the last three states that no toolchain producer exists, except a customer-provided `document` that a command renders in part, whose row names the command and the part it does not render. | Test |
-| FR-018-AC-4 | Each command a produced record's mapping row names exists in the installed CLI, and each named `quoin dossier generate` kind is registered by the installed `quoin`. | Test |
+| FR-018-AC-4 | Each `quoin` and `quire` command a produced record's mapping row names exists in the installed CLI. Each command and `generate` kind it names for the package consumer is registered by that program, checked under `make test-package`. | Test |
+| FR-018-AC-6 | A clause-set description, an output catalog row or a mapping row that names a `quoin` command the current release does not have fails. | Test |
 | FR-018-AC-5 | No M2 mapping row or output description names a ticket as owner, and `documentation-level-decision` is a customer document. | Test |
 | FR-018-AC-3 | The output catalog definitions for names shared across the M2, Part 11, and other US sets have identical kind and description. | Test |
 

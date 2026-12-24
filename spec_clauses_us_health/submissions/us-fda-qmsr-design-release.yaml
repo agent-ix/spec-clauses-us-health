@@ -11,9 +11,8 @@ sections:
   - id: 820.10(a)
     title: Quality management system documentation
     clauses:
-      - set: {authority: us-fda, id: 21-cfr-820, version: "2026-11-12"}
+      - set: {authority: us-fda, id: 21-cfr-820, version: "2026-12-22"}
         ids: [820.10(a)]
-    documents: [srs, release-record]
     clientProvided:
       - id: quality-management-system-documentation
         description: >-
@@ -22,7 +21,7 @@ sections:
   - id: 820.10(b)(1)
     title: Device identification
     clauses:
-      - set: {authority: us-fda, id: 21-cfr-820, version: "2026-11-12"}
+      - set: {authority: us-fda, id: 21-cfr-820, version: "2026-12-22"}
         ids: [820.10(b)(1)]
     clientProvided:
       - id: device-identification-record
@@ -30,7 +29,7 @@ sections:
   - id: 820.10(b)(2)
     title: Device traceability
     clauses:
-      - set: {authority: us-fda, id: 21-cfr-820, version: "2026-11-12"}
+      - set: {authority: us-fda, id: 21-cfr-820, version: "2026-12-22"}
         ids: [820.10(b)(2)]
     clientProvided:
       - id: written-procedure
@@ -40,7 +39,7 @@ sections:
   - id: 820.10(b)(3)
     title: Complaint reporting
     clauses:
-      - set: {authority: us-fda, id: 21-cfr-820, version: "2026-11-12"}
+      - set: {authority: us-fda, id: 21-cfr-820, version: "2026-12-22"}
         ids: [820.10(b)(3)]
     clientProvided:
       - id: complaint-records
@@ -50,7 +49,7 @@ sections:
   - id: 820.10(b)(4)
     title: Advisory notices
     clauses:
-      - set: {authority: us-fda, id: 21-cfr-820, version: "2026-11-12"}
+      - set: {authority: us-fda, id: 21-cfr-820, version: "2026-12-22"}
         ids: [820.10(b)(4)]
     clientProvided:
       - id: written-procedure
@@ -60,7 +59,7 @@ sections:
   - id: 820.10(c)
     title: Design and development
     clauses:
-      - set: {authority: us-fda, id: 21-cfr-820, version: "2026-11-12"}
+      - set: {authority: us-fda, id: 21-cfr-820, version: "2026-12-22"}
         ids: [820.10(c)]
     documents: [srs, architecture, risk-management, verification-report]
     clientProvided:
@@ -71,7 +70,7 @@ sections:
   - id: 820.10(d)
     title: Life-support device traceability
     clauses:
-      - set: {authority: us-fda, id: 21-cfr-820, version: "2026-11-12"}
+      - set: {authority: us-fda, id: 21-cfr-820, version: "2026-12-22"}
         ids: [820.10(d)]
     clientProvided:
       - id: life-support-device-traceability-records
@@ -79,7 +78,7 @@ sections:
   - id: 820.35(a)
     title: Complaint records
     clauses:
-      - set: {authority: us-fda, id: 21-cfr-820, version: "2026-11-12"}
+      - set: {authority: us-fda, id: 21-cfr-820, version: "2026-12-22"}
         ids: [820.35(a)]
     clientProvided:
       - id: complaint-records
@@ -87,7 +86,7 @@ sections:
   - id: 820.35(b)
     title: Servicing records
     clauses:
-      - set: {authority: us-fda, id: 21-cfr-820, version: "2026-11-12"}
+      - set: {authority: us-fda, id: 21-cfr-820, version: "2026-12-22"}
         ids: [820.35(b)]
     clientProvided:
       - id: service-records
@@ -95,7 +94,7 @@ sections:
   - id: 820.35(c)
     title: Device identification records
     clauses:
-      - set: {authority: us-fda, id: 21-cfr-820, version: "2026-11-12"}
+      - set: {authority: us-fda, id: 21-cfr-820, version: "2026-12-22"}
         ids: [820.35(c)]
     clientProvided:
       - id: device-identification-record
@@ -103,7 +102,7 @@ sections:
   - id: 820.45(a)
     title: Labeling and packaging controls
     clauses:
-      - set: {authority: us-fda, id: 21-cfr-820, version: "2026-11-12"}
+      - set: {authority: us-fda, id: 21-cfr-820, version: "2026-12-22"}
         ids: [820.45(a)]
     clientProvided:
       - id: written-procedure
@@ -113,13 +112,13 @@ sections:
   - id: 820.45(b)
     title: Labeling and packaging release
     clauses:
-      - set: {authority: us-fda, id: 21-cfr-820, version: "2026-11-12"}
+      - set: {authority: us-fda, id: 21-cfr-820, version: "2026-12-22"}
         ids: [820.45(b)]
     documents: [release-record]
   - id: 820.45(c)
     title: Labeling inspection records
     clauses:
-      - set: {authority: us-fda, id: 21-cfr-820, version: "2026-11-12"}
+      - set: {authority: us-fda, id: 21-cfr-820, version: "2026-12-22"}
         ids: [820.45(c)]
     clientProvided:
       - id: written-procedure
