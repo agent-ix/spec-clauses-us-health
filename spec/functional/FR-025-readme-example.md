@@ -1,30 +1,41 @@
 ---
 id: FR-025
-title: The README example runs as written
+title: The README command blocks run as written
 type: FR
 ---
-# FR-025: The README example runs as written
+# FR-025: The README command blocks run as written
 
 ## Description
 
-`README.md` shows one run of the pack: evaluate a set, record what the customer
-supplied, record discharge facts, and render the matrix. A reader copies it, so
-it must work with the pinned Quoin and Quire CLIs.
+`README.md` tells a reader which commands to run and shows what they print. A
+reader copies them, so each command block must work as written, and the output
+shown after a block must be what the block prints.
 
 ## Behavior
 
-- The command block of the example SHALL run as written in an empty git
-  repository with the module installed.
-- Each table row the example shows as output SHALL be a row the command block
-  prints.
+- The command blocks of the "Install" and "Use it" sections SHALL run, in the
+  order of the page, in one shell in an empty git repository with an empty home
+  directory.
+- The text block that follows a command block SHALL be exactly what that block
+  prints. A block without one SHALL print nothing that the page shows.
+- The test SHALL name every command block of the page it does not run, with the
+  reason; a block that is in neither group fails the test.
+- The usage sections SHALL name the package consumer and the release of it that
+  behaves as the page says. The package consumer is not public, so the page
+  SHALL NOT name its repository or program; the reader puts the path of the
+  program in `PACKAGE_CONSUMER`.
+- The test SHALL run with the package consumer and the current Quoin and Quire
+  releases, under `make test-package`.
 
 ## Acceptance Criteria
 
 | ID | Criteria | Verification |
 |----|----------|--------------|
-| FR-025-AC-1 | A test runs the command block of the README example with the pinned Quoin and Quire CLIs, every command succeeds, and each table row of the shown output occurs in the printed matrix. | Test |
+| FR-025-AC-1 | A test runs the command blocks of the README usage sections as written, every command succeeds, and what each block prints equals the text block shown after it, or is not shown. | Test |
+| FR-025-AC-2 | A test fails for a command block of the README that it neither runs nor lists with the reason for not running it. | Test |
 
 ## Dependencies
 
-- Uses `quoin evidence record-customer-artifact`, `quoin evidence record-discharge`
-  and `quoin discharge --rmm --pack`.
+- Uses `quoin module install`, `quoin evidence record-customer-artifact`,
+  `quire clauses evaluate`, and the package consumer's
+  `evidence record-discharge` and `discharge --rmm`.

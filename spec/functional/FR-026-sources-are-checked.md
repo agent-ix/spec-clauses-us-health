@@ -45,6 +45,8 @@ Subpart C as the eCFR publishes it, and compares the three sets with it.
   other than the author SHALL compare each quote with its summary.
 - `tests/fixtures/sources.tsv` SHALL hold the reviewed title, identifier,
   address and versions of the source of every set.
+- No two clauses of one set SHALL carry the same text, in any of the six sets.
+  A text that two clauses share states the duty of at most one of them.
 
 ## Acceptance Criteria
 
@@ -53,8 +55,9 @@ Subpart C as the eCFR publishes it, and compares the three sets with it.
 | FR-026-AC-1 | The clause IDs of the three regulation sets equal the paragraphs that the stored text gives by the rules above. | Test |
 | FR-026-AC-2 | The `implementation` style of every HIPAA clause equals the word in the stored text; changing the style of any one clause is refused. | Test |
 | FR-026-AC-3 | The quote beside every clause stands in the paragraph of that clause and in no other paragraph that has a clause. | Test |
-| FR-026-AC-4 | Every summary has the words of its own paragraph; for Part 820, where the summaries only point to the source, the title has them. Exchanging the summaries of any two clauses of a set is refused. | Test |
+| FR-026-AC-4 | Every summary has the words of its own paragraph. Exchanging the summaries of any two clauses of a set is refused. | Test |
 | FR-026-AC-5 | The version, source title, identifier and address of each of the six sets equal the reviewed list, and this specification names the same version; a change to any one of them is refused. | Test |
+| FR-026-AC-6 | No two clauses of any of the six sets carry the same text; giving one clause the text of another clause of its set is refused. | Test |
 
 ## Dependencies
 

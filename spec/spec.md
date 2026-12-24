@@ -67,7 +67,7 @@ M1 set is `us-fda/21-cfr-11@2026-12-21`; the M4 set is
 as of” date read for that snapshot. A later eCFR snapshot is a new set version,
 compared with `quire clauses diff`.
 
-The M2 sets are `us-fda/21-cfr-820@2026-11-12` and
+The M2 sets are `us-fda/21-cfr-820@2026-12-22` and
 `us-fda/premarket-device-software@2023-06-14`. Their clause IDs and outputs
 are defined in the M2 tables below. The pack does not determine regulatory
 scope or infer product-specific applicability decisions.
@@ -321,12 +321,13 @@ wording.
 
 ### M2 Part 820 Quality Management System Regulation Clause Table
 
-The M2 Part 820 set is `us-fda/21-cfr-820@2026-11-12`, sourced from the eCFR
-snapshot for Title 21 up to date as of 2026-11-12. Only sections imposing an
+The M2 Part 820 set is `us-fda/21-cfr-820@2026-12-22`, sourced from the eCFR
+snapshot for Title 21 up to date as of 2026-12-22. Only sections imposing an
 actionable manufacturer obligation are clauses. §§ 820.1, 820.3, and 820.7
 provide scope, definitions, and incorporation-by-reference information; §
-820.5 and §§ 820.20–820.30 are reserved. None is a clause. Clause summaries
-use original concise wording and do not restate incorporated requirements.
+820.5 and §§ 820.20–820.30 are reserved. None is a clause. Each clause summary
+says in original wording who must do what, and names an incorporated clause of
+ISO 13485 only by its number, without restating its requirements.
 
 All clauses have force `mandatory`. Applicability dimensions are human-supplied
 facts. The evaluator does not infer whether a statutory condition applies to a
@@ -335,7 +336,7 @@ unresolved; `not_applicable` leaves it not binding.
 
 | Clause ID | Applicability | Expected outputs | IBR relationship in source |
 |---|---|---|---|
-| `820.10(a)` | unconditional | `software-requirements`, `release-record` | yes |
+| `820.10(a)` | unconditional | `quality-management-system-documentation` | yes |
 | `820.10(b)(1)` | unconditional | `device-identification-record` | yes |
 | `820.10(b)(2)` | `eq qmsr_traceability_applicability applies` | `written-procedure`, `traceability-records` | yes |
 | `820.10(b)(3)` | unconditional | `complaint-records`, `regulatory-report-records` | yes |
@@ -364,8 +365,10 @@ The M2 premarket set is `us-fda/premarket-device-software@2023-06-14`, sourced
 from FDA's *Content of Premarket Submissions for Device Software Functions*
 guidance issued June 14, 2023. The guidance is nonbinding and the set's clauses
 have force `recommended`. IDs refer to Sections VI.A–VI.J. Clause content uses
-original summaries; consensus standards are unnamed and are not represented as
-clause sources.
+original summaries. Where the guidance offers a declaration of conformity to a
+consensus standard, the summary names that standard and the subclauses the
+guidance lists, without restating them; a consensus standard is not a clause
+source.
 
 `documentation_level` is an ordered dimension `[[basic], [enhanced]]` selected
 by a person. `at_least documentation_level basic` binds a baseline row at either
@@ -414,13 +417,14 @@ facts are recorded against artifact instances with a person's attestation.
 | `VI.C`, `820.10(c)` | `risk-management-records` | `record` | `spec-objects-safety` `hazard` and `failure_mode` artifacts; `quoin risk-summary`; rendered by `quoin dossier generate --doc risk-management` |
 | `VI.A` | `documentation-level-decision` | `document` | Customer-provided statement of the chosen documentation level (basic or enhanced) and the reasons for the choice; a person decides the level and the toolchain never assigns it; no toolchain producer |
 | `VI.B` | `software-description` | `document` | Customer-provided software function, input, output, and platform description; no toolchain producer |
-| `VI.D`, `820.10(a)`, `820.10(c)` | `software-requirements` | `record` | Requirements authored with the `spec-artifacts-iso` StR, FR, and NFR archetypes; rendered as the SRS by `quoin dossier generate --doc srs` |
+| `820.10(a)` | `quality-management-system-documentation` | `document` | Customer-provided documentation of the manufacturer's quality management system; no toolchain producer |
+| `VI.D`, `820.10(c)` | `software-requirements` | `record` | Requirements authored with the `spec-artifacts-iso` StR, FR, and NFR archetypes; rendered as the SRS by `quoin dossier generate --doc srs` |
 | `VI.E`, `820.10(c)` | `software-architecture` | `record` | `spec-objects-architecture` `part`, `port`, `connection`, and `allocation` artifacts; ADR artifacts from `spec-artifacts-process`; rendered by `quoin dossier generate --doc architecture` |
 | `VI.F.enhanced` | `software-design` | `document` | Customer-provided software design specification; no toolchain producer |
 | `VI.G`, `820.10(b)(2)`, `820.10(b)(4)`, `820.45(a)`, `820.45(c)` | `written-procedure` | `procedure` | Customer-owned written procedure; no toolchain producer |
 | `VI.G.enhanced` | `configuration-management-plan` | `document` | Configuration-management and maintenance plans: the package consumer's `generate --doc configuration-management-plan` renders the configuration management plan from the `configuration_management_plan` record the customer authors, or it is a customer-provided document; the maintenance plan is always a customer-provided document |
 | `VI.H`, `VI.H.enhanced`, `820.10(c)` | `verification-records` | `record` | `quire matrix` / `quoin matrix` results and `quoin evidence record`; rendered by `quoin dossier generate --doc verification-report` and `--doc trace-matrix` |
-| `VI.I`, `820.10(a)`, `820.45(b)` | `release-record` | `record` | Release evidence snapshot produced by `quoin release snapshot`; rendered by `quoin dossier generate --doc release-record` |
+| `VI.I`, `820.45(b)` | `release-record` | `record` | Release evidence snapshot produced by `quoin release snapshot`; rendered by `quoin dossier generate --doc release-record` |
 | `VI.J` | `anomaly-list` | `record` | Unresolved anomalies reported by `quoin anomaly report`; rendered by `quoin dossier generate --doc anomalies` |
 | `820.10(b)(1)`, `820.35(c)` | `device-identification-record` | `record` | Customer-provided device identity and UDI assignment records; no toolchain producer |
 | `820.10(b)(2)`, `820.10(d)` | `traceability-records` | `record` | Customer-provided traceability procedures and device or batch records; no toolchain producer |
@@ -430,9 +434,9 @@ facts are recorded against artifact instances with a person's attestation.
 | `820.35(b)` | `service-records` | `record` | Customer-provided device servicing records; no toolchain producer |
 | `820.45(a)`, `820.45(c)` | `labeling-inspection-records` | `record` | Customer-provided labeling and packaging inspection records; no toolchain producer |
 
-The seven Part 820 outputs for device identity, traceability, complaints,
-regulatory reports, advisory notices, servicing, and labeling inspection are
-customer-provided documents. No toolchain command produces them, and no clause
+The eight Part 820 outputs for quality-system documentation, device identity,
+traceability, complaints, regulatory reports, advisory notices, servicing, and
+labeling inspection are customer-provided documents. No toolchain command produces them, and no clause
 fact is created from the catalog or this map.
 
 ### US Health-Law Output Catalog
@@ -488,6 +492,7 @@ does not claim cross-repository enforcement.
 | `advisory-notice-records` | `record` | Customer-provided records of advisory notices and related actions; no toolchain producer. |
 | `service-records` | `record` | Customer-provided device servicing records; no toolchain producer. |
 | `labeling-inspection-records` | `record` | Customer-provided labeling and packaging inspection records; no toolchain producer. |
+| `quality-management-system-documentation` | `document` | Customer-provided documentation of the manufacturer's quality management system; no toolchain producer. |
 | `documentation-level-decision` | `document` | Customer-provided statement of the chosen documentation level (basic or enhanced) and the reasons for the choice; a person decides the level and the toolchain never assigns it; no toolchain producer. |
 | `software-description` | `document` | Customer-provided software function, input, output, and platform description; no toolchain producer. |
 | `software-design` | `document` | Customer-provided software design specification; no toolchain producer. |
@@ -528,6 +533,7 @@ analysis-report, scenario, experiment or operational record. An output without
 | `security-risk-assessment` | `customer-artifact` | `customer-artifact` stands for the document the customer supplies; the package consumer's `generate --doc cybersecurity-risk-assessment` also renders it from the customer's records. |
 | `vulnerability-management-plan` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
 | `additional-cybersecurity-requirement-records` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
+| `quality-management-system-documentation` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
 | `device-identification-record` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
 | `traceability-records` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
 | `complaint-records` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
@@ -599,8 +605,8 @@ and decides no applicability. A separate FDA design-controls trace-matrix
 profile, [FR-023](./functional/FR-023-fda-design-controls-trace-profile.md),
 provides module-owned labels and selectors for Quoin FR-253's generic trace
 view. It uses existing records and evidence and makes no compliance claim.
-[FR-025](./functional/FR-025-readme-example.md) keeps the README example
-runnable.
+[FR-025](./functional/FR-025-readme-example.md) keeps the README command
+blocks runnable and their shown output true.
 
 ### Upstream Contracts
 
@@ -642,7 +648,6 @@ through the Quire CLI pinned in `tools/package.json`:
 - `evidence_for_each_duty`: the clearinghouse and arrangement clauses bind only
   the users the regulation names, and each duty expects a document a user can
   give (FR-004-AC-10, FR-012-AC-13, FR-012-AC-14).
-- `readme_example`: the example in `README.md` runs as written (FR-025).
 - `source_comparison`: every clause of the HIPAA set has the subject, the duty
   words, the style, the bound party, and the outputs that the recorded
   comparison asks for; exchanged summaries are refused (FR-012-AC-8 to AC-12).
@@ -657,7 +662,8 @@ through the Quire CLI pinned in `tools/package.json`:
   documents of the reviewed list (FR-022-AC-14).
 - `regulation_text`: the paragraphs and the words "Required" and "Addressable"
   of the stored regulation text match the three regulation sets, and each
-  summary states the duty of its own paragraph (FR-026-AC-1 to AC-4).
+  summary states the duty of its own paragraph (FR-026-AC-1 to AC-4). No two
+  clauses of any set carry the same text (FR-026-AC-6).
 - `sources`: the version, title, identifier and address of the source of every
   set match the reviewed list (FR-026-AC-5).
 - `crosswalk`: the NIST relationships of the HIPAA set are the rows of the
@@ -670,9 +676,11 @@ through the Quire CLI pinned in `tools/package.json`:
   (FR-018), the documentation levels (FR-015-AC-4) and the customer-owned
   clauses (FR-006-AC-1).
 
-`make test-package` runs three more suites with the package consumer, Quoin and
+`make test-package` runs four more suites with the package consumer, Quoin and
 Quire (FR-027). The person who releases the module runs it before the tag:
 
+- `readme_example`: the command blocks of the README usage sections run as
+  written and print what the page shows (FR-025).
 - `discharge`: the requirements matrix after installation, for each set.
 - `trace_matrix`: the installed trace profile renders with its FDA labels
   (FR-023-AC-6).
@@ -709,7 +717,7 @@ the run that current Quoin records.
   2026: <https://www.fda.gov/media/119933/download>. This edition supersedes
   the June 27, 2025 final guidance.
 - Electronic Code of Federal Regulations, 21 CFR Part 820, Title 21 up to date
-  as of 2026-11-12: <https://www.ecfr.gov/current/title-21/chapter-I/subchapter-H/part-820>.
+  as of 2026-12-22: <https://www.ecfr.gov/current/title-21/chapter-I/subchapter-H/part-820>.
 - FDA, *Content of Premarket Submissions for Device Software Functions*,
   issued June 14, 2023: <https://www.fda.gov/regulatory-information/search-fda-guidance-documents/content-premarket-submissions-device-software-functions>.
 - Electronic Code of Federal Regulations, 45 CFR Part 164 Subpart C, Title 45

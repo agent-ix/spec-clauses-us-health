@@ -32,6 +32,10 @@ be original concise summaries of the guidance.
   level from product information.
 - The set SHALL declare the public FDA guidance URL as its source with original
   text rights metadata under FR-002.
+- Where Section VI.G offers a declaration of conformity, the summaries of `VI.G`
+  and `VI.G.enhanced` SHALL name the standard that the guidance names, the
+  FDA-recognized version of IEC 62304 (ANSI/AAMI/IEC 62304), and the subclauses
+  and clauses the guidance lists for that documentation level.
 
 ## Acceptance Criteria
 
@@ -42,6 +46,7 @@ be original concise summaries of the guidance.
 | FR-015-AC-3 | Every clause has force `recommended`, non-empty original text, at least one output in its declared catalog, and the level-specific applicability expression in the table. | Test |
 | FR-015-AC-4 | The set declares exactly the ordered `documentation_level` values `basic` and `enhanced`, and no other value. | Test |
 | FR-015-AC-5 | `quire validate --scope . --module <spec-artifacts-iso-module-root> --module <spec-artifacts-process-module-root> 'spec/**/*.md'` and `quire publish-check --module <pkg>` both exit 0. | Test |
+| FR-015-AC-6 | The summaries of `VI.G` and `VI.G.enhanced` name the FDA-recognized version of IEC 62304 and the parts of it the guidance lists for that level. | Test |
 
 ## Dependencies
 
