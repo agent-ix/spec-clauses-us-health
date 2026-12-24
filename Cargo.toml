@@ -94,3 +94,8 @@ required-features = ["package-consumer"]
 name = "trace_matrix"
 path = "tests/trace_matrix.rs"
 required-features = ["package-consumer"]
+
+[[test]]
+name = "consumer_commands"
+path = "tests/consumer_commands.rs"
+required-features = ["package-consumer"]

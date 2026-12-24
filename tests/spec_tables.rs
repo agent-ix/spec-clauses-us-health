@@ -12,7 +12,7 @@ use std::process::Command;
 use catalog::{Entry, code, pack_entries, read, rows, set_entries};
 use ix_trace_rs::trace;
 use serde_json::{Value, json};
-use support::{clause_set, clause_set_files, package, root};
+use support::{clause_set, clause_set_files, consumer_commands, package, root};
 
 const SPEC: &str = "spec/spec.md";
 
@@ -230,7 +230,7 @@ fn every_cybersecurity_output_has_a_catalog_row() {
     }
 }
 
-/// The commands that `text` writes in code marks, such as `quoin soup report`.
+/// The commands that `text` writes in code marks, such as `quoin matrix`.
 fn commands(text: &str) -> Vec<Vec<&str>> {
     text.split('`')
         .skip(1)
@@ -290,14 +290,16 @@ fn each_cybersecurity_row_says_what_produces_its_output() {
             .expect("catalog row");
         let text = row.description.as_str();
         let commands = commands(text);
+        let consumers = consumer_commands(text);
+        let produced = !commands.is_empty() || !consumers.is_empty();
         let supplied = text.starts_with("Customer-provided");
         match class {
-            "command" => assert!(!commands.is_empty() && !supplied, "{name}"),
+            "command" => assert!(produced && !supplied, "{name}"),
             "module" => assert!(
-                commands.is_empty() && !supplied && text.contains("`spec-objects-security"),
+                !produced && !supplied && text.contains("`spec-objects-security"),
                 "{name}"
             ),
-            "customer" => assert!(supplied && commands.is_empty(), "{name}"),
+            "customer" => assert!(supplied && !produced, "{name}"),
             _ => assert!(
                 text.contains("package consumer's `generate --doc cybersecurity-risk-assessment`")
                     && text.contains("`spec-objects-security`")
@@ -366,6 +368,7 @@ fn each_mapped_output_is_produced_or_the_customers() {
             ("record" | "document" | "procedure", true) => {
                 assert!(producer.contains("no toolchain producer"), "{output}");
                 assert!(commands(producer).is_empty(), "{output}");
+                assert!(consumer_commands(producer).is_empty(), "{output}");
             }
             // The one document that a command renders in part.
             ("document", false) => {
@@ -394,26 +397,77 @@ fn each_mapped_output_is_produced_or_the_customers() {
 
 #[test]
 #[trace("FR-018-AC-4")]
-fn each_named_command_and_document_kind_is_installed() {
+fn each_named_quoin_and_quire_command_is_installed() {
     let spec = read(SPEC);
-    let refusal = said("quoin", &["dossier", "generate", "--doc", "no-such-kind"]);
-    let (_, kinds) = refusal.split_once("the kinds are ").expect("kinds");
-    let (kinds, _) = kinds.split_once('"').expect("end of kinds");
-    let kinds: BTreeSet<&str> = kinds.split(", ").collect();
     let mut checked = 0;
     for (_, output, _, producer) in mapping(&spec) {
         for command in commands(producer) {
             assert!(installed(&command), "{output}: no command {command:?}");
-        }
-        if producer.contains("`quoin dossier generate ") {
-            for part in producer.split("--doc ").skip(1) {
-                let kind = part.split('`').next().expect("kind");
-                assert!(kinds.contains(kind), "{output}: no document kind {kind}");
-                checked += 1;
-            }
+            checked += 1;
         }
     }
     assert!(checked > 0);
+}
+
+/// The commands of Quoin that the current release has and this pack may name.
+const QUOIN_COMMANDS: [&[&str]; 4] = [
+    &["quoin", "matrix"],
+    &["quoin", "module"],
+    &["quoin", "evidence", "record"],
+    &["quoin", "evidence", "record-customer-artifact"],
+];
+
+/// The `quoin` commands that `text` names and the current release does not have.
+fn removed_commands(text: &str) -> Vec<String> {
+    commands(text)
+        .into_iter()
+        .filter(|command| command.first() == Some(&"quoin"))
+        .filter(|command| {
+            !QUOIN_COMMANDS
+                .iter()
+                .any(|known| command.starts_with(known))
+        })
+        .map(|command| command.join(" "))
+        .collect()
+}
+
+#[test]
+#[trace("FR-018-AC-6")]
+fn no_description_names_a_command_that_quoin_no_longer_has() {
+    let spec = read(SPEC);
+    let mut texts: Vec<(String, String)> = pack_entries()
+        .into_iter()
+        .map(|entry| (format!("catalog {}", entry.name), entry.description))
+        .collect();
+    for (id, set) in sets() {
+        for (output, entry) in set["outputCatalog"].as_object().expect("catalog") {
+            let description = entry["description"].as_str().expect("description");
+            texts.push((format!("{id} {output}"), description.to_owned()));
+        }
+    }
+    for (_, output, _, producer) in mapping(&spec) {
+        texts.push((format!("mapping {output}"), producer.to_owned()));
+    }
+    let errors: Vec<String> = texts
+        .iter()
+        .flat_map(|(place, text)| {
+            removed_commands(text)
+                .into_iter()
+                .map(move |command| format!("{place}: {command}"))
+        })
+        .collect();
+    assert_eq!(errors, Vec::<String>::new());
+
+    for command in [
+        "quoin release snapshot",
+        "quoin risk-summary",
+        "quoin anomaly report",
+        "quoin soup report",
+        "quoin dossier generate",
+    ] {
+        let text = format!("Produced by `{command}`.");
+        assert_eq!(removed_commands(&text), [command], "{text}");
+    }
 }
 
 #[test]

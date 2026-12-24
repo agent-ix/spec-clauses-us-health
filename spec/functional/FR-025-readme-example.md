@@ -22,6 +22,8 @@ shown after a block must be what the block prints.
   prints. A block without one SHALL print nothing that the page shows.
 - The test SHALL name every command block of the page it does not run, with the
   reason; a block that is in neither group fails the test.
+- A command block SHALL be tagged `sh` or `bash`, and an output block `text`. A
+  fenced block with another tag, or none, fails the test.
 - The usage sections SHALL name the package consumer and the release of it that
   behaves as the page says. The package consumer is not public, so the page
   SHALL NOT name its repository or program; the reader puts the path of the
@@ -34,7 +36,7 @@ shown after a block must be what the block prints.
 | ID | Criteria | Verification |
 |----|----------|--------------|
 | FR-025-AC-1 | A test runs the command blocks of the README usage sections as written, every command succeeds, and what each block prints equals the text block shown after it, or is not shown. | Test |
-| FR-025-AC-2 | A test fails for a command block of the README that it neither runs nor lists with the reason for not running it. | Test |
+| FR-025-AC-2 | A test fails for a command block of the README that it neither runs nor lists with the reason for not running it, and for a fenced block tagged other than `sh`, `bash` or `text`, or not tagged. | Test |
 
 ## Dependencies
 

@@ -402,7 +402,7 @@ rows. The table is the normative source for ids, force, level, and output names.
 The M2 output map is normative for the premarket device-software and Part 820
 sets. It connects each clause output to the capability or command that can
 produce its artifact. A listed producer is a command or module artifact type
-in the installed toolchain, except a `generate` command of the package consumer, which comes from the
+in the installed toolchain, except a command of the package consumer, which comes from the
 first package consumer release after 0.2.0 and not from the installed toolchain. Naming a
 capability does not assert that an instance exists in
 a customer's repository. An output with no producer is customer-provided or
@@ -414,18 +414,18 @@ facts are recorded against artifact instances with a person's attestation.
 
 | M2 clause IDs | Output name | Kind | Producer or customer owner |
 |---|---|---|---|
-| `VI.C`, `820.10(c)` | `risk-management-records` | `record` | `spec-objects-safety` `hazard` and `failure_mode` artifacts; `quoin risk-summary`; rendered by `quoin dossier generate --doc risk-management` |
+| `VI.C`, `820.10(c)` | `risk-management-records` | `record` | `spec-objects-safety` `hazard` and `failure_mode` artifacts; the package consumer's `risk-summary`; rendered by the package consumer's `generate --doc risk-management` |
 | `VI.A` | `documentation-level-decision` | `document` | Customer-provided statement of the chosen documentation level (basic or enhanced) and the reasons for the choice; a person decides the level and the toolchain never assigns it; no toolchain producer |
 | `VI.B` | `software-description` | `document` | Customer-provided software function, input, output, and platform description; no toolchain producer |
 | `820.10(a)` | `quality-management-system-documentation` | `document` | Customer-provided documentation of the manufacturer's quality management system; no toolchain producer |
-| `VI.D`, `820.10(c)` | `software-requirements` | `record` | Requirements authored with the `spec-artifacts-iso` StR, FR, and NFR archetypes; rendered as the SRS by `quoin dossier generate --doc srs` |
-| `VI.E`, `820.10(c)` | `software-architecture` | `record` | `spec-objects-architecture` `part`, `port`, `connection`, and `allocation` artifacts; ADR artifacts from `spec-artifacts-process`; rendered by `quoin dossier generate --doc architecture` |
+| `VI.D`, `820.10(c)` | `software-requirements` | `record` | Requirements authored with the `spec-artifacts-iso` StR, FR, and NFR archetypes; rendered as the SRS by the package consumer's `generate --doc srs` |
+| `VI.E`, `820.10(c)` | `software-architecture` | `record` | `spec-objects-architecture` `part`, `port`, `connection`, and `allocation` artifacts; ADR artifacts from `spec-artifacts-process`; rendered by the package consumer's `generate --doc architecture` |
 | `VI.F.enhanced` | `software-design` | `document` | Customer-provided software design specification; no toolchain producer |
 | `VI.G`, `820.10(b)(2)`, `820.10(b)(4)`, `820.45(a)`, `820.45(c)` | `written-procedure` | `procedure` | Customer-owned written procedure; no toolchain producer |
 | `VI.G.enhanced` | `configuration-management-plan` | `document` | Configuration-management and maintenance plans: the package consumer's `generate --doc configuration-management-plan` renders the configuration management plan from the `configuration_management_plan` record the customer authors, or it is a customer-provided document; the maintenance plan is always a customer-provided document |
-| `VI.H`, `VI.H.enhanced`, `820.10(c)` | `verification-records` | `record` | `quire matrix` / `quoin matrix` results and `quoin evidence record`; rendered by `quoin dossier generate --doc verification-report` and `--doc trace-matrix` |
-| `VI.I`, `820.45(b)` | `release-record` | `record` | Release evidence snapshot produced by `quoin release snapshot`; rendered by `quoin dossier generate --doc release-record` |
-| `VI.J` | `anomaly-list` | `record` | Unresolved anomalies reported by `quoin anomaly report`; rendered by `quoin dossier generate --doc anomalies` |
+| `VI.H`, `VI.H.enhanced`, `820.10(c)` | `verification-records` | `record` | `quire matrix` / `quoin matrix` results and `quoin evidence record`; rendered by the package consumer's `generate --doc verification-report` and `--doc trace-matrix` |
+| `VI.I`, `820.45(b)` | `release-record` | `record` | Release evidence snapshot produced by the package consumer's `release snapshot`; rendered by the package consumer's `generate --doc release-record` |
+| `VI.J` | `anomaly-list` | `record` | Unresolved anomalies reported by the package consumer's `anomaly report`; rendered by the package consumer's `generate --doc anomalies` |
 | `820.10(b)(1)`, `820.35(c)` | `device-identification-record` | `record` | Customer-provided device identity and UDI assignment records; no toolchain producer |
 | `820.10(b)(2)`, `820.10(d)` | `traceability-records` | `record` | Customer-provided traceability procedures and device or batch records; no toolchain producer |
 | `820.10(b)(3)`, `820.35(a)` | `complaint-records` | `record` | Customer-provided complaint intake, evaluation, investigation, and response records; no toolchain producer |
@@ -464,14 +464,14 @@ does not claim cross-repository enforcement.
 | `security-evaluation-report` | `document` | Customer-provided report of the periodic technical and nontechnical evaluation: how far the security policies and procedures meet the Security Rule. |
 | `hardware-media-movement-records` | `record` | Customer-provided records of the movements of hardware and electronic media, and of the person responsible for each. |
 | `business-associate-contract` | `document` | Customer-provided business associate contract or other arrangement. |
-| `risk-management-records` | `record` | `spec-objects-safety` `hazard` and `failure_mode` artifacts; `quoin risk-summary`. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet. |
+| `risk-management-records` | `record` | `spec-objects-safety` `hazard` and `failure_mode` artifacts; the package consumer's `risk-summary`. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet. |
 | `software-requirements` | `record` | Requirements authored with the `spec-artifacts-iso` StR, FR, and NFR archetypes. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet. |
 | `software-architecture` | `record` | `spec-objects-architecture` `part`, `port`, `connection`, and `allocation` artifacts; ADR artifacts from `spec-artifacts-process`. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet. |
 | `verification-records` | `record` | `quire matrix` / `quoin matrix` results and `quoin evidence record`. |
-| `soup-list` | `record` | Software of unknown provenance (SOUP) report produced by `quoin soup report`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet. |
+| `soup-list` | `record` | Software of unknown provenance (SOUP) report produced by the package consumer's `soup report`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet. |
 | `security-risk-records` | `record` | `spec-objects-security` threat, risk, and control records. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet. |
-| `anomaly-list` | `record` | Unresolved anomalies reported by `quoin anomaly report`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet. |
-| `release-record` | `record` | Release evidence snapshot produced by `quoin release snapshot`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet. |
+| `anomaly-list` | `record` | Unresolved anomalies reported by the package consumer's `anomaly report`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet. |
+| `release-record` | `record` | Release evidence snapshot produced by the package consumer's `release snapshot`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet. |
 | `audit-logging` | `record` | `security.audit_event` records and associated retention evidence. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet. |
 | `security-incident-records` | `record` | Customer-provided records of security incidents: what happened, the response, the harm reduced, and the outcome; no toolchain producer. |
 | `security-controls` | `record` | `security.control` records; the clause set does not define a producer. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet. |
@@ -480,10 +480,10 @@ does not claim cross-repository enforcement.
 | `threat-model` | `record` | Product threat model and trust-boundary analysis, generated from `spec-objects-security` threat model records. No accepted evidence: only the document generated from those records proves this, and this set names no evidence record kind for it yet. |
 | `security-risk-assessment` | `document` | Cybersecurity risk assessment covering risks, controls, residual risk, and the rationale for each risk decision: the package consumer's `generate --doc cybersecurity-risk-assessment` renders it from the `spec-objects-security` risk and control records the customer authors, or it is a customer-provided document. The generated document has no risk scoring methods, acceptance criteria or method for transferring security risks into the safety risk assessment; the customer supplies these. |
 | `security-architecture-views` | `record` | Security-relevant data-flow findings reported by `quire relations --flow` over `spec-objects-security` trust boundaries; the architecture views document itself is customer-provided. No accepted evidence: the customer's document alone does not show the result of the data-flow check, and this set names no evidence record kind for that result yet. |
-| `vulnerability-assessment` | `record` | Unresolved anomalies reported by `quoin anomaly report` and vulnerability findings recorded with `quoin evidence record --adapter osv-scanner`; the assessment of each is authored by a person. |
+| `vulnerability-assessment` | `record` | Unresolved anomalies reported by the package consumer's `anomaly report` and vulnerability findings recorded with `quoin evidence record --adapter osv-scanner`; the assessment of each is authored by a person. |
 | `cybersecurity-test-results` | `record` | Security test runs recorded with `quoin evidence record` using the `sarif`, `osv-scanner`, `cargo-deny`, or `junit` adapter; dynamic and penetration test results are customer-supplied. |
 | `vulnerability-management-plan` | `document` | Customer-provided postmarket vulnerability monitoring, patching, and coordinated vulnerability disclosure plan; no toolchain producer. |
-| `sbom` | `record` | CycloneDX or SPDX SBOM recorded with `quoin evidence record --adapter sbom`, with component support status and end-of-support dates from `quoin soup report`. The customer generates the SBOM, for example with Syft run through the engineering-assurance `producer-execute` command. |
+| `sbom` | `record` | CycloneDX or SPDX SBOM recorded with `quoin evidence record --adapter sbom`, with component support status and end-of-support dates from the package consumer's `soup report`. The customer generates the SBOM, for example with Syft run through the engineering-assurance `producer-execute` command. |
 | `additional-cybersecurity-requirement-records` | `document` | Customer-provided evidence of compliance with cybersecurity requirements FDA establishes by regulation under 524B(b)(4); no toolchain producer. |
 | `device-identification-record` | `record` | Customer-provided device identity and UDI assignment records; no toolchain producer. |
 | `traceability-records` | `record` | Customer-provided traceability procedures and device or batch records; no toolchain producer. |
@@ -676,7 +676,7 @@ through the Quire CLI pinned in `tools/package.json`:
   (FR-018), the documentation levels (FR-015-AC-4) and the customer-owned
   clauses (FR-006-AC-1).
 
-`make test-package` runs four more suites with the package consumer, Quoin and
+`make test-package` runs five more suites with the package consumer, Quoin and
 Quire (FR-027). The person who releases the module runs it before the tag:
 
 - `readme_example`: the command blocks of the README usage sections run as
@@ -686,6 +686,8 @@ Quire (FR-027). The person who releases the module runs it before the tag:
   (FR-023-AC-6).
 - `documentation_level`: the checks of FR-022-AC-7 and AC-8, which `make test`
   ignores.
+- `consumer_commands`: each command and document kind of the package consumer
+  that a clause set or this specification names exists (FR-018-AC-4).
 
 These criteria have no automated test, and no suite makes the discharge runs
 over `tests/corpus/` that they describe: the signing, verification and

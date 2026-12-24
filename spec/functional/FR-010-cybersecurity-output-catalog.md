@@ -27,12 +27,12 @@ sets.
   and do not change the meaning of the existing general-purpose `soup-list`.
 - Each SBOM component SHALL include its support status and end-of-support date.
 - The `sbom` output SHALL name `quoin evidence record --adapter sbom` and
-  `quoin soup report` for the component lifecycle fields. The customer runs the
+  the package consumer's `soup report` for the component lifecycle fields. The customer runs the
   SBOM generator.
 - The `threat-model` output SHALL name the `spec-objects-security` threat model
   records it is generated from; the `cybersecurity-test-results` output SHALL
   name the `sarif`, `osv-scanner`, `cargo-deny`, and `junit` evidence adapters.
-- The `soup-list` output SHALL name `quoin soup report`. The
+- The `soup-list` output SHALL name the package consumer's `soup report`. The
   `security-risk-records` output SHALL name the `spec-objects-security` module
   whose threat, risk, and control records the customer authors.
 - The postmarket vulnerability-management plan and the evidence for

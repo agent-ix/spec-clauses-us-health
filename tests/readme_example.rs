@@ -61,14 +61,20 @@ struct Block {
     shown: String,
 }
 
-fn blocks(page: &str) -> Vec<Block> {
+/// Every fenced block of the page is a command block (`sh`, `bash`) or output
+/// (`text`); any other tag, or none, is refused.
+fn blocks(page: &str) -> Result<Vec<Block>, String> {
     let mut lines = page.lines().peekable();
     let mut found: Vec<Block> = Vec::new();
     // Whether nothing but blank lines and one introducing line stands since the
     // last command block.
     let mut open = 0;
     while let Some(line) = lines.next() {
-        let Some(language) = line.strip_prefix("```") else {
+        let fence = line.trim_start();
+        if fence.starts_with("~~~") {
+            return Err(format!("a fence of tildes: {line}"));
+        }
+        let Some(language) = fence.strip_prefix("```") else {
             if line.starts_with('#') {
                 open = 0;
             } else if !line.is_empty() {
@@ -77,7 +83,7 @@ fn blocks(page: &str) -> Vec<Block> {
             continue;
         };
         let mut body = String::new();
-        for inner in lines.by_ref().take_while(|inner| *inner != "```") {
+        for inner in lines.by_ref().take_while(|inner| inner.trim() != "```") {
             body.push_str(inner);
             body.push('\n');
         }
@@ -90,14 +96,20 @@ fn blocks(page: &str) -> Vec<Block> {
                 open = 2;
             }
             "text" => {
-                assert!(open > 0, "an output block without its command: {body}");
+                if open == 0 {
+                    return Err(format!("an output block without its command: {body}"));
+                }
                 found.last_mut().expect("a command block").shown = body;
                 open = 0;
             }
-            _ => open = 0,
+            _ => {
+                return Err(format!(
+                    "a block tagged {language:?}, not sh, bash or text:\n{body}"
+                ));
+            }
         }
     }
-    found
+    Ok(found)
 }
 
 /// The kind of the block, or why the page and `BLOCKS` disagree.
@@ -166,7 +178,7 @@ fn page() -> String {
 #[trace("FR-025-AC-1")]
 fn each_usage_block_prints_what_the_page_shows() {
     let page = page();
-    let blocks = blocks(&page);
+    let blocks = blocks(&page).expect("README.md");
     let base = scratch("readme-steps");
     let (home, project) = places(&base, "steps");
     let installed = shell(
@@ -207,6 +219,7 @@ fn each_installation_from_github_runs_as_written() {
     let page = page();
     let base = scratch("readme-install");
     let installs: Vec<Block> = blocks(&page)
+        .expect("README.md")
         .into_iter()
         .filter(|block| matches!(kind(block), Ok(Kind::Install)))
         .collect();
@@ -234,15 +247,12 @@ fn each_installation_from_github_runs_as_written() {
 #[trace("FR-025-AC-2")]
 fn every_command_block_is_run_or_has_a_reason() {
     let page = page();
-    let blocks = blocks(&page);
-    let unknown: Vec<String> = blocks
-        .iter()
-        .filter_map(|block| kind(block).err())
-        .collect();
+    let found = blocks(&page).expect("README.md");
+    let unknown: Vec<String> = found.iter().filter_map(|block| kind(block).err()).collect();
     assert!(unknown.is_empty(), "{}", unknown.join("\n"));
     for (text, kind) in &BLOCKS {
         assert!(
-            blocks.iter().any(|block| block.commands.contains(text)),
+            found.iter().any(|block| block.commands.contains(text)),
             "no block of the page has {text:?}"
         );
         if let Kind::NotRun(reason) = kind {
@@ -255,4 +265,18 @@ fn every_command_block_is_run_or_has_a_reason() {
         shown: String::new(),
     };
     assert!(kind(&added).is_err(), "a new block passes unnoticed");
+
+    // Commands under another tag, or none, would not be run.
+    for tag in ["", "console", "shell", "Sh"] {
+        let changed = format!("{page}\n```{tag}\nquoin matrix\n```\n");
+        assert!(
+            blocks(&changed).is_err(),
+            "a block tagged {tag:?} passes unnoticed"
+        );
+    }
+    let tildes = format!("{page}\n~~~sh\nquoin matrix\n~~~\n");
+    assert!(
+        blocks(&tildes).is_err(),
+        "a fence of tildes passes unnoticed"
+    );
 }

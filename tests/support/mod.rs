@@ -231,3 +231,21 @@ pub fn clause_set(name: &str) -> (String, serde_json::Value) {
     let set = serde_json::from_str(&text).expect("clause set JSON");
     (key, set)
 }
+
+/// The commands of the package consumer that `text` names, each written as
+/// "the package consumer's `<command>`", without their flags.
+pub fn consumer_commands(text: &str) -> Vec<Vec<&str>> {
+    let parts: Vec<&str> = text.split('`').collect();
+    parts
+        .as_chunks::<2>()
+        .0
+        .iter()
+        .filter(|pair| pair[0].ends_with("package consumer's "))
+        .map(|pair| {
+            pair[1]
+                .split_whitespace()
+                .take_while(|word| !word.starts_with('-') && !word.starts_with('<'))
+                .collect()
+        })
+        .collect()
+}
