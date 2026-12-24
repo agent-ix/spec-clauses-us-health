@@ -500,10 +500,10 @@ does not claim cross-repository enforcement.
 
 ### US Output Producers
 
-An output whose evidence is a retained record in the quoin evidence store
-carries `producers` in the catalog entry of every set that declares it. The
-member lists the retained kinds quoin FR-211 resolves an `evidenceRefs` entry
-to: `run` for a run record, `scan` for a finding-shaped scan record. The kind
+An output whose evidence is a retained record in the quoin evidence store, or
+a typed record of the repository, carries `producers` in the catalog entry of
+every set that declares it. The member lists the kinds quoin FR-211 resolves an
+`evidenceRefs` entry to: `run` for a run record, `scan` for a finding-shaped scan record. The kind
 follows the record the adapter writes: the `sbom` and `junit` adapters write
 run records, and the `sarif`, `osv-scanner` and `cargo-deny` adapters write
 scan records. `customer-artifact` is the record of a document that the customer

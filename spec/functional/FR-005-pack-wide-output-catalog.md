@@ -22,11 +22,13 @@ outside this requirement's enforceable scope.
 - The module SHALL NOT add a pack-level catalog field to the engine schema.
 - The module SHALL list `producers` in each set's catalog entry for the outputs
   the "US Output Producers" table in [the master specification](../spec.md)
-  names, with the retained kinds that table gives. Quoin resolves an
+  names, with the kinds that table gives. Quoin resolves an
   `evidenceRefs` entry against this list (quoin FR-211). This module uses only
-  the family kinds `run`, `scan`, `mock-inspection`, `analysis-report`,
-  `scenario` and `customer-artifact`; it names no experiment or operational
-  `subject.kind`.
+  the retained family kinds `run`, `scan`, `mock-inspection`,
+  `analysis-report`, `scenario` and `customer-artifact`, and
+  `repository-record:<type>`, which is not a retained kind: it is a typed record
+  of the repository, cited at its commit. The module names no experiment or
+  operational `subject.kind`.
 - Every expected output of a clause needs its own evidence, so each catalog
   entry SHALL either list `producers` or end its description with a sentence
   that starts with `No accepted evidence:` and states the reason.
