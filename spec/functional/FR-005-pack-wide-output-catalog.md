@@ -22,11 +22,13 @@ outside this requirement's enforceable scope.
 - The module SHALL NOT add a pack-level catalog field to the engine schema.
 - The module SHALL list `producers` in each set's catalog entry for the outputs
   the "US Output Producers" table in [the master specification](../spec.md)
-  names, with the retained kinds that table gives. Quoin resolves an
+  names, with the kinds that table gives. Quoin resolves an
   `evidenceRefs` entry against this list (quoin FR-211). This module uses only
-  the family kinds `run`, `scan`, `mock-inspection`, `analysis-report`,
-  `scenario` and `customer-artifact`; it names no experiment or operational
-  `subject.kind`.
+  the retained family kinds `run`, `scan`, `mock-inspection`,
+  `analysis-report`, `scenario` and `customer-artifact`, and
+  `repository-record:<type>`, which is not a retained kind: it is a typed record
+  of the repository, cited at its commit. The module names no experiment or
+  operational `subject.kind`.
 - Every expected output of a clause needs its own evidence, so each catalog
   entry SHALL either list `producers` or end its description with a sentence
   that starts with `No accepted evidence:` and states the reason.
@@ -47,8 +49,11 @@ outside this requirement's enforceable scope.
 - An output whose text accepts typed records, or a document a command renders
   from them, or customer-supplied evidence, as `ephi-access-control` and
   `security-risk-assessment` do, SHALL list `customer-artifact` for the
-  customer-supplied form only; its typed records close no clause until an
-  evidence record kind covers them.
+  customer-supplied form only; its typed records close no clause, because the
+  catalog lists no record type for it.
+- An output whose proof is a typed record of the repository SHALL list
+  `repository-record:<type>` for each record type that the "US Output Producers"
+  table gives. A record of one type does not stand for another.
 - An output SHALL list `customer-artifact` exactly when the Customer Documents
   table names it. A change to that table is a decision that a reviewer checks
   against the quoted text.
@@ -97,7 +102,7 @@ Catalog; `README, You supply` is that column of the tables in `README.md`.
 | FR-005-AC-2 | A test over every US set in this repository fails when two declarations of one output name differ in kind or description. | Test |
 | FR-005-AC-3 | A fixture US set that reuses a catalog name with its declared kind and description passes the catalog test. | Test |
 | FR-005-AC-4 | The module schema defines no pack-level output catalog field. | Test |
-| FR-005-AC-5 | Every kind in the US Output Producers table and in the `producers` of every set is one of `run`, `scan`, `mock-inspection`, `analysis-report`, `scenario`, `customer-artifact`; a misspelled kind fails even when the table and the sets agree on it. | Test |
+| FR-005-AC-5 | Every kind in the US Output Producers table and in the `producers` of every set is one of `run`, `scan`, `mock-inspection`, `analysis-report`, `scenario`, `customer-artifact`, or `repository-record:<type>` with `<type>` one of `FR`, `NFR`, `StR`, `part`, `port`, `connection`, `allocation`, `ADR`, `hazard`, `failure_mode`, `threat`, `risk`, `control`, `audit_event`; a misspelled kind or type fails even when the table and the sets agree on it. | Test |
 | FR-005-AC-6 | Each set's catalog entry for an output in the "US Output Producers" table carries the `producers` that table lists. | Test |
 | FR-005-AC-7 | Every expected output of every clause, and every catalog entry in `spec/spec.md` whether or not a set uses it, lists at least one producer or states a reason after `No accepted evidence:`; no entry does both. | Test |
 | FR-005-AC-8 | The outputs that list `customer-artifact` in the sets or in `spec/spec.md` are exactly those of the Customer Documents table, and each quoted text stands where the row says; a copy of the data that adds the kind to any other output fails. | Test |

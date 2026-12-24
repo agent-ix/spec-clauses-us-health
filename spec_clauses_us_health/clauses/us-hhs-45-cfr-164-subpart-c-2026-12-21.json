@@ -38,11 +38,13 @@
   "outputCatalog": {
     "security-controls": {
       "kind": "record",
-      "description": "`security.control` records; the clause set does not define a producer. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
+      "description": "`security.control` records.",
+      "producers": ["repository-record:control"]
     },
     "security-risk-records": {
       "kind": "record",
-      "description": "`spec-objects-security` threat, risk, and control records. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
+      "description": "`spec-objects-security` threat, risk, and control records.",
+      "producers": ["repository-record:threat", "repository-record:risk", "repository-record:control"]
     },
     "written-procedure": {
       "kind": "procedure",
@@ -56,7 +58,8 @@
     },
     "audit-logging": {
       "kind": "record",
-      "description": "`security.audit_event` records and associated retention evidence. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
+      "description": "`security.audit_event` records and associated retention evidence.",
+      "producers": ["repository-record:audit_event"]
     },
     "health-data-flows": {
       "kind": "record",

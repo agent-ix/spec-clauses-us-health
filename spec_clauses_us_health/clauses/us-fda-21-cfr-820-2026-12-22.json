@@ -55,7 +55,8 @@
     },
     "software-requirements": {
       "kind": "record",
-      "description": "Requirements authored with the `spec-artifacts-iso` StR, FR, and NFR archetypes. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
+      "description": "Requirements authored with the `spec-artifacts-iso` StR, FR, and NFR archetypes.",
+      "producers": ["repository-record:FR", "repository-record:NFR", "repository-record:StR"]
     },
     "release-record": {
       "kind": "record",
@@ -93,7 +94,8 @@
     },
     "software-architecture": {
       "kind": "record",
-      "description": "`spec-objects-architecture` `part`, `port`, `connection`, and `allocation` artifacts; ADR artifacts from `spec-artifacts-process`. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
+      "description": "`spec-objects-architecture` `part`, `port`, `connection`, and `allocation` artifacts; ADR artifacts from `spec-artifacts-process`.",
+      "producers": ["repository-record:part", "repository-record:port", "repository-record:connection", "repository-record:allocation", "repository-record:ADR"]
     },
     "verification-records": {
       "kind": "record",
@@ -102,7 +104,8 @@
     },
     "risk-management-records": {
       "kind": "record",
-      "description": "`spec-objects-safety` `hazard` and `failure_mode` artifacts; the package consumer's `risk-summary`. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
+      "description": "`spec-objects-safety` `hazard` and `failure_mode` artifacts; the package consumer's `risk-summary`.",
+      "producers": ["repository-record:hazard", "repository-record:failure_mode"]
     },
     "service-records": {
       "kind": "record",
