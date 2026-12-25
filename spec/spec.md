@@ -682,6 +682,8 @@ through the Quire CLI pinned in `tools/package.json`:
   catalog (FR-005-AC-1 to AC-4, FR-010-AC-1 to AC-3), the producer mapping
   (FR-018), the documentation levels (FR-015-AC-4) and the customer-owned
   clauses (FR-006-AC-1).
+- `clause_needs`: the clauses that name the kind of evidence and the facts that they
+  need are those of the table (FR-028).
 
 `make test-package` runs five more suites with the package consumer, Quoin and
 Quire (FR-027). The person who releases the module runs it before the tag:

@@ -126,7 +126,16 @@
         "security-controls",
         "security-risk-records",
         "written-procedure"
-      ]
+      ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      }
     },
     {
       "id": "164.308(a)(1)(ii)(A)",
@@ -196,7 +205,16 @@
       "expectedOutputs": [
         "audit-logging",
         "written-procedure"
-      ]
+      ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      }
     },
     {
       "id": "164.308(a)(2)",
@@ -231,7 +249,16 @@
       "expectedOutputs": [
         "security-controls",
         "written-procedure"
-      ]
+      ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      }
     },
     {
       "id": "164.308(a)(3)(ii)(A)",
@@ -249,7 +276,16 @@
       "expectedOutputs": [
         "security-controls",
         "written-procedure"
-      ]
+      ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      }
     },
     {
       "id": "164.308(a)(3)(ii)(B)",
@@ -267,7 +303,16 @@
       "expectedOutputs": [
         "security-controls",
         "written-procedure"
-      ]
+      ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      }
     },
     {
       "id": "164.308(a)(3)(ii)(C)",
@@ -286,7 +331,16 @@
         "ephi-access-control",
         "security-controls",
         "written-procedure"
-      ]
+      ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      }
     },
     {
       "id": "164.308(a)(4)(i)",
@@ -305,7 +359,16 @@
         "ephi-access-control",
         "security-controls",
         "written-procedure"
-      ]
+      ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      }
     },
     {
       "id": "164.308(a)(4)(ii)(A)",
@@ -324,6 +387,15 @@
         "ephi-access-control",
         "written-procedure"
       ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      },
       "applicability": {
         "op": "eq",
         "dimension": "clearinghouse_in_larger_organization",
@@ -346,7 +418,16 @@
       "expectedOutputs": [
         "ephi-access-control",
         "written-procedure"
-      ]
+      ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      }
     },
     {
       "id": "164.308(a)(4)(ii)(C)",
@@ -364,7 +445,16 @@
       "expectedOutputs": [
         "ephi-access-control",
         "written-procedure"
-      ]
+      ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      }
     },
     {
       "id": "164.308(a)(5)(i)",
@@ -382,7 +472,16 @@
       "expectedOutputs": [
         "security-controls",
         "written-procedure"
-      ]
+      ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      }
     },
     {
       "id": "164.308(a)(5)(ii)(A)",
@@ -417,7 +516,16 @@
       "expectedOutputs": [
         "security-controls",
         "written-procedure"
-      ]
+      ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      }
     },
     {
       "id": "164.308(a)(5)(ii)(C)",
@@ -436,7 +544,16 @@
         "audit-logging",
         "security-controls",
         "written-procedure"
-      ]
+      ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      }
     },
     {
       "id": "164.308(a)(5)(ii)(D)",
@@ -455,7 +572,16 @@
         "ephi-access-control",
         "security-controls",
         "written-procedure"
-      ]
+      ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      }
     },
     {
       "id": "164.308(a)(6)(i)",
@@ -473,7 +599,16 @@
       "expectedOutputs": [
         "security-controls",
         "written-procedure"
-      ]
+      ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      }
     },
     {
       "id": "164.308(a)(6)(ii)",
@@ -508,7 +643,16 @@
       "expectedOutputs": [
         "security-controls",
         "written-procedure"
-      ]
+      ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      }
     },
     {
       "id": "164.308(a)(7)(ii)(A)",
@@ -526,7 +670,16 @@
       "expectedOutputs": [
         "security-controls",
         "written-procedure"
-      ]
+      ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      }
     },
     {
       "id": "164.308(a)(7)(ii)(B)",
@@ -544,7 +697,16 @@
       "expectedOutputs": [
         "security-controls",
         "written-procedure"
-      ]
+      ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      }
     },
     {
       "id": "164.308(a)(7)(ii)(C)",
@@ -562,7 +724,16 @@
       "expectedOutputs": [
         "security-controls",
         "written-procedure"
-      ]
+      ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      }
     },
     {
       "id": "164.308(a)(7)(ii)(D)",
@@ -580,7 +751,16 @@
       "expectedOutputs": [
         "security-controls",
         "written-procedure"
-      ]
+      ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      }
     },
     {
       "id": "164.308(a)(7)(ii)(E)",
@@ -666,7 +846,16 @@
       "expectedOutputs": [
         "security-controls",
         "written-procedure"
-      ]
+      ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      }
     },
     {
       "id": "164.310(a)(2)(i)",
@@ -684,7 +873,16 @@
       "expectedOutputs": [
         "security-controls",
         "written-procedure"
-      ]
+      ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      }
     },
     {
       "id": "164.310(a)(2)(ii)",
@@ -702,7 +900,16 @@
       "expectedOutputs": [
         "security-controls",
         "written-procedure"
-      ]
+      ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      }
     },
     {
       "id": "164.310(a)(2)(iii)",
@@ -720,7 +927,16 @@
       "expectedOutputs": [
         "security-controls",
         "written-procedure"
-      ]
+      ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      }
     },
     {
       "id": "164.310(a)(2)(iv)",
@@ -738,7 +954,16 @@
       "expectedOutputs": [
         "security-controls",
         "written-procedure"
-      ]
+      ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      }
     },
     {
       "id": "164.310(b)",
@@ -756,7 +981,16 @@
       "expectedOutputs": [
         "security-controls",
         "written-procedure"
-      ]
+      ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      }
     },
     {
       "id": "164.310(c)",
@@ -791,7 +1025,16 @@
       "expectedOutputs": [
         "security-controls",
         "written-procedure"
-      ]
+      ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      }
     },
     {
       "id": "164.310(d)(2)(i)",
@@ -809,7 +1052,16 @@
       "expectedOutputs": [
         "security-controls",
         "written-procedure"
-      ]
+      ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      }
     },
     {
       "id": "164.310(d)(2)(ii)",
@@ -827,7 +1079,16 @@
       "expectedOutputs": [
         "security-controls",
         "written-procedure"
-      ]
+      ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      }
     },
     {
       "id": "164.310(d)(2)(iii)",
@@ -880,7 +1141,16 @@
         "ephi-access-control",
         "security-controls",
         "written-procedure"
-      ]
+      ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      }
     },
     {
       "id": "164.312(a)(2)(i)",
@@ -915,7 +1185,16 @@
       "expectedOutputs": [
         "ephi-access-control",
         "written-procedure"
-      ]
+      ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      }
     },
     {
       "id": "164.312(a)(2)(iii)",
@@ -985,7 +1264,16 @@
       "expectedOutputs": [
         "security-controls",
         "written-procedure"
-      ]
+      ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      }
     },
     {
       "id": "164.312(c)(2)",
@@ -1021,7 +1309,16 @@
         "ephi-access-control",
         "security-controls",
         "written-procedure"
-      ]
+      ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      }
     },
     {
       "id": "164.312(e)(1)",
