@@ -111,6 +111,13 @@ already a valid record. Without an edit it would close a clause.
   fail validation of the type, a filled record passes it when the file is
   validated alone, and this module requires that version of the declaring module.
 
+The table does not hold every type with this defect. The unedited skeletons of
+these accepted types are also valid records:
+`FR`, `NFR`, `StR`, `ADR`, `part`, `port`, `connection`, `allocation`,
+`hazard`, `failure_mode`, `threat`, `risk`, `control` and `audit_event`.
+Outputs still list them. Until the program that reads a record refuses an
+unedited skeleton, a person must check each cited record of these types.
+
 ## Acceptance Criteria
 
 | ID | Criteria | Verification |
