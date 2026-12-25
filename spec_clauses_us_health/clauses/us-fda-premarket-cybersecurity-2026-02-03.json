@@ -54,7 +54,7 @@
     },
     "vulnerability-management-plan": {
       "kind": "document",
-      "description": "Customer-provided postmarket vulnerability monitoring, patching, and coordinated vulnerability disclosure plan; no toolchain producer.",
+      "description": "Customer-provided postmarket vulnerability monitoring, patching, and coordinated vulnerability disclosure plan; no toolchain producer. A record does not count if it is a placeholder, unfinished, unapproved, rejected, failed, expired, not yet in effect or about another subject; no command checks this.",
       "producers": ["customer-artifact", "repository-record:vulnerability_management_plan"]
     }
   },

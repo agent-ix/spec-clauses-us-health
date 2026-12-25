@@ -54,7 +54,7 @@
     "security-incident-records": {
       "kind": "record",
       "description": "Customer-provided records of security incidents: what happened, the response, the harm reduced, and the outcome; no toolchain producer.",
-      "producers": ["customer-artifact", "repository-record:incident"]
+      "producers": ["customer-artifact"]
     },
     "audit-logging": {
       "kind": "record",

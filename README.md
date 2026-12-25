@@ -639,9 +639,12 @@ force or its style. Every clause was compared with the regulation.
   states `type: <type>`. An `FR`, `NFR`, `StR` or `ADR` record states no
   `object`, and neither does a `vulnerability_management_plan`; a record of any
   other type states `object: <type>` too. Such an output can also accept a
-  customer document: `security-incident-records` accepts an `incident` record of
-  `spec-objects-operational`, and `vulnerability-management-plan` a plan of
+  customer document: `vulnerability-management-plan` accepts a plan of
   `spec-objects-security`. The module that declares the type must be installed. A
+  record does not count if it is a placeholder, unfinished, unapproved, rejected,
+  failed, expired, not yet in effect or about another subject; nothing checks this.
+  `security-incident-records` accepts no typed record: an `incident` record can be an
+  ordinary outage. A
   clause that rests on a record prints as `Attested, not judged`: nothing judges what the
   record says. No release of the program that records discharge facts reads such
   a record yet, so the record closes no clause there. A program version without
