@@ -27,8 +27,16 @@ kind of evidence and the facts that the record must show, and no record type.
 | `21-cfr-11` | `written-procedure` | `approved-procedure` | `original`, `approval`, `in_effect` | `11.10(f)`, `11.200(a)`, `11.300(d)` |
 | `21-cfr-820` | `written-procedure` | `approved-procedure` | `original`, `approval`, `in_effect` | `820.10(b)(2)`, `820.10(b)(4)`, `820.45(a)`, `820.45(c)` |
 | `45-cfr-164-subpart-c` | `written-procedure` | `approved-procedure` | `original`, `approval`, `in_effect` | `164.308(a)(1)(i)`, `164.308(a)(1)(ii)(D)`, `164.308(a)(3)(i)`, `164.308(a)(3)(ii)(A)`, `164.308(a)(3)(ii)(B)`, `164.308(a)(3)(ii)(C)`, `164.308(a)(4)(i)`, `164.308(a)(4)(ii)(A)`, `164.308(a)(4)(ii)(B)`, `164.308(a)(4)(ii)(C)`, `164.308(a)(5)(i)`, `164.308(a)(5)(ii)(B)`, `164.308(a)(5)(ii)(C)`, `164.308(a)(5)(ii)(D)`, `164.308(a)(6)(i)`, `164.308(a)(7)(i)`, `164.308(a)(7)(ii)(A)`, `164.308(a)(7)(ii)(B)`, `164.308(a)(7)(ii)(C)`, `164.308(a)(7)(ii)(D)`, `164.310(a)(1)`, `164.310(a)(2)(i)`, `164.310(a)(2)(ii)`, `164.310(a)(2)(iii)`, `164.310(a)(2)(iv)`, `164.310(b)`, `164.310(d)(1)`, `164.310(d)(2)(i)`, `164.310(d)(2)(ii)`, `164.312(a)(1)`, `164.312(a)(2)(ii)`, `164.312(c)(1)`, `164.312(d)` |
+| `45-cfr-164-subpart-c` | `security-controls` | `recovery-drill` | `plan`, `backup_check`, `timed_restore`, `lessons` | `164.308(a)(7)(i)` |
+| `45-cfr-164-subpart-c` | `security-controls` | `recovery-drill` | `backup_check`, `timed_restore` | `164.308(a)(7)(ii)(A)` |
+| `45-cfr-164-subpart-c` | `security-controls` | `recovery-drill` | `plan`, `timed_restore` | `164.308(a)(7)(ii)(B)` |
+| `45-cfr-164-subpart-c` | `security-controls` | `recovery-drill` | `timed_restore`, `lessons` | `164.308(a)(7)(ii)(D)` |
 
 - `written-procedure`: A written procedure answers the clause when its record gives the place of the original, the approval and the date from which it applies. A person reads whether the approval is one, and whether the procedure covers the clause.
+- `recovery-drill`: the kind is declared by spec-objects-operational
+  [FR-012](ix://agent-ix/spec-objects-operational/FR-012). Each such clause also needs
+  `timed_restore`, so that a failed drill never counts. Whether the drill is signed by a
+  trusted key is checked by `quoin recovery-evidence`.
 - A clause on contract terms SHALL NOT name a kind for them. No kind shows terms, so a person reads the contract.
 - `needs` SHALL NOT change what the output accepted before. The producers of its catalog entry stay as they are.
 - A record that shows the facts is evidence that was supplied. Whether what it says is true and enough stays a person's judgment.
