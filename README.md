@@ -637,15 +637,8 @@ force or its style. Every clause was compared with the regulation.
   `repository-record://<commit>/<path>#sha256:<digest>`: the full commit id, the
   path from the root of the repository and the SHA-256 of the file. The record
   states `type: <type>`. An `FR`, `NFR`, `StR` or `ADR` record states no
-  `object`, and neither does a `vulnerability_management_plan`; a record of any
-  other type states `object: <type>` too. Such an output can also accept a
-  customer document: `vulnerability-management-plan` accepts a plan of
-  `spec-objects-security`. The module that declares the type must be installed. A
-  record does not count if it is a placeholder, unfinished, unapproved, rejected,
-  failed, expired, not yet in effect or about another subject; nothing checks this.
-  `security-incident-records` accepts no typed record: an `incident` record can be an
-  ordinary outage. A
-  clause that rests on a record prints as `Attested, not judged`: nothing judges what the
+  `object`; a record of any other type states `object: <type>` too. A clause
+  that rests on it prints as `Attested, not judged`: nothing judges what the
   record says. No release of the program that records discharge facts reads such
   a record yet, so the record closes no clause there. A program version without
   the rule in [Before you install or update](#before-you-install-or-update) can
@@ -702,3 +695,13 @@ the decision record (FR-022-AC-7 and AC-8), and runs the command blocks of this
 page (FR-025). Set `PACKAGE_CONSUMER`, `QUOIN` and
 `QUIRE` to the three programs. The person who releases the module runs it before
 the tag; CI does not run it.
+
+## Typed records that are not accepted yet
+
+No output accepts these typed records of your repository: `vulnerability_management_plan`.
+The authoring skeleton or example of each type is a valid record before you edit it, so
+it could close a clause. Give the customer document that the output names.
+
+The key of each changed set ends in `-data2` because the
+descriptions of its outputs changed: `us-congress/fdca-524b@2026-10-15-data2`, `us-fda/premarket-cybersecurity@2026-02-03-data2`.
+Decisions and evidence recorded for a former key do not carry over.

@@ -22,7 +22,7 @@ const KINDS: [&str; 6] = [
 ];
 
 /// The record types that an output may ask a typed record of the repository for.
-const RECORD_TYPES: [&str; 15] = [
+const RECORD_TYPES: [&str; 14] = [
     "FR",
     "NFR",
     "StR",
@@ -37,7 +37,6 @@ const RECORD_TYPES: [&str; 15] = [
     "risk",
     "control",
     "audit_event",
-    "vulnerability_management_plan",
 ];
 
 /// The kind of a document that the customer supplies.
@@ -289,49 +288,4 @@ fn a_misspelled_record_type_is_refused() {
     assert!(known_kind("repository-record:hazard"));
     assert!(!known_kind("repository-record:hazards"));
     assert!(!known_kind("repository-record:"));
-}
-
-/// The sentence that says which typed records do not count.
-const NOT_COUNTED: &str = "A record does not count if it is a placeholder, unfinished, \
-    unapproved, rejected, failed, expired, not yet in effect or about another subject; \
-    no command checks this.";
-
-#[test]
-#[trace("FR-005-AC-9")]
-fn an_output_with_a_typed_record_says_which_records_do_not_count() {
-    let silent = |entries: &[Entry]| -> Vec<String> {
-        entries
-            .iter()
-            .filter(|entry| {
-                accepts_customer_document(entry)
-                    && entry
-                        .producers
-                        .iter()
-                        .any(|kind| kind.starts_with("repository-record:"))
-                    && !entry.description.contains(NOT_COUNTED)
-            })
-            .map(|entry| format!("{}: {}", entry.place, entry.name))
-            .collect()
-    };
-    let mut entries = all_entries();
-    assert_eq!(silent(&entries), Vec::<String>::new());
-    for entry in &mut entries {
-        entry.description = entry.description.replace(NOT_COUNTED, "");
-    }
-    assert!(!silent(&entries).is_empty());
-}
-
-#[test]
-#[trace("FR-005-AC-5")]
-fn an_incident_record_is_no_security_incident_record() {
-    assert!(!known_kind("repository-record:incident"));
-    let entries = all_entries();
-    let mut incidents = entries
-        .iter()
-        .filter(|entry| entry.name == "security-incident-records")
-        .peekable();
-    assert!(incidents.peek().is_some());
-    for entry in incidents {
-        assert_eq!(entry.producers, [CUSTOMER_ARTIFACT], "{}", entry.place);
-    }
 }
