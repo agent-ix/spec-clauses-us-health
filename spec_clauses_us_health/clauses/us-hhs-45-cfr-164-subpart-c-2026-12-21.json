@@ -645,6 +645,14 @@
         "written-procedure"
       ],
       "needs": {
+        "security-controls": {
+          "recovery-drill": [
+            "plan",
+            "backup_check",
+            "timed_restore",
+            "lessons"
+          ]
+        },
         "written-procedure": {
           "approved-procedure": [
             "original",
@@ -672,6 +680,12 @@
         "written-procedure"
       ],
       "needs": {
+        "security-controls": {
+          "recovery-drill": [
+            "backup_check",
+            "timed_restore"
+          ]
+        },
         "written-procedure": {
           "approved-procedure": [
             "original",
@@ -699,6 +713,12 @@
         "written-procedure"
       ],
       "needs": {
+        "security-controls": {
+          "recovery-drill": [
+            "plan",
+            "timed_restore"
+          ]
+        },
         "written-procedure": {
           "approved-procedure": [
             "original",
@@ -753,6 +773,12 @@
         "written-procedure"
       ],
       "needs": {
+        "security-controls": {
+          "recovery-drill": [
+            "timed_restore",
+            "lessons"
+          ]
+        },
         "written-procedure": {
           "approved-procedure": [
             "original",
