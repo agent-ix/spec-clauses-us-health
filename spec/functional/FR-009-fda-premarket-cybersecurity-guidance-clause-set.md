@@ -19,7 +19,7 @@ section 524B.
 ## Behavior
 
 - The set SHALL use authority `us-fda`, ID `premarket-cybersecurity`, and
-  version `2026-02-03`, matching the date on the current FDA final guidance.
+  version `2026-02-03-data2`, matching the date on the current FDA final guidance.
 - The set SHALL contain exactly the clause IDs and outputs in the FDA
   cybersecurity guidance table in [the master specification](../spec.md).
 - Every clause SHALL have force `recommended` and original concise wording.
@@ -43,7 +43,7 @@ section 524B.
 
 | ID | Criteria | Verification |
 |----|----------|--------------|
-| FR-009-AC-1 | The set identity is exactly `us-fda/premarket-cybersecurity@2026-02-03`, and its source metadata identifies the current FDA guidance and official FDA URL. | Test |
+| FR-009-AC-1 | The set identity is exactly `us-fda/premarket-cybersecurity@2026-02-03-data2`, and its source metadata identifies the current FDA guidance and official FDA URL. | Test |
 | FR-009-AC-2 | The set contains exactly the guidance section IDs in the master specification's guidance table, including `VII.C.1`, `VII.C.2`, and `VII.C.3`. | Test |
 | FR-009-AC-3 | Every clause is recommended and names at least one output declared with the catalog definition. | Test |
 | FR-009-AC-4 | The section VII.C clauses bind for `cyber_device=yes`, are not binding for `no`, and remain unresolved when the value is absent; general recommendation clauses remain applicable. | Test |

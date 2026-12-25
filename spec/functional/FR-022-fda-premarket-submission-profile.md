@@ -21,7 +21,7 @@ documents the package consumer generates. It covers
 every clause of the FDA
 device-software guidance set (`us-fda/premarket-device-software@2023-06-14`)
 and the FDA premarket cybersecurity guidance set
-(`us-fda/premarket-cybersecurity@2026-02-03`). The same submission profile
+(`us-fda/premarket-cybersecurity@2026-02-03-data2`). The same submission profile
 also includes the section 524B cyber-device clauses and their mapped outputs.
 
 The profile carries clause ids only. Which sections apply is decided by the
@@ -31,7 +31,7 @@ through the package consumer's evaluation, never by the profile.
 ## Behavior
 
 - The profile SHALL name every clause of the two FDA guidance sets and the
-  `us-congress/fdca-524b@2026-10-15` set in exactly one section per set.
+  `us-congress/fdca-524b@2026-10-15-data2` set in exactly one section per set.
 - The profile SHALL NOT name a clause a referenced set does not declare.
 - A clause whose applicability requires `documentation_level` `enhanced` SHALL be the only clause of its section, so that a `basic` submission reports no gap for it.
 - Where no generated document answers a clause, or answers only part of it, the section SHALL name the part the manufacturer supplies as `clientProvided`, in this module's own words.

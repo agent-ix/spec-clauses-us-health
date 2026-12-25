@@ -3,7 +3,7 @@
   "authority": "us-fda",
   "id": "premarket-cybersecurity",
   "title": "Cybersecurity in Medical Devices: Quality Management System Considerations and Content of Premarket Submissions",
-  "version": "2026-02-03",
+  "version": "2026-02-03-data2",
   "rights": {
     "structure": "citation_only",
     "text": "original",
@@ -54,7 +54,7 @@
     },
     "vulnerability-management-plan": {
       "kind": "document",
-      "description": "Customer-provided postmarket vulnerability monitoring, patching, and coordinated vulnerability disclosure plan; no toolchain producer.",
+      "description": "Customer-provided postmarket vulnerability monitoring, patching, and coordinated vulnerability disclosure plan; no toolchain producer. A typed `vulnerability_management_plan` record is not accepted yet.",
       "producers": ["customer-artifact"]
     }
   },

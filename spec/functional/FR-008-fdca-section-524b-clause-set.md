@@ -19,7 +19,7 @@ whether the statutory definition is met.
 ## Behavior
 
 - The set SHALL use authority `us-congress`, ID `fdca-524b`, and version
-  `2026-10-15`, matching the official US Code text in effect through Public Law
+  `2026-10-15-data2`, matching the official US Code text in effect through Public Law
   119-124.
 - The set SHALL contain exactly the clause IDs and outputs in the Section 524B
   table in [the master specification](../spec.md).
@@ -49,7 +49,7 @@ whether the statutory definition is met.
 
 | ID | Criteria | Verification |
 |----|----------|--------------|
-| FR-008-AC-1 | The set identity and source metadata identify 21 U.S.C. § 360n-2, with version `2026-10-15` and the official US Code URL. | Test |
+| FR-008-AC-1 | The set identity and source metadata identify 21 U.S.C. § 360n-2, with version `2026-10-15-data2` and the official US Code URL. | Test |
 | FR-008-AC-2 | The set contains exactly `524B(a)`, `524B(b)(1)`, `524B(b)(2)`, `524B(b)(2)(A)`, `524B(b)(2)(B)`, `524B(b)(3)`, and `524B(b)(4)`. | Test |
 | FR-008-AC-3 | With `cyber_device=yes`, every listed clause except `524B(b)(4)` is binding; with `no`, every listed clause is not binding; with no value, every listed clause is unresolved. With `cyber_device=yes`, `524B(b)(4)` is not binding for `additional_cybersecurity_regulation=none_issued`, binding for `issued`, and unresolved when the value is absent. With `cyber_device` absent, `524B(b)(4)` is not binding for `additional_cybersecurity_regulation=none_issued` and the other clauses stay unresolved. | Test |
 | FR-008-AC-4 | Every clause is mandatory, names at least one declared output, and conforms to the existing clause-set schema. | Test |

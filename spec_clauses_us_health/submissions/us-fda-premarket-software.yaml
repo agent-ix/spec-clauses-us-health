@@ -106,13 +106,13 @@ sections:
   - id: CYB-1
     title: Threat model
     clauses:
-      - set: {authority: us-fda, id: premarket-cybersecurity, version: "2026-02-03"}
+      - set: {authority: us-fda, id: premarket-cybersecurity, version: "2026-02-03-data2"}
         ids: [V.A.1]
     documents: [threat-model]
   - id: CYB-2
     title: Cybersecurity risk assessment
     clauses:
-      - set: {authority: us-fda, id: premarket-cybersecurity, version: "2026-02-03"}
+      - set: {authority: us-fda, id: premarket-cybersecurity, version: "2026-02-03-data2"}
         ids: [V.A.2]
     documents: [threat-model, risk-management, cybersecurity-risk-assessment]
     clientProvided:
@@ -125,7 +125,7 @@ sections:
   - id: CYB-2-processes
     title: Cybersecurity processes
     clauses:
-      - set: {authority: us-fda, id: premarket-cybersecurity, version: "2026-02-03"}
+      - set: {authority: us-fda, id: premarket-cybersecurity, version: "2026-02-03-data2"}
         ids: [VII.C.2]
     documents: [cybersecurity-risk-assessment]
     clientProvided:
@@ -137,37 +137,37 @@ sections:
   - id: CYB-3
     title: Software bill of materials
     clauses:
-      - set: {authority: us-fda, id: premarket-cybersecurity, version: "2026-02-03"}
+      - set: {authority: us-fda, id: premarket-cybersecurity, version: "2026-02-03-data2"}
         ids: [V.A.4, VII.C.3]
     documents: [soup]
   - id: CYB-4
     title: Unresolved anomalies and vulnerabilities
     clauses:
-      - set: {authority: us-fda, id: premarket-cybersecurity, version: "2026-02-03"}
+      - set: {authority: us-fda, id: premarket-cybersecurity, version: "2026-02-03-data2"}
         ids: [V.A.5]
     documents: [anomalies]
   - id: CYB-5
     title: Security architecture views
     clauses:
-      - set: {authority: us-fda, id: premarket-cybersecurity, version: "2026-02-03"}
+      - set: {authority: us-fda, id: premarket-cybersecurity, version: "2026-02-03-data2"}
         ids: [V.B.2]
     documents: [architecture, threat-model]
   - id: CYB-6
     title: Cybersecurity testing
     clauses:
-      - set: {authority: us-fda, id: premarket-cybersecurity, version: "2026-02-03"}
+      - set: {authority: us-fda, id: premarket-cybersecurity, version: "2026-02-03-data2"}
         ids: [V.C]
     documents: [verification-report]
   - id: CYB-7
     title: Postmarket vulnerability management plan
     clauses:
-      - set: {authority: us-fda, id: premarket-cybersecurity, version: "2026-02-03"}
+      - set: {authority: us-fda, id: premarket-cybersecurity, version: "2026-02-03-data2"}
         ids: [VI.B, VII.C.1]
     documents: [vulnerability-management-plan]
   - id: 524B(a)
     title: Premarket cybersecurity information
     clauses:
-      - set: {authority: us-congress, id: fdca-524b, version: "2026-10-15"}
+      - set: {authority: us-congress, id: fdca-524b, version: "2026-10-15-data2"}
         ids: [524B(a)]
     documents: [threat-model, risk-management, cybersecurity-risk-assessment, soup]
     clientProvided:
@@ -178,7 +178,7 @@ sections:
   - id: 524B(b)(1)
     title: Postmarket vulnerability management
     clauses:
-      - set: {authority: us-congress, id: fdca-524b, version: "2026-10-15"}
+      - set: {authority: us-congress, id: fdca-524b, version: "2026-10-15-data2"}
         ids: [524B(b)(1)]
     documents: [vulnerability-management-plan, anomalies]
     clientProvided:
@@ -189,7 +189,7 @@ sections:
   - id: 524B(b)(2)
     title: Cybersecurity processes and procedures
     clauses:
-      - set: {authority: us-congress, id: fdca-524b, version: "2026-10-15"}
+      - set: {authority: us-congress, id: fdca-524b, version: "2026-10-15-data2"}
         ids: [524B(b)(2)]
     documents: [vulnerability-management-plan, risk-management, cybersecurity-risk-assessment]
     clientProvided:
@@ -200,19 +200,19 @@ sections:
   - id: 524B(b)(2)(A)
     title: Regular-cycle cybersecurity updates
     clauses:
-      - set: {authority: us-congress, id: fdca-524b, version: "2026-10-15"}
+      - set: {authority: us-congress, id: fdca-524b, version: "2026-10-15-data2"}
         ids: [524B(b)(2)(A)]
     documents: [vulnerability-management-plan, risk-management, cybersecurity-risk-assessment]
   - id: 524B(b)(2)(B)
     title: Critical-vulnerability updates
     clauses:
-      - set: {authority: us-congress, id: fdca-524b, version: "2026-10-15"}
+      - set: {authority: us-congress, id: fdca-524b, version: "2026-10-15-data2"}
         ids: [524B(b)(2)(B)]
     documents: [vulnerability-management-plan, risk-management, cybersecurity-risk-assessment, anomalies]
   - id: 524B(b)(3)
     title: Software bill of materials
     clauses:
-      - set: {authority: us-congress, id: fdca-524b, version: "2026-10-15"}
+      - set: {authority: us-congress, id: fdca-524b, version: "2026-10-15-data2"}
         ids: [524B(b)(3)]
     documents: [soup]
     clientProvided:
@@ -223,7 +223,7 @@ sections:
   - id: 524B(b)(4)
     title: Additional cybersecurity requirements
     clauses:
-      - set: {authority: us-congress, id: fdca-524b, version: "2026-10-15"}
+      - set: {authority: us-congress, id: fdca-524b, version: "2026-10-15-data2"}
         ids: [524B(b)(4)]
     clientProvided:
       - id: additional-cybersecurity-requirements

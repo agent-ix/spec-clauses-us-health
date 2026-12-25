@@ -94,6 +94,30 @@ Catalog; `README, You supply` is that column of the tables in `README.md`.
 | `vulnerability-management-plan` | Customer-provided postmarket vulnerability monitoring, patching, and coordinated vulnerability disclosure plan | catalog |
 | `written-procedure` | Customer-owned written procedure | catalog |
 
+### Record Types Not Accepted
+
+A producer entry names a record type and no condition on the record. The module
+that declares each type below ships an authoring skeleton or example that is
+already a valid record. Without an edit it would close a clause.
+
+| Record type | Module that declares it |
+|---|---|
+| `vulnerability_management_plan` | `spec-objects-security` |
+
+- No output SHALL list `repository-record:<type>` for a type of this table, and the
+  description of an output that such a record could show SHALL say that the record
+  is not accepted yet.
+- A type leaves this table when the unedited skeleton and example of its module
+  fail validation of the type, a filled record passes it when the file is
+  validated alone, and this module requires that version of the declaring module.
+
+The table does not hold every type with this defect. The unedited skeletons of
+these accepted types are also valid records:
+`FR`, `NFR`, `StR`, `ADR`, `part`, `port`, `connection`, `allocation`,
+`hazard`, `failure_mode`, `threat`, `risk`, `control` and `audit_event`.
+Outputs still list them. Until the program that reads a record refuses an
+unedited skeleton, a person must check each cited record of these types.
+
 ## Acceptance Criteria
 
 | ID | Criteria | Verification |
@@ -106,6 +130,7 @@ Catalog; `README, You supply` is that column of the tables in `README.md`.
 | FR-005-AC-6 | Each set's catalog entry for an output in the "US Output Producers" table carries the `producers` that table lists. | Test |
 | FR-005-AC-7 | Every expected output of every clause, and every catalog entry in `spec/spec.md` whether or not a set uses it, lists at least one producer or states a reason after `No accepted evidence:`; no entry does both. | Test |
 | FR-005-AC-8 | The outputs that list `customer-artifact` in the sets or in `spec/spec.md` are exactly those of the Customer Documents table, and each quoted text stands where the row says; a copy of the data that adds the kind to any other output fails. | Test |
+| FR-005-AC-9 | For each type of the Record Types Not Accepted table, no output of any clause set lists the type, so neither its skeleton nor a filled record is evidence, while the customer document still is; the check reports a copy in which an output lists it. | Test |
 
 ## Dependencies
 
