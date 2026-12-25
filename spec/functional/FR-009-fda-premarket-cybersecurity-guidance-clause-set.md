@@ -19,7 +19,7 @@ section 524B.
 ## Behavior
 
 - The set SHALL use authority `us-fda`, ID `premarket-cybersecurity`, and
-  version `2026-02-03`, matching the date on the current FDA final guidance.
+  version `2026-02-03-data2`, matching the date on the current FDA final guidance.
 - The set SHALL contain exactly the clause IDs and outputs in the FDA
   cybersecurity guidance table in [the master specification](../spec.md).
 - Every clause SHALL have force `recommended` and original concise wording.
