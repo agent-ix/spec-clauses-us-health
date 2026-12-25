@@ -695,3 +695,20 @@ the decision record (FR-022-AC-7 and AC-8), and runs the command blocks of this
 page (FR-025). Set `PACKAGE_CONSUMER`, `QUOIN` and
 `QUIRE` to the three programs. The person who releases the module runs it before
 the tag; CI does not run it.
+
+## Typed records that are not accepted yet
+
+No output accepts these typed records of your repository: `vulnerability_management_plan`.
+The authoring skeleton or example of each type is a valid record before you edit it, so
+it could close a clause. Give the customer document that the output names.
+
+Outputs still accept these other types, and their authoring skeletons are valid records
+before you edit them too: `FR`, `NFR`, `StR`, `ADR`, `part`, `port`, `connection`,
+`allocation`, `hazard`, `failure_mode`, `threat`, `risk`, `control` and `audit_event`.
+The pack does not refuse such a record. Until the program that reads it refuses an
+unedited skeleton, a person must check that each record you cite is filled in and is
+about your product.
+
+The key of each changed set ends in `-data2` because the
+descriptions of its outputs changed: `us-congress/fdca-524b@2026-10-15-data2`, `us-fda/premarket-cybersecurity@2026-02-03-data2`.
+Decisions and evidence recorded for a former key do not carry over.

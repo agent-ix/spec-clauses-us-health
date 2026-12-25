@@ -148,7 +148,7 @@ paragraph for handwritten signatures. The list above contains 28 clause IDs.
 
 ### Section 524B Clause Table
 
-The set identity is `us-congress/fdca-524b@2026-10-15`, matching the US Code
+The set identity is `us-congress/fdca-524b@2026-10-15-data2`, matching the US Code
 source text in effect through Public Law 119-124 (October 15, 2026). Clause
 summaries use original wording. The user supplies `cyber_device` as `yes` or
 `no`, recording an assessment of the definition in 21 U.S.C. § 360n-2(c); the
@@ -175,7 +175,7 @@ is absent. The pack never derives this value.
 
 ### FDA Premarket Cybersecurity Guidance Clause Table
 
-The set identity is `us-fda/premarket-cybersecurity@2026-02-03`, matching the
+The set identity is `us-fda/premarket-cybersecurity@2026-02-03-data2`, matching the
 date on the FDA's current final guidance PDF. Its general recommendation clauses
 have force `recommended` and always apply. The section VII clauses are
 recommended and apply only when `cyber_device=yes`. For guidance applicability,
@@ -482,7 +482,7 @@ does not claim cross-repository enforcement.
 | `security-architecture-views` | `record` | Security-relevant data-flow findings reported by `quire relations --flow` over `spec-objects-security` trust boundaries; the architecture views document itself is customer-provided. No accepted evidence: the customer's document alone does not show the result of the data-flow check, and this set names no evidence record kind for that result yet. |
 | `vulnerability-assessment` | `record` | Unresolved anomalies reported by the package consumer's `anomaly report` and vulnerability findings recorded with `quoin evidence record --adapter osv-scanner`; the assessment of each is authored by a person. |
 | `cybersecurity-test-results` | `record` | Security test runs recorded with `quoin evidence record` using the `sarif`, `osv-scanner`, `cargo-deny`, or `junit` adapter; dynamic and penetration test results are customer-supplied. |
-| `vulnerability-management-plan` | `document` | Customer-provided postmarket vulnerability monitoring, patching, and coordinated vulnerability disclosure plan; no toolchain producer. |
+| `vulnerability-management-plan` | `document` | Customer-provided postmarket vulnerability monitoring, patching, and coordinated vulnerability disclosure plan; no toolchain producer. A typed `vulnerability_management_plan` record is not accepted yet. |
 | `sbom` | `record` | CycloneDX or SPDX SBOM recorded with `quoin evidence record --adapter sbom`, with component support status and end-of-support dates from the package consumer's `soup report`. The customer generates the SBOM, for example with Syft run through the engineering-assurance `producer-execute` command. |
 | `additional-cybersecurity-requirement-records` | `document` | Customer-provided evidence of compliance with cybersecurity requirements FDA establishes by regulation under 524B(b)(4); no toolchain producer. |
 | `device-identification-record` | `record` | Customer-provided device identity and UDI assignment records; no toolchain producer. |

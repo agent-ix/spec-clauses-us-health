@@ -79,7 +79,7 @@ fn the_fda_package_maps_each_section_524b_clause_once() {
             "spec_clauses_us_health/submissions/us-fda-premarket-software.yaml",
             "us-congress",
             "fdca-524b",
-            "2026-10-15",
+            "2026-10-15-data2",
         ),
         declared_ids("spec_clauses_us_health/clauses/us-congress-fdca-524b-2026-10-15.json"),
         "FDCA 524B",
@@ -159,7 +159,7 @@ fn the_fda_profile_retains_both_original_set_versions_and_clause_coverage() {
         (
             "us-fda",
             "premarket-cybersecurity",
-            "2026-02-03",
+            "2026-02-03-data2",
             "spec_clauses_us_health/clauses/us-fda-premarket-cybersecurity-2026-02-03.json",
         ),
     ] {
