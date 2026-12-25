@@ -164,6 +164,15 @@
         "written-procedure",
         "traceability-records"
       ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      },
       "applicability": {
         "op": "eq",
         "dimension": "qmsr_traceability_applicability",
@@ -202,6 +211,15 @@
         "written-procedure",
         "advisory-notice-records"
       ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      },
       "applicability": {
         "op": "eq",
         "dimension": "qmsr_advisory_notice_applicability",
@@ -320,7 +338,16 @@
       "expectedOutputs": [
         "written-procedure",
         "labeling-inspection-records"
-      ]
+      ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      }
     },
     {
       "id": "820.45(b)",
@@ -354,7 +381,16 @@
       "expectedOutputs": [
         "written-procedure",
         "labeling-inspection-records"
-      ]
+      ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      }
     }
   ]
 }

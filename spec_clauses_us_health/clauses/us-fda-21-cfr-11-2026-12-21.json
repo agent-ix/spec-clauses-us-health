@@ -393,6 +393,15 @@
         "system-validation",
         "written-procedure"
       ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      },
       "applicability": {
         "op": "any",
         "terms": [
@@ -847,6 +856,15 @@
         "access-control",
         "written-procedure"
       ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      },
       "applicability": {
         "op": "all",
         "terms": [
@@ -1015,6 +1033,15 @@
         "access-control",
         "written-procedure"
       ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      },
       "applicability": {
         "op": "all",
         "terms": [
