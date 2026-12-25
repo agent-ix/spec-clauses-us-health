@@ -22,7 +22,7 @@ const KINDS: [&str; 6] = [
 ];
 
 /// The record types that an output may ask a typed record of the repository for.
-const RECORD_TYPES: [&str; 14] = [
+const RECORD_TYPES: [&str; 16] = [
     "FR",
     "NFR",
     "StR",
@@ -37,6 +37,8 @@ const RECORD_TYPES: [&str; 14] = [
     "risk",
     "control",
     "audit_event",
+    "incident",
+    "vulnerability_management_plan",
 ];
 
 /// The kind of a document that the customer supplies.

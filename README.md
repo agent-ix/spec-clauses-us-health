@@ -637,8 +637,12 @@ force or its style. Every clause was compared with the regulation.
   `repository-record://<commit>/<path>#sha256:<digest>`: the full commit id, the
   path from the root of the repository and the SHA-256 of the file. The record
   states `type: <type>`. An `FR`, `NFR`, `StR` or `ADR` record states no
-  `object`; a record of any other type states `object: <type>` too. A clause
-  that rests on it prints as `Attested, not judged`: nothing judges what the
+  `object`, and neither does a `vulnerability_management_plan`; a record of any
+  other type states `object: <type>` too. Such an output can also accept a
+  customer document: `security-incident-records` accepts an `incident` record of
+  `spec-objects-operational`, and `vulnerability-management-plan` a plan of
+  `spec-objects-security`. The module that declares the type must be installed. A
+  clause that rests on a record prints as `Attested, not judged`: nothing judges what the
   record says. No release of the program that records discharge facts reads such
   a record yet, so the record closes no clause there. A program version without
   the rule in [Before you install or update](#before-you-install-or-update) can

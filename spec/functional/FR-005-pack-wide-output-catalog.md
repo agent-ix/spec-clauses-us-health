@@ -54,6 +54,10 @@ outside this requirement's enforceable scope.
 - An output whose proof is a typed record of the repository SHALL list
   `repository-record:<type>` for each record type that the "US Output Producers"
   table gives. A record of one type does not stand for another.
+- An output that a customer document proves MAY also list
+  `repository-record:<type>`, where the record type has a place for what the
+  description names. The customer then gives either one, and neither is judged.
+  The entry of the output in the "US Output Producers" table names both.
 - An output SHALL list `customer-artifact` exactly when the Customer Documents
   table names it. A change to that table is a decision that a reviewer checks
   against the quoted text.
@@ -102,7 +106,7 @@ Catalog; `README, You supply` is that column of the tables in `README.md`.
 | FR-005-AC-2 | A test over every US set in this repository fails when two declarations of one output name differ in kind or description. | Test |
 | FR-005-AC-3 | A fixture US set that reuses a catalog name with its declared kind and description passes the catalog test. | Test |
 | FR-005-AC-4 | The module schema defines no pack-level output catalog field. | Test |
-| FR-005-AC-5 | Every kind in the US Output Producers table and in the `producers` of every set is one of `run`, `scan`, `mock-inspection`, `analysis-report`, `scenario`, `customer-artifact`, or `repository-record:<type>` with `<type>` one of `FR`, `NFR`, `StR`, `part`, `port`, `connection`, `allocation`, `ADR`, `hazard`, `failure_mode`, `threat`, `risk`, `control`, `audit_event`; a misspelled kind or type fails even when the table and the sets agree on it. | Test |
+| FR-005-AC-5 | Every kind in the US Output Producers table and in the `producers` of every set is one of `run`, `scan`, `mock-inspection`, `analysis-report`, `scenario`, `customer-artifact`, or `repository-record:<type>` with `<type>` one of `FR`, `NFR`, `StR`, `part`, `port`, `connection`, `allocation`, `ADR`, `hazard`, `failure_mode`, `threat`, `risk`, `control`, `audit_event`, `incident`, `vulnerability_management_plan`; a misspelled kind or type fails even when the table and the sets agree on it. | Test |
 | FR-005-AC-6 | Each set's catalog entry for an output in the "US Output Producers" table carries the `producers` that table lists. | Test |
 | FR-005-AC-7 | Every expected output of every clause, and every catalog entry in `spec/spec.md` whether or not a set uses it, lists at least one producer or states a reason after `No accepted evidence:`; no entry does both. | Test |
 | FR-005-AC-8 | The outputs that list `customer-artifact` in the sets or in `spec/spec.md` are exactly those of the Customer Documents table, and each quoted text stands where the row says; a copy of the data that adds the kind to any other output fails. | Test |

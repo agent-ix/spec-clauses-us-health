@@ -530,9 +530,9 @@ analysis-report, scenario, experiment or operational record. An output without
 | `written-procedure` | `customer-artifact` | Procedure or record that the customer owns and supplies; no command makes it. |
 | `training-record` | `customer-artifact` | Procedure or record that the customer owns and supplies; no command makes it. |
 | `ephi-access-control` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
-| `security-incident-records` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
+| `security-incident-records` | `customer-artifact`, `repository-record:incident` | Document or record that the customer supplies; no command makes it. A typed record of the repository may stand for it; its content is not judged. |
 | `security-risk-assessment` | `customer-artifact` | `customer-artifact` stands for the document the customer supplies; the package consumer's `generate --doc cybersecurity-risk-assessment` also renders it from the customer's records. |
-| `vulnerability-management-plan` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
+| `vulnerability-management-plan` | `customer-artifact`, `repository-record:vulnerability_management_plan` | Document or record that the customer supplies; no command makes it. A typed record of the repository may stand for it; its content is not judged. |
 | `additional-cybersecurity-requirement-records` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
 | `quality-management-system-documentation` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
 | `device-identification-record` | `customer-artifact` | Document or record that the customer supplies; no command makes it. |
