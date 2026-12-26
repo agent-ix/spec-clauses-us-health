@@ -8,13 +8,12 @@
 mod support;
 
 use std::collections::BTreeSet;
-use std::env;
 use std::fs;
-use std::path::PathBuf;
 
+use agent_ix_clause_pack_test_support::{ClauseIndex, ClauseRef};
 use ix_trace_rs::trace;
 use serde_json::{Value, json};
-use support::{clause_set_files, fixtures, package, root};
+use support::{clause_set_files, fixtures, module_named, package};
 
 /// The number of workbook rows in scope, counted in the NIST workbook.
 const ROWS: usize = 274;
@@ -57,22 +56,10 @@ fn records(set: &Value) -> Vec<Value> {
     set["cprtCrosswalks"].as_array().expect("records").clone()
 }
 
-/// The control IDs of `nist/sp800-53@5.2.0` in the installed security module.
-fn catalog() -> BTreeSet<String> {
-    let modules = env::var_os("MODULES_DIR").map_or_else(
-        || root().join("tools/node_modules/@agent-ix"),
-        PathBuf::from,
-    );
-    let path = modules.join("spec-objects-security/clauses/nist-sp800-53-5.2.0.json");
-    let text = fs::read_to_string(&path)
-        .unwrap_or_else(|e| panic!("{}: {e}; run `make modules`", path.display()));
-    let set: Value = serde_json::from_str(&text).expect("NIST catalog JSON");
-    set["clauses"]
-        .as_array()
-        .expect("controls")
-        .iter()
-        .map(|control| control["id"].as_str().expect("control ID").to_owned())
-        .collect()
+/// The clause sets in the installed security module.
+fn catalog() -> ClauseIndex {
+    ClauseIndex::load(&[module_named("spec-objects-security")])
+        .unwrap_or_else(|problems| panic!("{problems}"))
 }
 
 /// `control` without the leading zeroes of its numbers: `AC-02(01)` is
@@ -105,12 +92,11 @@ fn label(record: &Value) -> String {
 }
 
 /// Why the target of `record` is no control of the pinned catalog.
-fn target_error(record: &Value, catalog: &BTreeSet<String>) -> Option<String> {
+fn target_error(record: &Value, catalog: &ClauseIndex) -> Option<String> {
     let set = json!({"authority": "nist", "id": "sp800-53", "version": "5.2.0"});
     let known = record["target"]["set"] == set
-        && record["target"]["clause"]
-            .as_str()
-            .is_some_and(|control| catalog.contains(control));
+        && ClauseRef::from_json(&record["target"])
+            .is_some_and(|target| catalog.resolve(&target).is_ok());
     (!known).then(|| format!("{}: no such control in the catalog", label(record)))
 }
 
