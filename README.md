@@ -242,36 +242,36 @@ JSON
 - Evaluated as of: 2026-11-14T00:00:00Z
 - State of the controls: no evidence run is recorded. A reassessment of a control is not counted.
 
-| Req# | Applicability | Compliance | Evidence | Tailoring Description | Tailoring Rationale |
-| --- | --- | --- | --- | --- | --- |
-| 11.10\(a\) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - |
-| 11.10\(b\) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - |
-| 11.10\(c\) | Applicable | Tailored | - | temporary\_exception \(approval evidence/approval.json\) | Audit trail export is delivered next quarter. |
-| 11.10\(d\) | Applicable | Attested, not judged | evidence://customer-artifacts/access-settings \(not judged: evidence://customer-artifacts/access-settings: the record exists, and its content is not judged\) | - | - |
-| 11.10\(e\) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - |
-| 11.10\(f\) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - |
-| 11.10\(g\) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - |
-| 11.10\(h\) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - |
-| 11.10\(i\) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - |
-| 11.10\(j\) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - |
-| 11.10\(k\) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - |
-| 11.30 | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
-| 11.50\(a\) | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
-| 11.50\(a\)-handwritten | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
-| 11.50\(b\) | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
-| 11.50\(b\)-handwritten | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
-| 11.70 | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
-| 11.70-handwritten | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
-| 11.100\(a\) | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
-| 11.100\(b\) | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
-| 11.100\(c\) | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
-| 11.200\(a\) | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
-| 11.200\(b\) | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
-| 11.300\(a\) | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
-| 11.300\(b\) | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
-| 11.300\(c\) | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
-| 11.300\(d\) | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
-| 11.300\(e\) | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
+| Req# | Applicability | Compliance | Evidence | Tailoring Description | Tailoring Rationale | Owner |
+| --- | --- | --- | --- | --- | --- | --- |
+| 11.10(a) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - | no owner |
+| 11.10(b) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - | no owner |
+| 11.10(c) | Applicable | Tailored | - | temporary_exception (approval evidence/approval.json) | Audit trail export is delivered next quarter. | - |
+| 11.10(d) | Applicable | Attested, not judged | evidence://customer-artifacts/access-settings (not judged: evidence://customer-artifacts/access-settings: the record exists, and its content is not judged) | - | - | - |
+| 11.10(e) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - | no owner |
+| 11.10(f) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - | no owner |
+| 11.10(g) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - | no owner |
+| 11.10(h) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - | no owner |
+| 11.10(i) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - | no owner |
+| 11.10(j) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - | no owner |
+| 11.10(k) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - | no owner |
+| 11.30 | Not applicable | Not applicable | - | Not applicable per binding derivation | system_type is "closed" | - |
+| 11.50(a) | Not applicable | Not applicable | - | Not applicable per binding derivation | electronic_signatures is "not_used" | - |
+| 11.50(a)-handwritten | Not applicable | Not applicable | - | Not applicable per binding derivation | handwritten_signatures_on_electronic_records is "not_used" | - |
+| 11.50(b) | Not applicable | Not applicable | - | Not applicable per binding derivation | electronic_signatures is "not_used" | - |
+| 11.50(b)-handwritten | Not applicable | Not applicable | - | Not applicable per binding derivation | handwritten_signatures_on_electronic_records is "not_used" | - |
+| 11.70 | Not applicable | Not applicable | - | Not applicable per binding derivation | electronic_signatures is "not_used" | - |
+| 11.70-handwritten | Not applicable | Not applicable | - | Not applicable per binding derivation | handwritten_signatures_on_electronic_records is "not_used" | - |
+| 11.100(a) | Not applicable | Not applicable | - | Not applicable per binding derivation | electronic_signatures is "not_used" | - |
+| 11.100(b) | Not applicable | Not applicable | - | Not applicable per binding derivation | electronic_signatures is "not_used" | - |
+| 11.100(c) | Not applicable | Not applicable | - | Not applicable per binding derivation | electronic_signatures is "not_used" | - |
+| 11.200(a) | Not applicable | Not applicable | - | Not applicable per binding derivation | electronic_signatures is "not_used" | - |
+| 11.200(b) | Not applicable | Not applicable | - | Not applicable per binding derivation | electronic_signatures is "not_used" | - |
+| 11.300(a) | Not applicable | Not applicable | - | Not applicable per binding derivation | electronic_signatures is "not_used" | - |
+| 11.300(b) | Not applicable | Not applicable | - | Not applicable per binding derivation | electronic_signatures is "not_used" | - |
+| 11.300(c) | Not applicable | Not applicable | - | Not applicable per binding derivation | electronic_signatures is "not_used" | - |
+| 11.300(d) | Not applicable | Not applicable | - | Not applicable per binding derivation | electronic_signatures is "not_used" | - |
+| 11.300(e) | Not applicable | Not applicable | - | Not applicable per binding derivation | electronic_signatures is "not_used" | - |
 
 
 ## Related clauses
