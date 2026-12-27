@@ -60,7 +60,7 @@ its own evidence.
   matrix in the submission packages they generate, show a clause as "Compliant"
   when one record fits one of its outputs.
 - **Quoin 0.47.0 and later do not evaluate the matrix.** The package consumer
-  evaluates it, and applies the rule from the first release after 0.2.0.
+  evaluates it, and applies the rule from release 0.3.0 onward.
 
 With an older version, one customer document can show these clauses as
 "Compliant" although evidence is missing:
@@ -87,7 +87,7 @@ quoin module install github:agent-ix/spec-clauses-us-health//spec_clauses_us_hea
 
 `us-fda-premarket-software` now names documents that the package consumer renders
 from your records, where version 0.4.0 asked you to supply your own. It needs
-the first package consumer release after 0.2.0. The
+package consumer release 0.3.0 or later. The
 `configuration_management_plan` record needs `spec-objects-safety` 0.12.0 or
 later. Package consumer 0.2.0 and earlier and Quoin refuse the whole profile and
 write nothing.
@@ -153,10 +153,9 @@ cargo install --git https://github.com/agent-ix/engineering-assurance \
 
 The pack needs three programs: [Quoin](https://github.com/agent-ix/quoin) to
 install the module and record evidence, Quire to evaluate a clause set, and the
-package consumer to record discharge facts and render the matrix. This page is
-run against Quoin 0.53.0, Quire 0.58.0 and the package consumer at its first
-release after 0.2.0; 0.2.0 does not print the states shown here. It is not
-public: set `PACKAGE_CONSUMER` to the path of its program.
+package consumer to record discharge facts and render the matrix. Use Quoin
+0.54.0, Quire CLI 0.60.0 and package consumer 0.3.0. Set `PACKAGE_CONSUMER` to
+the path of the private consumer executable.
 
 1. Declare your context, for example `system_type=closed`. Applicability is
    computed from context you supply. The pack never guesses it, and a clause
@@ -243,36 +242,36 @@ JSON
 - Evaluated as of: 2026-11-14T00:00:00Z
 - State of the controls: no evidence run is recorded. A reassessment of a control is not counted.
 
-| Req# | Applicability | Compliance | Evidence | Tailoring Description | Tailoring Rationale |
-| --- | --- | --- | --- | --- | --- |
-| 11.10\(a\) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - |
-| 11.10\(b\) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - |
-| 11.10\(c\) | Applicable | Tailored | - | temporary\_exception \(approval evidence/approval.json\) | Audit trail export is delivered next quarter. |
-| 11.10\(d\) | Applicable | Attested, not judged | evidence://customer-artifacts/access-settings \(not judged: evidence://customer-artifacts/access-settings: the record exists, and its content is not judged\) | - | - |
-| 11.10\(e\) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - |
-| 11.10\(f\) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - |
-| 11.10\(g\) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - |
-| 11.10\(h\) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - |
-| 11.10\(i\) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - |
-| 11.10\(j\) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - |
-| 11.10\(k\) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - |
-| 11.30 | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
-| 11.50\(a\) | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
-| 11.50\(a\)-handwritten | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
-| 11.50\(b\) | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
-| 11.50\(b\)-handwritten | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
-| 11.70 | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
-| 11.70-handwritten | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
-| 11.100\(a\) | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
-| 11.100\(b\) | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
-| 11.100\(c\) | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
-| 11.200\(a\) | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
-| 11.200\(b\) | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
-| 11.300\(a\) | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
-| 11.300\(b\) | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
-| 11.300\(c\) | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
-| 11.300\(d\) | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
-| 11.300\(e\) | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
+| Req# | Applicability | Compliance | Evidence | Tailoring Description | Tailoring Rationale | Owner |
+| --- | --- | --- | --- | --- | --- | --- |
+| 11.10(a) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - | no owner |
+| 11.10(b) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - | no owner |
+| 11.10(c) | Applicable | Tailored | - | temporary_exception (approval evidence/approval.json) | Audit trail export is delivered next quarter. | - |
+| 11.10(d) | Applicable | Attested, not judged | evidence://customer-artifacts/access-settings (not judged: evidence://customer-artifacts/access-settings: the record exists, and its content is not judged) | - | - | - |
+| 11.10(e) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - | no owner |
+| 11.10(f) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - | no owner |
+| 11.10(g) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - | no owner |
+| 11.10(h) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - | no owner |
+| 11.10(i) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - | no owner |
+| 11.10(j) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - | no owner |
+| 11.10(k) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - | no owner |
+| 11.30 | Not applicable | Not applicable | - | Not applicable per binding derivation | system_type is "closed" | - |
+| 11.50(a) | Not applicable | Not applicable | - | Not applicable per binding derivation | electronic_signatures is "not_used" | - |
+| 11.50(a)-handwritten | Not applicable | Not applicable | - | Not applicable per binding derivation | handwritten_signatures_on_electronic_records is "not_used" | - |
+| 11.50(b) | Not applicable | Not applicable | - | Not applicable per binding derivation | electronic_signatures is "not_used" | - |
+| 11.50(b)-handwritten | Not applicable | Not applicable | - | Not applicable per binding derivation | handwritten_signatures_on_electronic_records is "not_used" | - |
+| 11.70 | Not applicable | Not applicable | - | Not applicable per binding derivation | electronic_signatures is "not_used" | - |
+| 11.70-handwritten | Not applicable | Not applicable | - | Not applicable per binding derivation | handwritten_signatures_on_electronic_records is "not_used" | - |
+| 11.100(a) | Not applicable | Not applicable | - | Not applicable per binding derivation | electronic_signatures is "not_used" | - |
+| 11.100(b) | Not applicable | Not applicable | - | Not applicable per binding derivation | electronic_signatures is "not_used" | - |
+| 11.100(c) | Not applicable | Not applicable | - | Not applicable per binding derivation | electronic_signatures is "not_used" | - |
+| 11.200(a) | Not applicable | Not applicable | - | Not applicable per binding derivation | electronic_signatures is "not_used" | - |
+| 11.200(b) | Not applicable | Not applicable | - | Not applicable per binding derivation | electronic_signatures is "not_used" | - |
+| 11.300(a) | Not applicable | Not applicable | - | Not applicable per binding derivation | electronic_signatures is "not_used" | - |
+| 11.300(b) | Not applicable | Not applicable | - | Not applicable per binding derivation | electronic_signatures is "not_used" | - |
+| 11.300(c) | Not applicable | Not applicable | - | Not applicable per binding derivation | electronic_signatures is "not_used" | - |
+| 11.300(d) | Not applicable | Not applicable | - | Not applicable per binding derivation | electronic_signatures is "not_used" | - |
+| 11.300(e) | Not applicable | Not applicable | - | Not applicable per binding derivation | electronic_signatures is "not_used" | - |
 
 
 ## Related clauses
@@ -416,7 +415,7 @@ level missing on either side is a `context_decision_missing` gap. `generate` and
 `check` still finish when the levels differ. Both exit 1 for any gap, so read the
 gap list, not the exit status.
 
-The first package consumer release after 0.2.0 reads this profile. Package consumer 0.2.0 and
+Package consumer release 0.3.0 reads this profile. Package consumer 0.2.0 and
 earlier and Quoin refuse it and write nothing: see
 [The FDA premarket profile after version 0.4.0](#the-fda-premarket-profile-after-version-040).
 

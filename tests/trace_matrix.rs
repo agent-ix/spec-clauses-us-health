@@ -59,7 +59,7 @@ fn the_installed_trace_profile_renders_with_its_labels() {
         );
     }
     for expected in [
-        "Trace: FR-1 --satisfies (SourceToTarget)--> StR-1",
+        r"Trace: ix://agent-ix/spec-clauses-us-health/FR-1 -\-satisfies (SourceToTarget)-\-> StR-1",
         "no design-output-to-release relationship is recorded",
         "Review-1",
     ] {
