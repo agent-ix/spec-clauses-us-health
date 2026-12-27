@@ -236,6 +236,13 @@ impl Assessment {
 
     /// Record the bill of materials of the corpus and return its reference.
     fn bill_of_materials(&self) -> String {
+        let evidence = self.installation.repository().join("spec/evidence");
+        fs::create_dir_all(&evidence).expect("evidence directory");
+        fs::write(
+            evidence.join("suites.md"),
+            "## Suites\n\n| ID |\n|----|\n| SUITE-SBOM |\n",
+        )
+        .expect("declare the SBOM suite");
         // Quoin records a run only where a module says what a requirement is.
         let traceability =
             consumer::text(&root().join("tools/node_modules/@agent-ix/spec-artifacts-iso"));
