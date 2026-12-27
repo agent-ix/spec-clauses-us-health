@@ -60,7 +60,7 @@ its own evidence.
   matrix in the submission packages they generate, show a clause as "Compliant"
   when one record fits one of its outputs.
 - **Quoin 0.47.0 and later do not evaluate the matrix.** The package consumer
-  evaluates it, and applies the rule from the first release after 0.2.0.
+  evaluates it, and applies the rule from release 0.3.0 onward.
 
 With an older version, one customer document can show these clauses as
 "Compliant" although evidence is missing:
@@ -87,7 +87,7 @@ quoin module install github:agent-ix/spec-clauses-us-health//spec_clauses_us_hea
 
 `us-fda-premarket-software` now names documents that the package consumer renders
 from your records, where version 0.4.0 asked you to supply your own. It needs
-the first package consumer release after 0.2.0. The
+package consumer release 0.3.0 or later. The
 `configuration_management_plan` record needs `spec-objects-safety` 0.12.0 or
 later. Package consumer 0.2.0 and earlier and Quoin refuse the whole profile and
 write nothing.
@@ -416,7 +416,7 @@ level missing on either side is a `context_decision_missing` gap. `generate` and
 `check` still finish when the levels differ. Both exit 1 for any gap, so read the
 gap list, not the exit status.
 
-The first package consumer release after 0.2.0 reads this profile. Package consumer 0.2.0 and
+Package consumer release 0.3.0 reads this profile. Package consumer 0.2.0 and
 earlier and Quoin refuse it and write nothing: see
 [The FDA premarket profile after version 0.4.0](#the-fda-premarket-profile-after-version-040).
 
