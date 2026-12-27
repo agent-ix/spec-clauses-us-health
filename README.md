@@ -153,10 +153,9 @@ cargo install --git https://github.com/agent-ix/engineering-assurance \
 
 The pack needs three programs: [Quoin](https://github.com/agent-ix/quoin) to
 install the module and record evidence, Quire to evaluate a clause set, and the
-package consumer to record discharge facts and render the matrix. This page is
-run against Quoin 0.53.0, Quire 0.58.0 and the package consumer at its first
-release after 0.2.0; 0.2.0 does not print the states shown here. It is not
-public: set `PACKAGE_CONSUMER` to the path of its program.
+package consumer to record discharge facts and render the matrix. Use Quoin
+0.54.0, Quire CLI 0.60.0 and package consumer 0.3.0. Set `PACKAGE_CONSUMER` to
+the path of the private consumer executable.
 
 1. Declare your context, for example `system_type=closed`. Applicability is
    computed from context you supply. The pack never guesses it, and a clause
