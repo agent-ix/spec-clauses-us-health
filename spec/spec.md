@@ -608,7 +608,9 @@ discharge/RMM commands; no engine changes are in scope.
 The module also ships a quoin submission profile,
 [FR-022](./functional/FR-022-fda-premarket-submission-profile.md), for the FDA
 premarket software and cybersecurity documentation. It names clause ids only
-and decides no applicability. A separate FDA design-controls trace-matrix
+and decides no applicability.
+[FR-029](./functional/FR-029-hipaa-security-rule-submission-profile.md) does the
+same for the HIPAA Security Rule. A separate FDA design-controls trace-matrix
 profile, [FR-023](./functional/FR-023-fda-design-controls-trace-profile.md),
 provides module-owned labels and selectors for Quoin FR-253's generic trace
 view. It uses existing records and evidence and makes no compliance claim.
@@ -667,6 +669,8 @@ through the Quire CLI pinned in `tools/package.json`:
   `tests/corpus/`.
 - `submission_documents`: every section of the FDA submission profile holds the
   documents of the reviewed list (FR-022-AC-14).
+- `hipaa_documents`: the HIPAA profile names every clause once, and each section
+  holds the documents and items that its clauses' outputs give (FR-029).
 - `regulation_text`: the paragraphs and the words "Required" and "Addressable"
   of the stored regulation text match the three regulation sets, and each
   summary states the duty of its own paragraph (FR-026-AC-1 to AC-4). No two

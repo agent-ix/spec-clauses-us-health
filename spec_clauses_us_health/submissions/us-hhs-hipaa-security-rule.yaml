@@ -1,0 +1,288 @@
+# The documents of a HIPAA Security Rule file, laid out by the standards of
+# 45 CFR Part 164 Subpart C.
+#
+# Clause ids only: the clause wording lives in the clause set beside this file.
+# Which sections apply comes from the repository's source-profile context
+# (`hipaa_role`, `clearinghouse_in_larger_organization`,
+# `business_associate_arrangement`), never from this file. An addressable
+# specification that is not carried out as written needs a recorded decision;
+# the requirements mapping matrix at the end shows it.
+schemaVersion: submission-profile-v1
+name: us-hhs-hipaa-security-rule
+title: HIPAA Security Rule documentation
+bundleId: HIPAA-SEC
+description: >-
+  The documentation that a covered entity or a business associate keeps for the
+  HIPAA Security Rule. Each section lists the generated documents that hold its
+  evidence and what the organization supplies. The package reports applicability
+  and gaps; it does not decide whether the organization complies.
+sections:
+  - id: 164.306(e)
+    title: Upkeep of the security measures
+    clauses:
+      - set: {authority: us-hhs, id: 45-cfr-164-subpart-c, version: "2026-12-21"}
+        ids: [164.306(e)]
+    clientProvided:
+      - id: security-measure-review-records
+        description: >-
+          Records of each review of the security measures: what was
+          reviewed, what was changed, and the documentation that was
+          updated.
+  - id: 164.308(a)(1)
+    title: Security management process
+    clauses:
+      - set: {authority: us-hhs, id: 45-cfr-164-subpart-c, version: "2026-12-21"}
+        ids: [164.308(a)(1)(i), 164.308(a)(1)(ii)(A), 164.308(a)(1)(ii)(B), 164.308(a)(1)(ii)(C), 164.308(a)(1)(ii)(D)]
+    documents: [security-controls, cybersecurity-risk-assessment]
+    clientProvided:
+      - id: written-procedure
+        description: >-
+          The procedures for preventing, finding and correcting security
+          violations, for sanctions, and for the regular review of
+          system activity.
+  - id: 164.308(a)(2)
+    title: Named security official
+    clauses:
+      - set: {authority: us-hhs, id: 45-cfr-164-subpart-c, version: "2026-12-21"}
+        ids: [164.308(a)(2)]
+    documents: [security-controls]
+  - id: 164.308(a)(3)
+    title: Access of the workforce
+    clauses:
+      - set: {authority: us-hhs, id: 45-cfr-164-subpart-c, version: "2026-12-21"}
+        ids: [164.308(a)(3)(i), 164.308(a)(3)(ii)(A), 164.308(a)(3)(ii)(B), 164.308(a)(3)(ii)(C)]
+    documents: [security-controls]
+    clientProvided:
+      - id: written-procedure
+        description: >-
+          The procedures for authorizing and supervising the workforce,
+          for deciding on access, and for ending it.
+      - id: ephi-access-control
+        description: >-
+          Evidence from the systems that hold the health information
+          that access ended when it had to.
+  - id: 164.308(a)(4)
+    title: Rules for access to health information
+    clauses:
+      - set: {authority: us-hhs, id: 45-cfr-164-subpart-c, version: "2026-12-21"}
+        ids: [164.308(a)(4)(i), 164.308(a)(4)(ii)(B), 164.308(a)(4)(ii)(C)]
+    documents: [security-controls]
+    clientProvided:
+      - id: written-procedure
+        description: >-
+          The procedures for authorizing, granting, reviewing and
+          changing access.
+      - id: ephi-access-control
+        description: >-
+          The access rights of the systems that hold the health
+          information, and the reviews of them.
+  - id: 164.308(a)(4)(ii)(A)
+    title: Clearinghouse that is part of a larger organization
+    clauses:
+      - set: {authority: us-hhs, id: 45-cfr-164-subpart-c, version: "2026-12-21"}
+        ids: [164.308(a)(4)(ii)(A)]
+    documents: [security-controls]
+    clientProvided:
+      - id: written-procedure
+        description: >-
+          The procedures that keep the health information of the
+          clearinghouse from the larger organization.
+      - id: ephi-access-control
+        description: >-
+          The access rights that separate the clearinghouse from the
+          larger organization.
+  - id: 164.308(a)(5)
+    title: Security awareness and training
+    clauses:
+      - set: {authority: us-hhs, id: 45-cfr-164-subpart-c, version: "2026-12-21"}
+        ids: [164.308(a)(5)(i), 164.308(a)(5)(ii)(A), 164.308(a)(5)(ii)(B), 164.308(a)(5)(ii)(C), 164.308(a)(5)(ii)(D)]
+    documents: [security-controls]
+    clientProvided:
+      - id: written-procedure
+        description: >-
+          The training program with its reminders, and the procedures
+          for malicious software, log-in attempts and passwords.
+      - id: ephi-access-control
+        description: >-
+          The password rules in force on the systems that hold the
+          health information.
+  - id: 164.308(a)(6)
+    title: Security incidents
+    clauses:
+      - set: {authority: us-hhs, id: 45-cfr-164-subpart-c, version: "2026-12-21"}
+        ids: [164.308(a)(6)(i), 164.308(a)(6)(ii)]
+    documents: [security-controls, incidents]
+    clientProvided:
+      - id: written-procedure
+        description: >-
+          The procedures for finding and handling a security incident.
+      - id: security-incident-records
+        description: >-
+          The records of each incident: what happened, the response, the
+          harm that was reduced, and the outcome. The listed document
+          shows the incident records of the repository.
+  - id: 164.308(a)(7)
+    title: Contingency plan
+    clauses:
+      - set: {authority: us-hhs, id: 45-cfr-164-subpart-c, version: "2026-12-21"}
+        ids: [164.308(a)(7)(i), 164.308(a)(7)(ii)(A), 164.308(a)(7)(ii)(B), 164.308(a)(7)(ii)(C), 164.308(a)(7)(ii)(D), 164.308(a)(7)(ii)(E)]
+    documents: [security-controls, cybersecurity-risk-assessment]
+    clientProvided:
+      - id: written-procedure
+        description: >-
+          The procedures for backup, recovery and work during an
+          emergency, with the tests of the plan and what they changed.
+  - id: 164.308(a)(8)
+    title: Periodic evaluation
+    clauses:
+      - set: {authority: us-hhs, id: 45-cfr-164-subpart-c, version: "2026-12-21"}
+        ids: [164.308(a)(8)]
+    clientProvided:
+      - id: security-evaluation-report
+        description: >-
+          The report of the latest technical and nontechnical evaluation
+          of the policies and procedures.
+  - id: 164.308(b)
+    title: Assurances from other parties
+    clauses:
+      - set: {authority: us-hhs, id: 45-cfr-164-subpart-c, version: "2026-12-21"}
+        ids: [164.308(b), 164.308(b)(3), 164.314(a)(1)]
+    clientProvided:
+      - id: business-associate-contract
+        description: >-
+          The contract or other arrangement with each party that handles
+          health information for the organization.
+  - id: 164.314(a)(2)(i)
+    title: Terms of a business associate contract
+    clauses:
+      - set: {authority: us-hhs, id: 45-cfr-164-subpart-c, version: "2026-12-21"}
+        ids: [164.314(a)(2)(i)]
+    clientProvided:
+      - id: business-associate-contract
+        description: >-
+          The signed contract, with the terms on the Security Rule, on
+          subcontractors and on the report of incidents.
+  - id: 164.314(a)(2)(ii)
+    title: Other arrangement of a covered entity
+    clauses:
+      - set: {authority: us-hhs, id: 45-cfr-164-subpart-c, version: "2026-12-21"}
+        ids: [164.314(a)(2)(ii)]
+    clientProvided:
+      - id: business-associate-contract
+        description: >-
+          The other arrangement that stands in place of the contract,
+          with the reason why it may.
+  - id: 164.314(a)(2)(iii)
+    title: Contracts with subcontractors
+    clauses:
+      - set: {authority: us-hhs, id: 45-cfr-164-subpart-c, version: "2026-12-21"}
+        ids: [164.314(a)(2)(iii)]
+    clientProvided:
+      - id: business-associate-contract
+        description: >-
+          The contract of the business associate with each subcontractor
+          that handles health information.
+  - id: 164.310(a)
+    title: Access to the facility
+    clauses:
+      - set: {authority: us-hhs, id: 45-cfr-164-subpart-c, version: "2026-12-21"}
+        ids: [164.310(a)(1), 164.310(a)(2)(i), 164.310(a)(2)(ii), 164.310(a)(2)(iii), 164.310(a)(2)(iv)]
+    documents: [security-controls]
+    clientProvided:
+      - id: written-procedure
+        description: >-
+          The procedures for access to the facility, also in an
+          emergency, for visitors, and for repairs that concern
+          security.
+  - id: 164.310(b)
+    title: Workstations
+    clauses:
+      - set: {authority: us-hhs, id: 45-cfr-164-subpart-c, version: "2026-12-21"}
+        ids: [164.310(b), 164.310(c)]
+    documents: [security-controls]
+    clientProvided:
+      - id: written-procedure
+        description: >-
+          The rules for the use and the place of the workstations that
+          reach health information.
+  - id: 164.310(d)
+    title: Hardware and media
+    clauses:
+      - set: {authority: us-hhs, id: 45-cfr-164-subpart-c, version: "2026-12-21"}
+        ids: [164.310(d)(1), 164.310(d)(2)(i), 164.310(d)(2)(ii), 164.310(d)(2)(iii), 164.310(d)(2)(iv)]
+    documents: [security-controls]
+    clientProvided:
+      - id: written-procedure
+        description: >-
+          The procedures for moving, erasing and disposing of hardware
+          and media.
+      - id: hardware-media-movement-records
+        description: >-
+          The records of each movement of hardware and media, with the
+          person responsible.
+  - id: 164.312(a)
+    title: Technical limits on access
+    clauses:
+      - set: {authority: us-hhs, id: 45-cfr-164-subpart-c, version: "2026-12-21"}
+        ids: [164.312(a)(1), 164.312(a)(2)(i), 164.312(a)(2)(ii), 164.312(a)(2)(iii), 164.312(a)(2)(iv)]
+    documents: [security-controls]
+    clientProvided:
+      - id: written-procedure
+        description: >-
+          The procedures for technical access, also to health
+          information that is needed in an emergency.
+      - id: ephi-access-control
+        description: >-
+          The settings of the systems that hold the health information:
+          users, permissions, emergency access and the end of idle
+          sessions.
+  - id: 164.312(b)
+    title: Record of system activity
+    clauses:
+      - set: {authority: us-hhs, id: 45-cfr-164-subpart-c, version: "2026-12-21"}
+        ids: [164.312(b)]
+    documents: [security-controls]
+  - id: 164.312(c)
+    title: Protection from wrong changes
+    clauses:
+      - set: {authority: us-hhs, id: 45-cfr-164-subpart-c, version: "2026-12-21"}
+        ids: [164.312(c)(1), 164.312(c)(2)]
+    documents: [security-controls]
+    clientProvided:
+      - id: written-procedure
+        description: >-
+          The procedures that protect health information from wrong
+          alteration and destruction.
+  - id: 164.312(d)
+    title: Identity check
+    clauses:
+      - set: {authority: us-hhs, id: 45-cfr-164-subpart-c, version: "2026-12-21"}
+        ids: [164.312(d)]
+    documents: [security-controls]
+    clientProvided:
+      - id: written-procedure
+        description: >-
+          The procedure for checking who asks for access.
+      - id: ephi-access-control
+        description: >-
+          The sign-in settings of the systems that hold the health
+          information.
+  - id: 164.312(e)
+    title: Protection in transmission
+    clauses:
+      - set: {authority: us-hhs, id: 45-cfr-164-subpart-c, version: "2026-12-21"}
+        ids: [164.312(e)(1), 164.312(e)(2)(i), 164.312(e)(2)(ii)]
+    documents: [security-controls]
+  - id: "164.316"
+    title: Policies, records and their upkeep
+    clauses:
+      - set: {authority: us-hhs, id: 45-cfr-164-subpart-c, version: "2026-12-21"}
+        ids: [164.316(a), 164.316(b)(1), 164.316(b)(2)(i), 164.316(b)(2)(ii), 164.316(b)(2)(iii)]
+    clientProvided:
+      - id: written-procedure
+        description: >-
+          The written policies and procedures, with who can read them,
+          when they were reviewed, and how long they are kept.
+  - id: RMM
+    title: Requirements mapping matrix
+    documents: [rmm]
