@@ -91,6 +91,15 @@ name = "submission_documents"
 path = "tests/submission_documents.rs"
 
 [[test]]
+name = "hipaa_documents"
+path = "tests/hipaa_documents.rs"
+
+[[test]]
+name = "hipaa_package"
+path = "tests/hipaa_package.rs"
+required-features = ["package-consumer"]
+
+[[test]]
 name = "discharge"
 path = "tests/discharge.rs"
 required-features = ["package-consumer"]

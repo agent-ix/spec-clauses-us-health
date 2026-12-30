@@ -43,6 +43,7 @@ status for each shipped clause set and profile.
 | Profile `fda-design-controls` | 21 CFR Part 820 (QMSR), eCFR snapshot dated 2026-11-12 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | Profile `us-fda-premarket-software` | FDA device-software guidance issued 2023-06-14; FDA medical-device cybersecurity guidance issued 2026-02-03; FD&C Act § 524B (21 U.S.C. § 360n-2), source snapshot dated 2026-10-15 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | Profile `us-fda-qmsr-design-release` | 21 CFR Part 820 (QMSR), eCFR snapshot dated 2026-12-22 | not independently verified; authored and reviewed by AI agents | 2026-12-23 |
+| Profile `us-hhs-hipaa-security-rule` | 45 CFR Part 164 Subpart C, eCFR snapshot dated 2026-12-21 | not independently verified; authored and reviewed by AI agents | 2026-12-30 |
 
 Each clause carries an identifier, a force (mandatory or recommended), an
 applicability rule over context you declare, and the named outputs that would
@@ -403,6 +404,12 @@ recorded decision that it is not reasonable and appropriate.
 | 164.312 technical | Health-data flow projection (`quire relations --health-data-flows`) | Access-control records, security controls, audit-logging records, procedures | Needs a declared architecture model |
 | 164.314 | Nothing | Business associate contracts or other arrangements | Documents only |
 | 164.316 | Nothing | Written procedures and documentation | Procedures only |
+
+The submission profile `us-hhs-hipaa-security-rule` lays these documents out by
+standard. Give `--submission us-hhs-hipaa-security-rule` to the package
+consumer's `generate`: it writes the documents that your records fill and lists
+what you still have to supply. The rule names no form for this documentation, so
+the order is ours.
 
 ## The documentation level is checked against your decision
 
