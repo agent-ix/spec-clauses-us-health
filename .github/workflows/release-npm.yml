@@ -1,13 +1,25 @@
 name: Release npm
 
 # Keep the checks in this repository's workflow so the reusable publisher can
-# run only after the module's rights gate and packaging lifecycle succeed.
+# run only after the module's rights gate and packaging lifecycle succeed. A
+# release goes to the internal npm unless npmjs is picked for that run.
 on:
   workflow_dispatch:
     inputs:
       version:
         description: "Version to publish (e.g. X.Y.Z); defaults to the triggering vX.Y.Z tag"
         required: false
+      registry:
+        description: "Where to publish. npmjs is public and can't be undone"
+        type: choice
+        options:
+          - internal
+          - npmjs
+        default: internal
+      dry_run:
+        description: "Internal only: check access and pack, but publish nothing"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -33,3 +45,7 @@ jobs:
     uses: agent-ix/nodejs-actions/.github/workflows/release-npm-module.yml@main
     with:
       version: ${{ inputs.version }}
+      registry: ${{ inputs.registry }}
+      dry_run: ${{ inputs.dry_run }}
+    secrets:
+      GCP_KEY: ${{ inputs.registry == 'internal' && secrets.GCP_PYPI_KEY || '' }}
